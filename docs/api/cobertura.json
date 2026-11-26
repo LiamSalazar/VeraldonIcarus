@@ -1,0 +1,6093 @@
+{
+  "requirements": {
+    "FR-001": {
+      "case": "Alta vacía y configuración por organización",
+      "invariants": [
+        "INV-01",
+        "INV-05"
+      ],
+      "actions": [
+        {
+          "operation": "createOrganization",
+          "entity": "tenant",
+          "permission": "platform_onboard",
+          "path": "/organizations",
+          "method": "post"
+        },
+        {
+          "operation": "listOrganizations",
+          "entity": "tenant",
+          "permission": "member",
+          "path": "/organizations",
+          "method": "get"
+        },
+        {
+          "operation": "getOrganization",
+          "entity": "tenant",
+          "permission": "member",
+          "path": "/organizations/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "createSite",
+          "entity": "site",
+          "permission": "admin",
+          "path": "/sites",
+          "method": "post"
+        },
+        {
+          "operation": "createTeam",
+          "entity": "team",
+          "permission": "admin",
+          "path": "/sites/{id}/teams",
+          "method": "post"
+        },
+        {
+          "operation": "listTeams",
+          "entity": "team",
+          "permission": "member",
+          "path": "/sites/{id}/teams",
+          "method": "get"
+        },
+        {
+          "operation": "createPolicy",
+          "entity": "policy_version",
+          "permission": "admin",
+          "path": "/policies",
+          "method": "post"
+        },
+        {
+          "operation": "policy_version_approve",
+          "entity": "policy_version",
+          "permission": "accept",
+          "path": "/policies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "tenant_activate",
+          "entity": "tenant",
+          "permission": "admin",
+          "path": "/organizations/{id}/activate",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-17",
+        "AC-21",
+        "ACX-01"
+      ]
+    },
+    "FR-043": {
+      "case": "Alta vacía y configuración por organización",
+      "invariants": [
+        "INV-01",
+        "INV-05"
+      ],
+      "actions": [
+        {
+          "operation": "createOrganization",
+          "entity": "tenant",
+          "permission": "platform_onboard",
+          "path": "/organizations",
+          "method": "post"
+        },
+        {
+          "operation": "listOrganizations",
+          "entity": "tenant",
+          "permission": "member",
+          "path": "/organizations",
+          "method": "get"
+        },
+        {
+          "operation": "getOrganization",
+          "entity": "tenant",
+          "permission": "member",
+          "path": "/organizations/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "createSite",
+          "entity": "site",
+          "permission": "admin",
+          "path": "/sites",
+          "method": "post"
+        },
+        {
+          "operation": "createTeam",
+          "entity": "team",
+          "permission": "admin",
+          "path": "/sites/{id}/teams",
+          "method": "post"
+        },
+        {
+          "operation": "listTeams",
+          "entity": "team",
+          "permission": "member",
+          "path": "/sites/{id}/teams",
+          "method": "get"
+        },
+        {
+          "operation": "createPolicy",
+          "entity": "policy_version",
+          "permission": "admin",
+          "path": "/policies",
+          "method": "post"
+        },
+        {
+          "operation": "policy_version_approve",
+          "entity": "policy_version",
+          "permission": "accept",
+          "path": "/policies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "tenant_activate",
+          "entity": "tenant",
+          "permission": "admin",
+          "path": "/organizations/{id}/activate",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-21"
+      ]
+    },
+    "FR-002": {
+      "case": "Emitir, aceptar y administrar pertenencia y autoridad",
+      "invariants": [
+        "INV-05",
+        "INV-16"
+      ],
+      "actions": [
+        {
+          "operation": "inviteMember",
+          "entity": "membership_invitation",
+          "permission": "admin",
+          "path": "/memberships",
+          "method": "post"
+        },
+        {
+          "operation": "acceptInvitation",
+          "entity": "membership",
+          "permission": "invite_accept",
+          "path": "/invitations/accept",
+          "method": "post"
+        },
+        {
+          "operation": "declineInvitation",
+          "entity": "membership_invitation",
+          "permission": "invite_accept",
+          "path": "/invitations/decline",
+          "method": "post"
+        },
+        {
+          "operation": "revokeInvitation",
+          "entity": "membership_invitation",
+          "permission": "admin",
+          "path": "/invitations/{id}/revoke",
+          "method": "post"
+        },
+        {
+          "operation": "reissueInvitation",
+          "entity": "membership_invitation",
+          "permission": "admin",
+          "path": "/memberships/{id}/reissue-invitation",
+          "method": "post"
+        },
+        {
+          "operation": "listMemberships",
+          "entity": "membership",
+          "permission": "admin",
+          "path": "/memberships",
+          "method": "get"
+        },
+        {
+          "operation": "getMembership",
+          "entity": "membership",
+          "permission": "admin",
+          "path": "/memberships/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listRoles",
+          "entity": "role",
+          "permission": "admin",
+          "path": "/roles",
+          "method": "get"
+        },
+        {
+          "operation": "listRolePermissions",
+          "entity": "role_permission",
+          "permission": "admin",
+          "path": "/roles/{id}/permissions",
+          "method": "get"
+        },
+        {
+          "operation": "grantAuthority",
+          "entity": "authority_grant",
+          "permission": "admin",
+          "path": "/authority-grants",
+          "method": "post"
+        },
+        {
+          "operation": "revokeAuthority",
+          "entity": "authority_grant",
+          "permission": "admin",
+          "path": "/authority-grants/{id}/revoke",
+          "method": "post"
+        },
+        {
+          "operation": "delegateAuthority",
+          "entity": "delegation",
+          "permission": "accept",
+          "path": "/authority-grants/{id}/delegations",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-02",
+        "AC-06",
+        "AC-27",
+        "ACX-01"
+      ]
+    },
+    "FR-003": {
+      "case": "Capturar, recuperar borrador y recibir por sesión autorizada",
+      "invariants": [
+        "INV-02",
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "operation": "createReport",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/organizations/{id}/reports",
+          "method": "post"
+        },
+        {
+          "operation": "getReport",
+          "entity": "report",
+          "permission": "read_report",
+          "path": "/reports/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "reviseReportDraft",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/revise-draft",
+          "method": "post"
+        },
+        {
+          "operation": "report_submit",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/submit",
+          "method": "post"
+        },
+        {
+          "operation": "report_triage",
+          "entity": "report",
+          "permission": "triage",
+          "path": "/reports/{id}/triage",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "process": "draftRecovery",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-01",
+        "AC-19",
+        "AC-22",
+        "AC-23",
+        "AC-24",
+        "ACX-15"
+      ]
+    },
+    "FR-006": {
+      "case": "Capturar, recuperar borrador y recibir por sesión autorizada",
+      "invariants": [
+        "INV-02",
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "operation": "createReport",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/organizations/{id}/reports",
+          "method": "post"
+        },
+        {
+          "operation": "getReport",
+          "entity": "report",
+          "permission": "read_report",
+          "path": "/reports/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "reviseReportDraft",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/revise-draft",
+          "method": "post"
+        },
+        {
+          "operation": "report_submit",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/submit",
+          "method": "post"
+        },
+        {
+          "operation": "report_triage",
+          "entity": "report",
+          "permission": "triage",
+          "path": "/reports/{id}/triage",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "process": "draftRecovery",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-05",
+        "AC-06"
+      ]
+    },
+    "FR-045": {
+      "case": "Capturar, recuperar borrador y recibir por sesión autorizada",
+      "invariants": [
+        "INV-02",
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "operation": "createReport",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/organizations/{id}/reports",
+          "method": "post"
+        },
+        {
+          "operation": "getReport",
+          "entity": "report",
+          "permission": "read_report",
+          "path": "/reports/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "reviseReportDraft",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/revise-draft",
+          "method": "post"
+        },
+        {
+          "operation": "report_submit",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/submit",
+          "method": "post"
+        },
+        {
+          "operation": "report_triage",
+          "entity": "report",
+          "permission": "triage",
+          "path": "/reports/{id}/triage",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "process": "draftRecovery",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-22",
+        "AC-24",
+        "ACX-15"
+      ]
+    },
+    "FR-004": {
+      "case": "Consultar y aplicar modalidad aprobada, guardar o revelar identidad con custodia",
+      "invariants": [
+        "INV-04",
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "operation": "createPolicy",
+          "entity": "policy_version",
+          "permission": "admin",
+          "path": "/policies",
+          "method": "post"
+        },
+        {
+          "operation": "policy_version_approve",
+          "entity": "policy_version",
+          "permission": "accept",
+          "path": "/policies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "readCapturePolicy",
+          "entity": "policy_version",
+          "permission": "capture",
+          "path": "/report-access/policy",
+          "method": "get"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "discloseReportIdentity",
+          "entity": "reporter_identity",
+          "permission": "disclose",
+          "path": "/reports/{id}/identity-disclosures",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-02",
+        "AC-25",
+        "ACX-03"
+      ]
+    },
+    "FR-005": {
+      "case": "Entregar acuse, consultar reporte propio y publicar retroalimentación",
+      "invariants": [
+        "INV-03",
+        "INV-04"
+      ],
+      "actions": [
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "trackReport",
+          "entity": "report",
+          "permission": "track",
+          "path": "/report-access/track",
+          "method": "post"
+        },
+        {
+          "operation": "prepareFeedback",
+          "entity": "followup_message",
+          "permission": "triage",
+          "path": "/reports/{id}/feedback",
+          "method": "post"
+        },
+        {
+          "operation": "publishFeedback",
+          "entity": "followup_message",
+          "permission": "triage",
+          "path": "/reports/{id}/feedback/{message_id}/publish",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-01",
+        "AC-25"
+      ]
+    },
+    "FR-046": {
+      "case": "Entregar acuse, consultar reporte propio y publicar retroalimentación",
+      "invariants": [
+        "INV-03",
+        "INV-04"
+      ],
+      "actions": [
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "trackReport",
+          "entity": "report",
+          "permission": "track",
+          "path": "/report-access/track",
+          "method": "post"
+        },
+        {
+          "operation": "prepareFeedback",
+          "entity": "followup_message",
+          "permission": "triage",
+          "path": "/reports/{id}/feedback",
+          "method": "post"
+        },
+        {
+          "operation": "publishFeedback",
+          "entity": "followup_message",
+          "permission": "triage",
+          "path": "/reports/{id}/feedback/{message_id}/publish",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-25"
+      ]
+    },
+    "FR-007": {
+      "case": "Revisar fuentes y taxonomía, confirmar peligros y registrar consecuencias",
+      "invariants": [
+        "INV-02",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "operation": "createTaxonomy",
+          "entity": "taxonomy_version",
+          "permission": "admin",
+          "path": "/taxonomies",
+          "method": "post"
+        },
+        {
+          "operation": "taxonomy_version_approve",
+          "entity": "taxonomy_version",
+          "permission": "accept",
+          "path": "/taxonomies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "addTaxonomyTerm",
+          "entity": "taxonomy_term",
+          "permission": "admin",
+          "path": "/taxonomies/{id}/terms",
+          "method": "post"
+        },
+        {
+          "operation": "createIdentification",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_identification_confirm",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "createHazard",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "linkReportHazard",
+          "entity": "report_hazard",
+          "permission": "triage",
+          "path": "/reports/{id}/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_confirm",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "addConsequence",
+          "entity": "consequence",
+          "permission": "triage",
+          "path": "/hazards/{id}/consequences",
+          "method": "post"
+        },
+        {
+          "operation": "listConsequences",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/hazards/{id}/consequences",
+          "method": "get"
+        },
+        {
+          "operation": "getConsequence",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/consequences/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-04",
+        "AC-26",
+        "AC-33"
+      ]
+    },
+    "FR-008": {
+      "case": "Revisar fuentes y taxonomía, confirmar peligros y registrar consecuencias",
+      "invariants": [
+        "INV-02",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "operation": "createTaxonomy",
+          "entity": "taxonomy_version",
+          "permission": "admin",
+          "path": "/taxonomies",
+          "method": "post"
+        },
+        {
+          "operation": "taxonomy_version_approve",
+          "entity": "taxonomy_version",
+          "permission": "accept",
+          "path": "/taxonomies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "addTaxonomyTerm",
+          "entity": "taxonomy_term",
+          "permission": "admin",
+          "path": "/taxonomies/{id}/terms",
+          "method": "post"
+        },
+        {
+          "operation": "createIdentification",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_identification_confirm",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "createHazard",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "linkReportHazard",
+          "entity": "report_hazard",
+          "permission": "triage",
+          "path": "/reports/{id}/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_confirm",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "addConsequence",
+          "entity": "consequence",
+          "permission": "triage",
+          "path": "/hazards/{id}/consequences",
+          "method": "post"
+        },
+        {
+          "operation": "listConsequences",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/hazards/{id}/consequences",
+          "method": "get"
+        },
+        {
+          "operation": "getConsequence",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/consequences/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-04",
+        "AC-05",
+        "AC-26"
+      ]
+    },
+    "FR-047": {
+      "case": "Revisar fuentes y taxonomía, confirmar peligros y registrar consecuencias",
+      "invariants": [
+        "INV-02",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "operation": "createTaxonomy",
+          "entity": "taxonomy_version",
+          "permission": "admin",
+          "path": "/taxonomies",
+          "method": "post"
+        },
+        {
+          "operation": "taxonomy_version_approve",
+          "entity": "taxonomy_version",
+          "permission": "accept",
+          "path": "/taxonomies/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "addTaxonomyTerm",
+          "entity": "taxonomy_term",
+          "permission": "admin",
+          "path": "/taxonomies/{id}/terms",
+          "method": "post"
+        },
+        {
+          "operation": "createIdentification",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_identification_confirm",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "createHazard",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "linkReportHazard",
+          "entity": "report_hazard",
+          "permission": "triage",
+          "path": "/reports/{id}/hazards",
+          "method": "post"
+        },
+        {
+          "operation": "hazard_confirm",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "addConsequence",
+          "entity": "consequence",
+          "permission": "triage",
+          "path": "/hazards/{id}/consequences",
+          "method": "post"
+        },
+        {
+          "operation": "listConsequences",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/hazards/{id}/consequences",
+          "method": "get"
+        },
+        {
+          "operation": "getConsequence",
+          "entity": "consequence",
+          "permission": "read",
+          "path": "/consequences/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-26",
+        "AC-33"
+      ]
+    },
+    "FR-009": {
+      "case": "Custodiar evidencia, verificar cuarentena y adjuntar al expediente",
+      "invariants": [
+        "INV-02",
+        "INV-04"
+      ],
+      "actions": [
+        {
+          "operation": "reserveEvidenceUpload",
+          "entity": "upload_reservation",
+          "permission": "capture",
+          "path": "/evidence/uploads",
+          "method": "post"
+        },
+        {
+          "operation": "finalizeEvidence",
+          "entity": "evidence",
+          "permission": "capture",
+          "path": "/evidence/{id}/finalize",
+          "method": "post"
+        },
+        {
+          "operation": "attachReportEvidence",
+          "entity": "evidence",
+          "permission": "capture",
+          "path": "/reports/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "getEvidence",
+          "entity": "evidence",
+          "permission": "read",
+          "path": "/evidence/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "downloadEvidence",
+          "entity": "evidence",
+          "permission": "read",
+          "path": "/evidence/{id}/download",
+          "method": "get"
+        },
+        {
+          "process": "scanner",
+          "module": "documents",
+          "permission": "scan"
+        }
+      ],
+      "tests": [
+        "AC-03",
+        "AC-37",
+        "ACX-03"
+      ]
+    },
+    "FR-010": {
+      "case": "Investigar, revisar conclusión y conservar versiones y hallazgos",
+      "invariants": [
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "operation": "openInvestigation",
+          "entity": "investigation",
+          "permission": "investigate",
+          "path": "/investigations",
+          "method": "post"
+        },
+        {
+          "operation": "investigation_start",
+          "entity": "investigation",
+          "permission": "investigate",
+          "path": "/investigations/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "recordTimelineEvent",
+          "entity": "timeline_event",
+          "permission": "investigate",
+          "path": "/investigations/{id}/timeline",
+          "method": "post"
+        },
+        {
+          "operation": "addFinding",
+          "entity": "finding",
+          "permission": "investigate",
+          "path": "/investigations/{id}/findings",
+          "method": "post"
+        },
+        {
+          "operation": "finding_confirm",
+          "entity": "finding",
+          "permission": "accept",
+          "path": "/findings/{id}/confirm",
+          "method": "post"
+        },
+        {
+          "operation": "investigation_request_review",
+          "entity": "investigation",
+          "permission": "investigate",
+          "path": "/investigations/{id}/request-review",
+          "method": "post"
+        },
+        {
+          "operation": "investigation_approve",
+          "entity": "investigation",
+          "permission": "accept",
+          "path": "/investigations/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "listTimeline",
+          "entity": "timeline_event",
+          "permission": "read",
+          "path": "/investigations/{id}/timeline",
+          "method": "get"
+        },
+        {
+          "operation": "listFindings",
+          "entity": "finding",
+          "permission": "read",
+          "path": "/investigations/{id}/findings",
+          "method": "get"
+        },
+        {
+          "operation": "listInvestigationRevisions",
+          "entity": "investigation_revision",
+          "permission": "read",
+          "path": "/investigations/{id}/revisions",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-09"
+      ]
+    },
+    "FR-011": {
+      "case": "Configurar matriz, evaluar y decidir con historia de controles y evidencia",
+      "invariants": [
+        "INV-06",
+        "INV-16"
+      ],
+      "actions": [
+        {
+          "operation": "createRiskMethod",
+          "entity": "risk_method",
+          "permission": "accept",
+          "path": "/risk-methods",
+          "method": "post"
+        },
+        {
+          "operation": "createRiskMatrix",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-methods/{id}/matrices",
+          "method": "post"
+        },
+        {
+          "operation": "risk_matrix_version_activate",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-matrices/{id}/activate",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentControl",
+          "entity": "assessment_control",
+          "permission": "investigate",
+          "path": "/assessments/{id}/controls",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "investigate",
+          "path": "/assessments/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        },
+        {
+          "operation": "getAssessment",
+          "entity": "risk_assessment",
+          "permission": "read",
+          "path": "/assessments/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "readRiskDecision",
+          "entity": "assessment_decision",
+          "permission": "read",
+          "path": "/assessments/{id}/decision",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentControls",
+          "entity": "assessment_control",
+          "permission": "read",
+          "path": "/assessments/{id}/controls",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "read",
+          "path": "/assessments/{id}/evidence",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-05",
+        "AC-21",
+        "ACX-02"
+      ]
+    },
+    "FR-012": {
+      "case": "Configurar matriz, evaluar y decidir con historia de controles y evidencia",
+      "invariants": [
+        "INV-06",
+        "INV-16"
+      ],
+      "actions": [
+        {
+          "operation": "createRiskMethod",
+          "entity": "risk_method",
+          "permission": "accept",
+          "path": "/risk-methods",
+          "method": "post"
+        },
+        {
+          "operation": "createRiskMatrix",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-methods/{id}/matrices",
+          "method": "post"
+        },
+        {
+          "operation": "risk_matrix_version_activate",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-matrices/{id}/activate",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentControl",
+          "entity": "assessment_control",
+          "permission": "investigate",
+          "path": "/assessments/{id}/controls",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "investigate",
+          "path": "/assessments/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        },
+        {
+          "operation": "getAssessment",
+          "entity": "risk_assessment",
+          "permission": "read",
+          "path": "/assessments/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "readRiskDecision",
+          "entity": "assessment_decision",
+          "permission": "read",
+          "path": "/assessments/{id}/decision",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentControls",
+          "entity": "assessment_control",
+          "permission": "read",
+          "path": "/assessments/{id}/controls",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "read",
+          "path": "/assessments/{id}/evidence",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-05",
+        "AC-06",
+        "ACX-02"
+      ]
+    },
+    "FR-013": {
+      "case": "Configurar matriz, evaluar y decidir con historia de controles y evidencia",
+      "invariants": [
+        "INV-06",
+        "INV-16"
+      ],
+      "actions": [
+        {
+          "operation": "createRiskMethod",
+          "entity": "risk_method",
+          "permission": "accept",
+          "path": "/risk-methods",
+          "method": "post"
+        },
+        {
+          "operation": "createRiskMatrix",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-methods/{id}/matrices",
+          "method": "post"
+        },
+        {
+          "operation": "risk_matrix_version_activate",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-matrices/{id}/activate",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentControl",
+          "entity": "assessment_control",
+          "permission": "investigate",
+          "path": "/assessments/{id}/controls",
+          "method": "post"
+        },
+        {
+          "operation": "linkAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "investigate",
+          "path": "/assessments/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        },
+        {
+          "operation": "getAssessment",
+          "entity": "risk_assessment",
+          "permission": "read",
+          "path": "/assessments/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "readRiskDecision",
+          "entity": "assessment_decision",
+          "permission": "read",
+          "path": "/assessments/{id}/decision",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentControls",
+          "entity": "assessment_control",
+          "permission": "read",
+          "path": "/assessments/{id}/controls",
+          "method": "get"
+        },
+        {
+          "operation": "listAssessmentEvidence",
+          "entity": "assessment_evidence",
+          "permission": "read",
+          "path": "/assessments/{id}/evidence",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-06",
+        "AC-27",
+        "ACX-02"
+      ]
+    },
+    "FR-014": {
+      "case": "Registrar barreras y CAPA, ejecutar, verificar y reabrir",
+      "invariants": [
+        "INV-08",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createControl",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls",
+          "method": "post"
+        },
+        {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "planControlApplication",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/controls/{id}/applications",
+          "method": "post"
+        },
+        {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        },
+        {
+          "operation": "assignAction",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions",
+          "method": "post"
+        },
+        {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "linkActionEvidence",
+          "entity": "action_evidence",
+          "permission": "execute",
+          "path": "/actions/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "planEffectiveness",
+          "entity": "effectiveness_check",
+          "permission": "mitigate",
+          "path": "/actions/{id}/effectiveness",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        },
+        {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        },
+        {
+          "operation": "listTasks",
+          "entity": "task_inbox",
+          "permission": "read",
+          "path": "/work-inbox",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-07",
+        "AC-08",
+        "ACX-04"
+      ]
+    },
+    "FR-015": {
+      "case": "Registrar barreras y CAPA, ejecutar, verificar y reabrir",
+      "invariants": [
+        "INV-08",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createControl",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls",
+          "method": "post"
+        },
+        {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "planControlApplication",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/controls/{id}/applications",
+          "method": "post"
+        },
+        {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        },
+        {
+          "operation": "assignAction",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions",
+          "method": "post"
+        },
+        {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "linkActionEvidence",
+          "entity": "action_evidence",
+          "permission": "execute",
+          "path": "/actions/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "planEffectiveness",
+          "entity": "effectiveness_check",
+          "permission": "mitigate",
+          "path": "/actions/{id}/effectiveness",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        },
+        {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        },
+        {
+          "operation": "listTasks",
+          "entity": "task_inbox",
+          "permission": "read",
+          "path": "/work-inbox",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-07",
+        "AC-08",
+        "AC-12",
+        "ACX-04"
+      ]
+    },
+    "FR-016": {
+      "case": "Registrar barreras y CAPA, ejecutar, verificar y reabrir",
+      "invariants": [
+        "INV-08",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createControl",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls",
+          "method": "post"
+        },
+        {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "planControlApplication",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/controls/{id}/applications",
+          "method": "post"
+        },
+        {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        },
+        {
+          "operation": "assignAction",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions",
+          "method": "post"
+        },
+        {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "linkActionEvidence",
+          "entity": "action_evidence",
+          "permission": "execute",
+          "path": "/actions/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "planEffectiveness",
+          "entity": "effectiveness_check",
+          "permission": "mitigate",
+          "path": "/actions/{id}/effectiveness",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        },
+        {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        },
+        {
+          "operation": "listTasks",
+          "entity": "task_inbox",
+          "permission": "read",
+          "path": "/work-inbox",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-07",
+        "AC-08",
+        "ACX-04"
+      ]
+    },
+    "FR-032": {
+      "case": "Registrar barreras y CAPA, ejecutar, verificar y reabrir",
+      "invariants": [
+        "INV-08",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createControl",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls",
+          "method": "post"
+        },
+        {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "planControlApplication",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/controls/{id}/applications",
+          "method": "post"
+        },
+        {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        },
+        {
+          "operation": "assignAction",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions",
+          "method": "post"
+        },
+        {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "linkActionEvidence",
+          "entity": "action_evidence",
+          "permission": "execute",
+          "path": "/actions/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "planEffectiveness",
+          "entity": "effectiveness_check",
+          "permission": "mitigate",
+          "path": "/actions/{id}/effectiveness",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        },
+        {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        },
+        {
+          "operation": "listTasks",
+          "entity": "task_inbox",
+          "permission": "read",
+          "path": "/work-inbox",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-27",
+        "ACX-04"
+      ]
+    },
+    "FR-048": {
+      "case": "Registrar barreras y CAPA, ejecutar, verificar y reabrir",
+      "invariants": [
+        "INV-08",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createControl",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls",
+          "method": "post"
+        },
+        {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "planControlApplication",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/controls/{id}/applications",
+          "method": "post"
+        },
+        {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        },
+        {
+          "operation": "assignAction",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions",
+          "method": "post"
+        },
+        {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "linkActionEvidence",
+          "entity": "action_evidence",
+          "permission": "execute",
+          "path": "/actions/{id}/evidence",
+          "method": "post"
+        },
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "planEffectiveness",
+          "entity": "effectiveness_check",
+          "permission": "mitigate",
+          "path": "/actions/{id}/effectiveness",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        },
+        {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        },
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        },
+        {
+          "operation": "listTasks",
+          "entity": "task_inbox",
+          "permission": "read",
+          "path": "/work-inbox",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-27"
+      ]
+    },
+    "FR-017": {
+      "case": "Programar auditoría y revisar criterios y hallazgos",
+      "invariants": [
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "operation": "createAudit",
+          "entity": "audit",
+          "permission": "audit",
+          "path": "/audits",
+          "method": "post"
+        },
+        {
+          "operation": "audit_start",
+          "entity": "audit",
+          "permission": "audit",
+          "path": "/audits/{id}/start",
+          "method": "post"
+        },
+        {
+          "operation": "recordAuditItem",
+          "entity": "audit_item",
+          "permission": "audit",
+          "path": "/audits/{id}/items/{item_id}/record",
+          "method": "post"
+        },
+        {
+          "operation": "listAuditItems",
+          "entity": "audit_item",
+          "permission": "read",
+          "path": "/audits/{id}/items",
+          "method": "get"
+        },
+        {
+          "operation": "audit_request_review",
+          "entity": "audit",
+          "permission": "audit",
+          "path": "/audits/{id}/request-review",
+          "method": "post"
+        },
+        {
+          "operation": "audit_close",
+          "entity": "audit",
+          "permission": "accept",
+          "path": "/audits/{id}/close",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-08",
+        "AC-13",
+        "ACX-07"
+      ]
+    },
+    "FR-018": {
+      "case": "Biblioteca, revisiones y generación determinista",
+      "invariants": [
+        "INV-09",
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "createDocument",
+          "entity": "document",
+          "permission": "document",
+          "path": "/documents",
+          "method": "post"
+        },
+        {
+          "operation": "createDocumentVersion",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/documents/{id}/versions",
+          "method": "post"
+        },
+        {
+          "operation": "getDocumentVersion",
+          "entity": "document_version",
+          "permission": "read",
+          "path": "/document-versions/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "document_version_review",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/review",
+          "method": "post"
+        },
+        {
+          "operation": "document_version_approve_internal",
+          "entity": "document_version",
+          "permission": "accept",
+          "path": "/document-versions/{id}/approve-internal",
+          "method": "post"
+        },
+        {
+          "operation": "createAmendment",
+          "entity": "amendment",
+          "permission": "document",
+          "path": "/manuals/{id}/amendments",
+          "method": "post"
+        },
+        {
+          "operation": "listAmendments",
+          "entity": "amendment",
+          "permission": "read",
+          "path": "/documents/{id}/amendments",
+          "method": "get"
+        },
+        {
+          "operation": "listEffectivePages",
+          "entity": "effective_page",
+          "permission": "read",
+          "path": "/document-versions/{id}/effective-pages",
+          "method": "get"
+        },
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-30",
+        "AC-37",
+        "ACX-06"
+      ]
+    },
+    "FR-049": {
+      "case": "Biblioteca, revisiones y generación determinista",
+      "invariants": [
+        "INV-09",
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "createDocument",
+          "entity": "document",
+          "permission": "document",
+          "path": "/documents",
+          "method": "post"
+        },
+        {
+          "operation": "createDocumentVersion",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/documents/{id}/versions",
+          "method": "post"
+        },
+        {
+          "operation": "getDocumentVersion",
+          "entity": "document_version",
+          "permission": "read",
+          "path": "/document-versions/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "document_version_review",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/review",
+          "method": "post"
+        },
+        {
+          "operation": "document_version_approve_internal",
+          "entity": "document_version",
+          "permission": "accept",
+          "path": "/document-versions/{id}/approve-internal",
+          "method": "post"
+        },
+        {
+          "operation": "createAmendment",
+          "entity": "amendment",
+          "permission": "document",
+          "path": "/manuals/{id}/amendments",
+          "method": "post"
+        },
+        {
+          "operation": "listAmendments",
+          "entity": "amendment",
+          "permission": "read",
+          "path": "/documents/{id}/amendments",
+          "method": "get"
+        },
+        {
+          "operation": "listEffectivePages",
+          "entity": "effective_page",
+          "permission": "read",
+          "path": "/document-versions/{id}/effective-pages",
+          "method": "get"
+        },
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-28",
+        "AC-36",
+        "ACX-06"
+      ]
+    },
+    "FR-051": {
+      "case": "Biblioteca, revisiones y generación determinista",
+      "invariants": [
+        "INV-09",
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "createDocument",
+          "entity": "document",
+          "permission": "document",
+          "path": "/documents",
+          "method": "post"
+        },
+        {
+          "operation": "createDocumentVersion",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/documents/{id}/versions",
+          "method": "post"
+        },
+        {
+          "operation": "getDocumentVersion",
+          "entity": "document_version",
+          "permission": "read",
+          "path": "/document-versions/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "document_version_review",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/review",
+          "method": "post"
+        },
+        {
+          "operation": "document_version_approve_internal",
+          "entity": "document_version",
+          "permission": "accept",
+          "path": "/document-versions/{id}/approve-internal",
+          "method": "post"
+        },
+        {
+          "operation": "createAmendment",
+          "entity": "amendment",
+          "permission": "document",
+          "path": "/manuals/{id}/amendments",
+          "method": "post"
+        },
+        {
+          "operation": "listAmendments",
+          "entity": "amendment",
+          "permission": "read",
+          "path": "/documents/{id}/amendments",
+          "method": "get"
+        },
+        {
+          "operation": "listEffectivePages",
+          "entity": "effective_page",
+          "permission": "read",
+          "path": "/document-versions/{id}/effective-pages",
+          "method": "get"
+        },
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-30",
+        "ACX-06"
+      ]
+    },
+    "FR-019": {
+      "case": "Versionar catálogo, evaluar aplicabilidad, gestionar faltantes y plan",
+      "invariants": [
+        "INV-09",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "process": "regulatoryImport",
+          "module": "compliance",
+          "permission": "regulate"
+        },
+        {
+          "operation": "listRequirements",
+          "entity": "requirement_version",
+          "permission": "read",
+          "path": "/compliance/requirements",
+          "method": "get"
+        },
+        {
+          "operation": "reviewApplicability",
+          "entity": "applicability",
+          "permission": "regulate",
+          "path": "/compliance/applicability",
+          "method": "post"
+        },
+        {
+          "operation": "createGap",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_identify",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps/{id}/identify",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_resolve",
+          "entity": "gap_item",
+          "permission": "accept",
+          "path": "/gaps/{id}/resolve",
+          "method": "post"
+        },
+        {
+          "operation": "createMilestone",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones",
+          "method": "post"
+        },
+        {
+          "operation": "listMilestones",
+          "entity": "implementation_milestone",
+          "permission": "read",
+          "path": "/implementation/milestones",
+          "method": "get"
+        },
+        {
+          "operation": "implementation_milestone_complete_internal",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones/{id}/complete-internal",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-21",
+        "AC-29",
+        "AC-31",
+        "ACX-05"
+      ]
+    },
+    "FR-020": {
+      "case": "Versionar catálogo, evaluar aplicabilidad, gestionar faltantes y plan",
+      "invariants": [
+        "INV-09",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "process": "regulatoryImport",
+          "module": "compliance",
+          "permission": "regulate"
+        },
+        {
+          "operation": "listRequirements",
+          "entity": "requirement_version",
+          "permission": "read",
+          "path": "/compliance/requirements",
+          "method": "get"
+        },
+        {
+          "operation": "reviewApplicability",
+          "entity": "applicability",
+          "permission": "regulate",
+          "path": "/compliance/applicability",
+          "method": "post"
+        },
+        {
+          "operation": "createGap",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_identify",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps/{id}/identify",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_resolve",
+          "entity": "gap_item",
+          "permission": "accept",
+          "path": "/gaps/{id}/resolve",
+          "method": "post"
+        },
+        {
+          "operation": "createMilestone",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones",
+          "method": "post"
+        },
+        {
+          "operation": "listMilestones",
+          "entity": "implementation_milestone",
+          "permission": "read",
+          "path": "/implementation/milestones",
+          "method": "get"
+        },
+        {
+          "operation": "implementation_milestone_complete_internal",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones/{id}/complete-internal",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-21",
+        "AC-29",
+        "ACX-05"
+      ]
+    },
+    "FR-052": {
+      "case": "Versionar catálogo, evaluar aplicabilidad, gestionar faltantes y plan",
+      "invariants": [
+        "INV-09",
+        "INV-10"
+      ],
+      "actions": [
+        {
+          "process": "regulatoryImport",
+          "module": "compliance",
+          "permission": "regulate"
+        },
+        {
+          "operation": "listRequirements",
+          "entity": "requirement_version",
+          "permission": "read",
+          "path": "/compliance/requirements",
+          "method": "get"
+        },
+        {
+          "operation": "reviewApplicability",
+          "entity": "applicability",
+          "permission": "regulate",
+          "path": "/compliance/applicability",
+          "method": "post"
+        },
+        {
+          "operation": "createGap",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_identify",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps/{id}/identify",
+          "method": "post"
+        },
+        {
+          "operation": "gap_item_resolve",
+          "entity": "gap_item",
+          "permission": "accept",
+          "path": "/gaps/{id}/resolve",
+          "method": "post"
+        },
+        {
+          "operation": "createMilestone",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones",
+          "method": "post"
+        },
+        {
+          "operation": "listMilestones",
+          "entity": "implementation_milestone",
+          "permission": "read",
+          "path": "/implementation/milestones",
+          "method": "get"
+        },
+        {
+          "operation": "implementation_milestone_complete_internal",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones/{id}/complete-internal",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-31",
+        "ACX-05"
+      ]
+    },
+    "FR-021": {
+      "case": "Convocar y documentar acuerdos",
+      "invariants": [
+        "INV-15"
+      ],
+      "actions": [
+        {
+          "operation": "scheduleMeeting",
+          "entity": "meeting",
+          "permission": "govern",
+          "path": "/meetings",
+          "method": "post"
+        },
+        {
+          "operation": "listMeetings",
+          "entity": "meeting",
+          "permission": "read",
+          "path": "/meetings",
+          "method": "get"
+        },
+        {
+          "operation": "recordMeetingDecision",
+          "entity": "decision",
+          "permission": "govern",
+          "path": "/meetings/{id}/decisions",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-12",
+        "ACX-08"
+      ]
+    },
+    "FR-022": {
+      "case": "Aprobar plan, programar simulacro y registrar resultados",
+      "invariants": [
+        "INV-15"
+      ],
+      "actions": [
+        {
+          "operation": "createEmergencyPlan",
+          "entity": "emergency_plan",
+          "permission": "govern",
+          "path": "/emergency-plans",
+          "method": "post"
+        },
+        {
+          "operation": "scheduleExercise",
+          "entity": "exercise",
+          "permission": "govern",
+          "path": "/exercises",
+          "method": "post"
+        },
+        {
+          "operation": "recordExerciseResult",
+          "entity": "exercise",
+          "permission": "govern",
+          "path": "/exercises/{id}/results",
+          "method": "post"
+        },
+        {
+          "operation": "listExercises",
+          "entity": "exercise",
+          "permission": "read",
+          "path": "/emergency-plans/{id}/exercises",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "ACX-08"
+      ]
+    },
+    "FR-023": {
+      "case": "Formación, competencia y difusión autorizadas",
+      "invariants": [
+        "INV-15"
+      ],
+      "actions": [
+        {
+          "operation": "scheduleTraining",
+          "entity": "training",
+          "permission": "govern",
+          "path": "/training",
+          "method": "post"
+        },
+        {
+          "operation": "listTraining",
+          "entity": "training",
+          "permission": "member",
+          "path": "/training",
+          "method": "get"
+        },
+        {
+          "operation": "getTraining",
+          "entity": "training",
+          "permission": "member",
+          "path": "/training/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "recordQualification",
+          "entity": "qualification",
+          "permission": "govern",
+          "path": "/training/{id}/qualifications",
+          "method": "post"
+        },
+        {
+          "operation": "prepareCommunication",
+          "entity": "communication",
+          "permission": "govern",
+          "path": "/communications",
+          "method": "post"
+        },
+        {
+          "operation": "publishCommunication",
+          "entity": "communication",
+          "permission": "govern",
+          "path": "/communications/{id}/publish",
+          "method": "post"
+        },
+        {
+          "operation": "acknowledgeCommunication",
+          "entity": "acknowledgement",
+          "permission": "member",
+          "path": "/communications/{id}/acknowledge",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-25",
+        "ACX-08"
+      ]
+    },
+    "FR-057": {
+      "case": "Formación, competencia y difusión autorizadas",
+      "invariants": [
+        "INV-15"
+      ],
+      "actions": [
+        {
+          "operation": "scheduleTraining",
+          "entity": "training",
+          "permission": "govern",
+          "path": "/training",
+          "method": "post"
+        },
+        {
+          "operation": "listTraining",
+          "entity": "training",
+          "permission": "member",
+          "path": "/training",
+          "method": "get"
+        },
+        {
+          "operation": "getTraining",
+          "entity": "training",
+          "permission": "member",
+          "path": "/training/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "recordQualification",
+          "entity": "qualification",
+          "permission": "govern",
+          "path": "/training/{id}/qualifications",
+          "method": "post"
+        },
+        {
+          "operation": "prepareCommunication",
+          "entity": "communication",
+          "permission": "govern",
+          "path": "/communications",
+          "method": "post"
+        },
+        {
+          "operation": "publishCommunication",
+          "entity": "communication",
+          "permission": "govern",
+          "path": "/communications/{id}/publish",
+          "method": "post"
+        },
+        {
+          "operation": "acknowledgeCommunication",
+          "entity": "acknowledgement",
+          "permission": "member",
+          "path": "/communications/{id}/acknowledge",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-25",
+        "ACX-08"
+      ]
+    },
+    "FR-024": {
+      "case": "Evaluar cambio y verificar resultado",
+      "invariants": [
+        "INV-10",
+        "INV-08"
+      ],
+      "actions": [
+        {
+          "operation": "createChange",
+          "entity": "change_request",
+          "permission": "mitigate",
+          "path": "/changes",
+          "method": "post"
+        },
+        {
+          "operation": "change_request_request_review",
+          "entity": "change_request",
+          "permission": "mitigate",
+          "path": "/changes/{id}/request-review",
+          "method": "post"
+        },
+        {
+          "operation": "change_request_approve",
+          "entity": "change_request",
+          "permission": "accept",
+          "path": "/changes/{id}/approve",
+          "method": "post"
+        },
+        {
+          "operation": "change_request_implement",
+          "entity": "change_request",
+          "permission": "execute",
+          "path": "/changes/{id}/implement",
+          "method": "post"
+        },
+        {
+          "operation": "change_request_verify",
+          "entity": "change_request",
+          "permission": "verify",
+          "path": "/changes/{id}/verify",
+          "method": "post"
+        },
+        {
+          "operation": "getChange",
+          "entity": "change_request",
+          "permission": "read",
+          "path": "/changes/{id}",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-13",
+        "ACX-07"
+      ]
+    },
+    "FR-025": {
+      "case": "Definir objetivo, calcular y leer indicadores con cobertura",
+      "invariants": [
+        "INV-14"
+      ],
+      "actions": [
+        {
+          "operation": "createObjective",
+          "entity": "objective",
+          "permission": "govern",
+          "path": "/objectives",
+          "method": "post"
+        },
+        {
+          "operation": "createMetric",
+          "entity": "metric_definition",
+          "permission": "govern",
+          "path": "/metrics/definitions",
+          "method": "post"
+        },
+        {
+          "operation": "listDefinitions",
+          "entity": "metric_definition",
+          "permission": "read",
+          "path": "/metrics/definitions",
+          "method": "get"
+        },
+        {
+          "process": "calculateIndicators",
+          "module": "analytics",
+          "permission": "worker"
+        },
+        {
+          "operation": "listIndicators",
+          "entity": "metric_value",
+          "permission": "read",
+          "path": "/analytics/indicators",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-14",
+        "AC-34",
+        "ACX-07"
+      ]
+    },
+    "FR-026": {
+      "case": "Definir objetivo, calcular y leer indicadores con cobertura",
+      "invariants": [
+        "INV-14"
+      ],
+      "actions": [
+        {
+          "operation": "createObjective",
+          "entity": "objective",
+          "permission": "govern",
+          "path": "/objectives",
+          "method": "post"
+        },
+        {
+          "operation": "createMetric",
+          "entity": "metric_definition",
+          "permission": "govern",
+          "path": "/metrics/definitions",
+          "method": "post"
+        },
+        {
+          "operation": "listDefinitions",
+          "entity": "metric_definition",
+          "permission": "read",
+          "path": "/metrics/definitions",
+          "method": "get"
+        },
+        {
+          "process": "calculateIndicators",
+          "module": "analytics",
+          "permission": "worker"
+        },
+        {
+          "operation": "listIndicators",
+          "entity": "metric_value",
+          "permission": "read",
+          "path": "/analytics/indicators",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-14",
+        "AC-34",
+        "ACX-07"
+      ]
+    },
+    "FR-056": {
+      "case": "Definir objetivo, calcular y leer indicadores con cobertura",
+      "invariants": [
+        "INV-14"
+      ],
+      "actions": [
+        {
+          "operation": "createObjective",
+          "entity": "objective",
+          "permission": "govern",
+          "path": "/objectives",
+          "method": "post"
+        },
+        {
+          "operation": "createMetric",
+          "entity": "metric_definition",
+          "permission": "govern",
+          "path": "/metrics/definitions",
+          "method": "post"
+        },
+        {
+          "operation": "listDefinitions",
+          "entity": "metric_definition",
+          "permission": "read",
+          "path": "/metrics/definitions",
+          "method": "get"
+        },
+        {
+          "process": "calculateIndicators",
+          "module": "analytics",
+          "permission": "worker"
+        },
+        {
+          "operation": "listIndicators",
+          "entity": "metric_value",
+          "permission": "read",
+          "path": "/analytics/indicators",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-34",
+        "ACX-07"
+      ]
+    },
+    "FR-027": {
+      "case": "Validar lote, consultar errores y confirmar con idempotencia",
+      "invariants": [
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "previewImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/preview",
+          "method": "post"
+        },
+        {
+          "operation": "getImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listImportRows",
+          "entity": "import_row",
+          "permission": "integrate",
+          "path": "/imports/{id}/rows",
+          "method": "get"
+        },
+        {
+          "operation": "commitImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/{id}/commit",
+          "method": "post"
+        },
+        {
+          "process": "importReconciliation",
+          "module": "integrations",
+          "permission": "integrate"
+        }
+      ],
+      "tests": [
+        "AC-10",
+        "ACX-09"
+      ]
+    },
+    "FR-038": {
+      "case": "Validar lote, consultar errores y confirmar con idempotencia",
+      "invariants": [
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "previewImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/preview",
+          "method": "post"
+        },
+        {
+          "operation": "getImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listImportRows",
+          "entity": "import_row",
+          "permission": "integrate",
+          "path": "/imports/{id}/rows",
+          "method": "get"
+        },
+        {
+          "operation": "commitImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/{id}/commit",
+          "method": "post"
+        },
+        {
+          "process": "importReconciliation",
+          "module": "integrations",
+          "permission": "integrate"
+        }
+      ],
+      "tests": [
+        "AC-10",
+        "AC-17",
+        "AC-22",
+        "ACX-09"
+      ]
+    },
+    "FR-028": {
+      "case": "Generar y recuperar expediente portable autorizado",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "requestExport",
+          "entity": "job",
+          "permission": "read",
+          "path": "/exports",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "downloadJobResult",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}/result",
+          "method": "get"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-11",
+        "AC-28",
+        "AC-37",
+        "ACX-06"
+      ]
+    },
+    "FR-033": {
+      "case": "Generar y recuperar expediente portable autorizado",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "requestExport",
+          "entity": "job",
+          "permission": "read",
+          "path": "/exports",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "downloadJobResult",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}/result",
+          "method": "get"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-11",
+        "AC-37",
+        "ACX-06"
+      ]
+    },
+    "FR-060": {
+      "case": "Generar y recuperar expediente portable autorizado",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "operation": "generateDocument",
+          "entity": "job",
+          "permission": "document",
+          "path": "/documents/generate",
+          "method": "post"
+        },
+        {
+          "operation": "requestExport",
+          "entity": "job",
+          "permission": "read",
+          "path": "/exports",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "downloadJobResult",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}/result",
+          "method": "get"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-37",
+        "ACX-06"
+      ]
+    },
+    "FR-029": {
+      "case": "Preparar aviso y asociar constancias o usar conector autorizado",
+      "invariants": [
+        "INV-09",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createNotice",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_prepare",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/prepare",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_record_filing",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-filing",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_record_outcome",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-outcome",
+          "method": "post"
+        },
+        {
+          "operation": "listNotices",
+          "entity": "authority_notice",
+          "permission": "read",
+          "path": "/authority-notices",
+          "method": "get"
+        },
+        {
+          "operation": "getNotice",
+          "entity": "authority_notice",
+          "permission": "read",
+          "path": "/authority-notices/{id}",
+          "method": "get"
+        },
+        {
+          "process": "authorizedAfacConnector",
+          "module": "compliance",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-15",
+        "AC-29",
+        "ACX-05"
+      ]
+    },
+    "FR-041": {
+      "case": "Preparar aviso y asociar constancias o usar conector autorizado",
+      "invariants": [
+        "INV-09",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createNotice",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_prepare",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/prepare",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_record_filing",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-filing",
+          "method": "post"
+        },
+        {
+          "operation": "authority_notice_record_outcome",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-outcome",
+          "method": "post"
+        },
+        {
+          "operation": "listNotices",
+          "entity": "authority_notice",
+          "permission": "read",
+          "path": "/authority-notices",
+          "method": "get"
+        },
+        {
+          "operation": "getNotice",
+          "entity": "authority_notice",
+          "permission": "read",
+          "path": "/authority-notices/{id}",
+          "method": "get"
+        },
+        {
+          "process": "authorizedAfacConnector",
+          "module": "compliance",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-15",
+        "ACX-09"
+      ]
+    },
+    "FR-030": {
+      "case": "Consultar folio, catálogo y referencias disponibles",
+      "invariants": [
+        "INV-01"
+      ],
+      "actions": [
+        {
+          "operation": "listReports",
+          "entity": "report",
+          "permission": "read",
+          "path": "/organizations/{id}/reports",
+          "method": "get"
+        },
+        {
+          "operation": "listDocuments",
+          "entity": "document",
+          "permission": "read",
+          "path": "/documents",
+          "method": "get"
+        },
+        {
+          "operation": "listHazards",
+          "entity": "hazard",
+          "permission": "read",
+          "path": "/hazards",
+          "method": "get"
+        },
+        {
+          "operation": "searchSafetyRecords",
+          "entity": "report",
+          "permission": "read",
+          "path": "/search/safety-records",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-11",
+        "AC-16",
+        "ACX-06"
+      ]
+    },
+    "FR-031": {
+      "case": "Registrar decisiones y accesos críticos",
+      "invariants": [
+        "INV-01",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "process": "auditAppend",
+          "module": "auditlog",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-03",
+        "AC-06",
+        "AC-17",
+        "AC-37",
+        "ACX-01"
+      ]
+    },
+    "FR-034": {
+      "case": "Consultar evidencia y revisar IA según permisos y presupuesto",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "operation": "searchSafetyRecords",
+          "entity": "report",
+          "permission": "read",
+          "path": "/search/safety-records",
+          "method": "get"
+        },
+        {
+          "operation": "listExternalCases",
+          "entity": "external_case",
+          "permission": "read",
+          "path": "/external-cases",
+          "method": "get"
+        },
+        {
+          "operation": "queryIntelligence",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/query",
+          "method": "post"
+        },
+        {
+          "operation": "startManualReview",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/manual-review",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "getIntelligenceRun",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listIntelligenceCitations",
+          "entity": "retrieval_citation",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/citations",
+          "method": "get"
+        },
+        {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-16",
+        "AC-33",
+        "AC-38",
+        "ACX-10"
+      ]
+    },
+    "FR-035": {
+      "case": "Consultar evidencia y revisar IA según permisos y presupuesto",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "operation": "searchSafetyRecords",
+          "entity": "report",
+          "permission": "read",
+          "path": "/search/safety-records",
+          "method": "get"
+        },
+        {
+          "operation": "listExternalCases",
+          "entity": "external_case",
+          "permission": "read",
+          "path": "/external-cases",
+          "method": "get"
+        },
+        {
+          "operation": "queryIntelligence",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/query",
+          "method": "post"
+        },
+        {
+          "operation": "startManualReview",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/manual-review",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "getIntelligenceRun",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listIntelligenceCitations",
+          "entity": "retrieval_citation",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/citations",
+          "method": "get"
+        },
+        {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-16",
+        "AC-32",
+        "AC-35",
+        "ACX-10",
+        "ACX-16"
+      ]
+    },
+    "FR-053": {
+      "case": "Consultar evidencia y revisar IA según permisos y presupuesto",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "operation": "searchSafetyRecords",
+          "entity": "report",
+          "permission": "read",
+          "path": "/search/safety-records",
+          "method": "get"
+        },
+        {
+          "operation": "listExternalCases",
+          "entity": "external_case",
+          "permission": "read",
+          "path": "/external-cases",
+          "method": "get"
+        },
+        {
+          "operation": "queryIntelligence",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/query",
+          "method": "post"
+        },
+        {
+          "operation": "startManualReview",
+          "entity": "job",
+          "permission": "review_ai",
+          "path": "/intelligence/manual-review",
+          "method": "post"
+        },
+        {
+          "operation": "getJob",
+          "entity": "job",
+          "permission": "read",
+          "path": "/jobs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "getIntelligenceRun",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listIntelligenceCitations",
+          "entity": "retrieval_citation",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/citations",
+          "method": "get"
+        },
+        {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-32",
+        "ACX-10",
+        "ACX-16"
+      ]
+    },
+    "FR-036": {
+      "case": "Validar, versionar y activar modelo por organización",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "evaluateModel",
+          "module": "ml",
+          "permission": "review_ai"
+        },
+        {
+          "operation": "model_version_enable",
+          "entity": "model_version",
+          "permission": "accept",
+          "path": "/models/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "model_version_disable",
+          "entity": "model_version",
+          "permission": "review_ai",
+          "path": "/models/{id}/disable",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-38",
+        "ACX-11"
+      ]
+    },
+    "FR-040": {
+      "case": "Validar, versionar y activar modelo por organización",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "evaluateModel",
+          "module": "ml",
+          "permission": "review_ai"
+        },
+        {
+          "operation": "model_version_enable",
+          "entity": "model_version",
+          "permission": "accept",
+          "path": "/models/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "model_version_disable",
+          "entity": "model_version",
+          "permission": "review_ai",
+          "path": "/models/{id}/disable",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-38",
+        "ACX-11"
+      ]
+    },
+    "FR-055": {
+      "case": "Validar, versionar y activar modelo por organización",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "evaluateModel",
+          "module": "ml",
+          "permission": "review_ai"
+        },
+        {
+          "operation": "model_version_enable",
+          "entity": "model_version",
+          "permission": "accept",
+          "path": "/models/{id}/enable",
+          "method": "post"
+        },
+        {
+          "operation": "model_version_disable",
+          "entity": "model_version",
+          "permission": "review_ai",
+          "path": "/models/{id}/disable",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-38",
+        "ACX-11"
+      ]
+    },
+    "FR-037": {
+      "case": "Administrar referencias a equipos y componentes",
+      "invariants": [
+        "INV-01",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "createAssetReference",
+          "entity": "asset_reference",
+          "permission": "integrate",
+          "path": "/asset-references",
+          "method": "post"
+        },
+        {
+          "operation": "listAssetReferences",
+          "entity": "asset_reference",
+          "permission": "read",
+          "path": "/asset-references",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-26",
+        "ACX-09"
+      ]
+    },
+    "FR-039": {
+      "case": "Configurar límites y conciliar costos",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "operation": "setUsageBudget",
+          "entity": "usage_budget",
+          "permission": "usage",
+          "path": "/usage/budgets",
+          "method": "post"
+        },
+        {
+          "operation": "listUsageCosts",
+          "entity": "usage_cost",
+          "permission": "usage",
+          "path": "/usage/costs",
+          "method": "get"
+        },
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-35",
+        "ACX-14"
+      ]
+    },
+    "FR-059": {
+      "case": "Configurar límites y conciliar costos",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "operation": "setUsageBudget",
+          "entity": "usage_budget",
+          "permission": "usage",
+          "path": "/usage/budgets",
+          "method": "post"
+        },
+        {
+          "operation": "listUsageCosts",
+          "entity": "usage_cost",
+          "permission": "usage",
+          "path": "/usage/costs",
+          "method": "get"
+        },
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-35",
+        "ACX-10",
+        "ACX-14"
+      ]
+    },
+    "FR-042": {
+      "case": "Intercambiar datos con ERP/MRO tras habilitación autorizada",
+      "invariants": [
+        "INV-01",
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "operation": "previewImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/preview",
+          "method": "post"
+        },
+        {
+          "operation": "requestExport",
+          "entity": "job",
+          "permission": "read",
+          "path": "/exports",
+          "method": "post"
+        },
+        {
+          "process": "authorizedMroConnector",
+          "module": "integrations",
+          "permission": "integrate"
+        }
+      ],
+      "tests": [
+        "ACX-09"
+      ]
+    },
+    "FR-044": {
+      "case": "Administrar QR, intercambiar secreto y enviar con reserva de carga",
+      "invariants": [
+        "INV-02",
+        "INV-03"
+      ],
+      "actions": [
+        {
+          "operation": "createCaptureQr",
+          "entity": "capture_qr",
+          "permission": "qr_admin",
+          "path": "/capture-qr",
+          "method": "post"
+        },
+        {
+          "operation": "rotateQr",
+          "entity": "capture_credential",
+          "permission": "qr_admin",
+          "path": "/capture-qr/{id}/rotate",
+          "method": "post"
+        },
+        {
+          "operation": "listQrCredentials",
+          "entity": "capture_credential",
+          "permission": "qr_admin",
+          "path": "/capture-qr/{id}/credentials",
+          "method": "get"
+        },
+        {
+          "operation": "exchangeQr",
+          "entity": "capture_session",
+          "permission": "qr_exchange",
+          "path": "/report-access/sessions",
+          "method": "post"
+        },
+        {
+          "operation": "readCapturePolicy",
+          "entity": "policy_version",
+          "permission": "capture",
+          "path": "/report-access/policy",
+          "method": "get"
+        },
+        {
+          "operation": "reserveQrUpload",
+          "entity": "upload_reservation",
+          "permission": "capture",
+          "path": "/report-access/uploads",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "revokeQr",
+          "entity": "capture_qr",
+          "permission": "qr_admin",
+          "path": "/capture-qr/{id}/revoke",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-22",
+        "ACX-03"
+      ]
+    },
+    "FR-050": {
+      "case": "Registrar observación, preparar respuesta y resolver con constancia",
+      "invariants": [
+        "INV-09"
+      ],
+      "actions": [
+        {
+          "operation": "createObservation",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations",
+          "method": "post"
+        },
+        {
+          "operation": "createObservationResponse",
+          "entity": "response_evidence",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/responses",
+          "method": "post"
+        },
+        {
+          "operation": "authority_observation_prepare",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/prepare",
+          "method": "post"
+        },
+        {
+          "operation": "authority_observation_record_filing",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/record-filing",
+          "method": "post"
+        },
+        {
+          "operation": "authority_observation_resolve",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/resolve",
+          "method": "post"
+        },
+        {
+          "operation": "getObservation",
+          "entity": "authority_observation",
+          "permission": "read",
+          "path": "/authority-observations/{id}",
+          "method": "get"
+        },
+        {
+          "operation": "listObservationResponses",
+          "entity": "response_evidence",
+          "permission": "read",
+          "path": "/authority-observations/{id}/responses",
+          "method": "get"
+        }
+      ],
+      "tests": [
+        "AC-29",
+        "ACX-05"
+      ]
+    },
+    "FR-054": {
+      "case": "Ingerir y revisar casos externos sin crear eventos internos",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "externalIngest",
+          "module": "external",
+          "permission": "worker"
+        },
+        {
+          "operation": "listExternalCases",
+          "entity": "external_case",
+          "permission": "read",
+          "path": "/external-cases",
+          "method": "get"
+        },
+        {
+          "operation": "reviewExternalCase",
+          "entity": "external_case_review",
+          "permission": "triage",
+          "path": "/external-cases/{id}/review",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-33",
+        "ACX-09"
+      ]
+    },
+    "FR-058": {
+      "case": "Medir eficiencia sin identificación individual",
+      "invariants": [
+        "INV-14",
+        "INV-15"
+      ],
+      "actions": [
+        {
+          "process": "recordValueStudy",
+          "module": "usage",
+          "permission": "usage"
+        },
+        {
+          "operation": "listValueStudies",
+          "entity": "value_measurement",
+          "permission": "usage",
+          "path": "/analytics/value-studies",
+          "method": "get"
+        },
+        {
+          "operation": "requestExport",
+          "entity": "job",
+          "permission": "read",
+          "path": "/exports",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-20",
+        "AC-36",
+        "ACX-17"
+      ]
+    },
+    "NFR-01": {
+      "case": "Disponibilidad objetivo mensual inicial >=99.5 % (exclusiones contractuales explícitas).",
+      "invariants": [
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "process": "measureBackend",
+          "module": "workflow",
+          "permission": "worker"
+        },
+        {
+          "process": "auditAppend",
+          "module": "auditlog",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-35",
+        "ACX-13"
+      ]
+    },
+    "NFR-02": {
+      "case": "p95 de consultas comunes <=2 s y creación de reporte <=4 s bajo carga piloto medida.",
+      "invariants": [
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "process": "measureCapture",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-19",
+        "ACX-13"
+      ]
+    },
+    "NFR-03": {
+      "case": "Carga mínima de referencia: 25 usuarios por taller, concurrencia realista y pruebas de crecimiento multi-tenant.",
+      "invariants": [
+        "INV-01"
+      ],
+      "actions": [
+        {
+          "process": "tenantIsolation",
+          "module": "identity",
+          "permission": "admin"
+        }
+      ],
+      "tests": [
+        "AC-17",
+        "ACX-13"
+      ]
+    },
+    "NFR-04": {
+      "case": "RPO objetivo <=24 h y RTO <=8 h en R1, revisables por criticidad y presupuesto.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-18",
+        "ACX-12"
+      ]
+    },
+    "NFR-05": {
+      "case": "Backups automatizados con restauración probada al menos antes de salir a producción y periódicamente.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-18",
+        "ACX-12"
+      ]
+    },
+    "NFR-06": {
+      "case": "Todos los cambios de estado crítico tienen evento de auditoría trazable, con control de acceso.",
+      "invariants": [
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "process": "measureBackend",
+          "module": "workflow",
+          "permission": "worker"
+        },
+        {
+          "process": "auditAppend",
+          "module": "auditlog",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-06",
+        "ACX-01"
+      ]
+    },
+    "NFR-07": {
+      "case": "Exportación completa por organización validada y documentada; sin formatos propietarios excluyentes.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-37",
+        "ACX-06"
+      ]
+    },
+    "NFR-08": {
+      "case": "Control de costos por tenant (almacenamiento, IA, tareas) con alertas internas.",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-35",
+        "ACX-14"
+      ]
+    },
+    "NFR-09": {
+      "case": "Interfaces accesibles con objetivo WCAG 2.2 AA y compatibilidad móvil; pruebas con usuarios.",
+      "invariants": [
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "process": "measureCapture",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-19",
+        "AC-23",
+        "ACX-15"
+      ]
+    },
+    "NFR-10": {
+      "case": "Entornos dev/staging/prod separados; migraciones reversibles y feature flags.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-18",
+        "ACX-12"
+      ]
+    },
+    "NFR-11": {
+      "case": "Observabilidad: métricas, alertas, trazas y runbooks; datos personales minimizados.",
+      "invariants": [
+        "INV-11"
+      ],
+      "actions": [
+        {
+          "process": "measureBackend",
+          "module": "workflow",
+          "permission": "worker"
+        },
+        {
+          "process": "auditAppend",
+          "module": "auditlog",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-18",
+        "ACX-12"
+      ]
+    },
+    "NFR-12": {
+      "case": "Contrato de soporte con horarios, severidades, tiempos y canales explícitos.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-20",
+        "ACX-13"
+      ]
+    },
+    "NFR-13": {
+      "case": "Reporte simple: objetivo de mediana ≤60 s en prueba representativa, sin perder campos obligatorios; reintentos idempotentes.",
+      "invariants": [
+        "INV-07"
+      ],
+      "actions": [
+        {
+          "process": "measureCapture",
+          "module": "reporting",
+          "permission": "capture"
+        }
+      ],
+      "tests": [
+        "AC-22",
+        "AC-23",
+        "AC-24",
+        "ACX-15"
+      ]
+    },
+    "NFR-14": {
+      "case": "Modo sin historial y caída IA: reportes, riesgos, documentos, tareas y exportaciones operativos; indicadores expresan ausencia de datos.",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-34",
+        "AC-35",
+        "ACX-10",
+        "ACX-16"
+      ]
+    },
+    "NFR-15": {
+      "case": "QR protegido: tokens revocables, límites de abuso, sesión segura y no exposición de identidades ni otros reportes.",
+      "invariants": [
+        "INV-03"
+      ],
+      "actions": [
+        {
+          "operation": "exchangeQr",
+          "entity": "capture_session",
+          "permission": "qr_exchange",
+          "path": "/report-access/sessions",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "trackReport",
+          "entity": "report",
+          "permission": "track",
+          "path": "/report-access/track",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "AC-22",
+        "AC-25",
+        "ACX-03"
+      ]
+    },
+    "NFR-16": {
+      "case": "Costos atribuibles registrados por tenant; alertas y topes para IA, sin bloquear flujos esenciales.",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "AC-35",
+        "ACX-10",
+        "ACX-14"
+      ]
+    },
+    "DX-01": {
+      "case": "Llaves compuestas por tenant y vigencia antes de otorgar o evaluar permisos, incluidas suplencias.",
+      "invariants": [
+        "INV-01"
+      ],
+      "actions": [
+        {
+          "process": "tenantIsolation",
+          "module": "identity",
+          "permission": "admin"
+        }
+      ],
+      "tests": [
+        "ACX-01"
+      ]
+    },
+    "DX-02": {
+      "case": "Serializar activación y decisión; congelar matriz y conservar evaluación por consecuencia.",
+      "invariants": [
+        "INV-06"
+      ],
+      "actions": [
+        {
+          "operation": "requestAssessment",
+          "entity": "risk_assessment",
+          "permission": "investigate",
+          "path": "/hazards/{id}/assessments",
+          "method": "post"
+        },
+        {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "ACX-02"
+      ]
+    },
+    "DX-03": {
+      "case": "Separar la bóveda, rotar tokens y conservar cuarentena hasta escaneo.",
+      "invariants": [
+        "INV-03"
+      ],
+      "actions": [
+        {
+          "operation": "exchangeQr",
+          "entity": "capture_session",
+          "permission": "qr_exchange",
+          "path": "/report-access/sessions",
+          "method": "post"
+        },
+        {
+          "operation": "submitQr",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/report-access/submit",
+          "method": "post"
+        },
+        {
+          "operation": "trackReport",
+          "entity": "report",
+          "permission": "track",
+          "path": "/report-access/track",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "ACX-03"
+      ]
+    },
+    "DX-04": {
+      "case": "Bloquear cierre con falla activa y exigir criterio independiente.",
+      "invariants": [
+        "INV-08"
+      ],
+      "actions": [
+        {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        },
+        {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "ACX-04"
+      ]
+    },
+    "DX-05": {
+      "case": "Validar constancia por expediente, fase, fecha y versión.",
+      "invariants": [
+        "INV-09"
+      ],
+      "actions": [
+        {
+          "operation": "authority_notice_record_filing",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-filing",
+          "method": "post"
+        }
+      ],
+      "tests": [
+        "ACX-05"
+      ]
+    },
+    "DX-06": {
+      "case": "Revalidar autorización sobre citas al publicar y aislar IA del núcleo.",
+      "invariants": [
+        "INV-12"
+      ],
+      "actions": [
+        {
+          "process": "reserveAiBudget",
+          "module": "usage",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "ACX-10",
+        "ACX-16"
+      ]
+    },
+    "DX-07": {
+      "case": "Restaurar metadatos junto con objetos verificando hash, retención y permisos.",
+      "invariants": [
+        "INV-13"
+      ],
+      "actions": [
+        {
+          "process": "restoreAndOperate",
+          "module": "documents",
+          "permission": "worker"
+        },
+        {
+          "process": "publishExport",
+          "module": "documents",
+          "permission": "worker"
+        }
+      ],
+      "tests": [
+        "ACX-12"
+      ]
+    }
+  },
+  "invariants": {
+    "INV-01": {
+      "severity": "crítica",
+      "entities": [
+        "tenant",
+        "membership",
+        "site",
+        "evidence"
+      ],
+      "requirements": [
+        "FR-001",
+        "NFR-06",
+        "DX-01"
+      ],
+      "phase": "F05",
+      "mechanisms": [
+        "database",
+        "authorization",
+        "infrastructure"
+      ],
+      "justification": "RLS forzado, claves compuestas y roles separados; transacción sin contexto queda vacía",
+      "criterion": "AC-17 ACX-01: resolver tenant con identidad y autorización antes de fijar contexto; denegar vistas cruzadas, objetos y trabajos",
+      "tests": [
+        "AC-17",
+        "ACX-01"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-02": {
+      "severity": "crítica",
+      "entities": [
+        "report",
+        "report_event",
+        "report_evidence",
+        "evidence"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-009",
+        "FR-031",
+        "FR-045"
+      ],
+      "phase": "F06",
+      "mechanisms": [
+        "database",
+        "domain"
+      ],
+      "justification": "Ciclo no regresivo, original y adjuntos sellados; correcciones independientes",
+      "criterion": "AC-03 AC-22 AC-24: vínculo de evidencia previo a recepción, autor, motivo, auditoría y folio en una unidad",
+      "tests": [
+        "AC-03",
+        "AC-22",
+        "AC-24"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-03": {
+      "severity": "alta",
+      "entities": [
+        "capture_qr",
+        "capture_credential",
+        "capture_exchange",
+        "capture_session",
+        "report_access_token",
+        "upload_reservation"
+      ],
+      "requirements": [
+        "FR-044",
+        "NFR-15",
+        "DX-03"
+      ],
+      "phase": "F06",
+      "mechanisms": [
+        "database",
+        "authorization",
+        "workflow"
+      ],
+      "justification": "Contador bajo bloqueo, sesión de un reporte con replay de hash y seguimiento ligado a reporte",
+      "criterion": "AC-22 ACX-03: emitir HMAC, límites por red y campaña, reservar carga por principal y revocar sesiones de generación rotada",
+      "tests": [
+        "AC-22",
+        "ACX-03"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-04": {
+      "severity": "crítica",
+      "entities": [
+        "report",
+        "reporter_identity",
+        "report_draft_access",
+        "policy_version"
+      ],
+      "requirements": [
+        "FR-004",
+        "FR-046",
+        "DX-03"
+      ],
+      "phase": "F06",
+      "mechanisms": [
+        "database",
+        "authorization",
+        "infrastructure"
+      ],
+      "justification": "FK por modo excluye identidad anónima; identidad cifrada y separada del runtime",
+      "criterion": "AC-02 AC-25 ACX-03: motivos, MFA, minimización de metadata y retiro de corpus y entregables",
+      "tests": [
+        "AC-02",
+        "AC-25",
+        "ACX-03"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-05": {
+      "severity": "alta",
+      "entities": [
+        "membership",
+        "membership_invitation",
+        "user_ref",
+        "authority_grant"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-043",
+        "DX-01"
+      ],
+      "phase": "F05",
+      "mechanisms": [
+        "database",
+        "authorization"
+      ],
+      "justification": "Identidad esperada ligada por FK; alta atómica e idempotente con secret y contexto OIDC",
+      "criterion": "AC-06 AC-27 ACX-01: validar OIDC, mantener admin dentro de alcance y resolver invitación sin previa membresía",
+      "tests": [
+        "AC-06",
+        "AC-27",
+        "ACX-01"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-06": {
+      "severity": "alta",
+      "entities": [
+        "risk_assessment",
+        "assessment_decision",
+        "assessment_control",
+        "assessment_evidence",
+        "risk_cell",
+        "risk_matrix_version"
+      ],
+      "requirements": [
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "DX-02"
+      ],
+      "phase": "F07",
+      "mechanisms": [
+        "database",
+        "domain",
+        "authorization"
+      ],
+      "justification": "Contexto sellado, matriz versionada, decisión y evaluación atómicas, segregación y grant vigente",
+      "criterion": "AC-05 AC-06 ACX-02: revalidar documentos, matriz de autoridad, delegación y pertinencia de evidencia",
+      "tests": [
+        "AC-05",
+        "AC-06",
+        "ACX-02"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-07": {
+      "severity": "alta",
+      "entities": [
+        "report",
+        "policy_version"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-006",
+        "NFR-13"
+      ],
+      "phase": "F06",
+      "mechanisms": [
+        "database",
+        "domain"
+      ],
+      "justification": "Fecha con precisión explícita y original distinto de enriquecimiento",
+      "criterion": "AC-01 AC-19 ACX-15: política validada, asunto opcional determinista y modo sin suposiciones",
+      "tests": [
+        "AC-01",
+        "AC-19",
+        "ACX-15"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-08": {
+      "severity": "alta",
+      "entities": [
+        "control",
+        "control_application",
+        "action",
+        "effectiveness_check",
+        "risk_assessment"
+      ],
+      "requirements": [
+        "FR-014",
+        "FR-015",
+        "FR-016",
+        "DX-04"
+      ],
+      "phase": "F08",
+      "mechanisms": [
+        "database",
+        "domain",
+        "workflow"
+      ],
+      "justification": "Ciclos explícitos y evidencia asociada a resultado",
+      "criterion": "AC-07 AC-08 ACX-04: verificar independencia y riesgo residual, bloquear cierre con fallas o disposición pendiente",
+      "tests": [
+        "AC-07",
+        "AC-08",
+        "ACX-04"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-09": {
+      "severity": "alta",
+      "entities": [
+        "document_version",
+        "authority_notice",
+        "authority_observation",
+        "implementation_milestone",
+        "evidence"
+      ],
+      "requirements": [
+        "FR-018",
+        "FR-029",
+        "FR-050",
+        "FR-051",
+        "DX-05"
+      ],
+      "phase": "F09",
+      "mechanisms": [
+        "database",
+        "domain",
+        "external"
+      ],
+      "justification": "Constancias y revisiones congeladas, sin retroceso oficial",
+      "criterion": "AC-15 AC-29 AC-30 ACX-05: verificar autenticidad, versión, canal y decisión humana antes de afirmar presentación",
+      "tests": [
+        "AC-15",
+        "AC-29",
+        "AC-30",
+        "ACX-05"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-10": {
+      "severity": "alta",
+      "entities": [
+        "investigation",
+        "investigation_revision",
+        "finding",
+        "audit",
+        "audit_item",
+        "change_request"
+      ],
+      "requirements": [
+        "FR-010",
+        "FR-017",
+        "FR-024"
+      ],
+      "phase": "F11",
+      "mechanisms": [
+        "database",
+        "domain",
+        "authorization"
+      ],
+      "justification": "Ciclos explícitos, revisión de investigación append-only y FK compuesta de checklist",
+      "criterion": "AC-09 AC-13 ACX-07: separar hechos e hipótesis, nueva revisión tras reapertura, cambios y auditorías con evidencia",
+      "tests": [
+        "AC-09",
+        "AC-13",
+        "ACX-07"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-11": {
+      "severity": "alta",
+      "entities": [
+        "outbox",
+        "job",
+        "consumer_receipt",
+        "idempotency_key",
+        "audit_event",
+        "import_batch"
+      ],
+      "requirements": [
+        "FR-027",
+        "FR-031",
+        "FR-032",
+        "NFR-06"
+      ],
+      "phase": "F08",
+      "mechanisms": [
+        "database",
+        "domain",
+        "workflow"
+      ],
+      "justification": "Claves idempotentes y auditoría append-only para rol de servicio",
+      "criterion": "AC-10 AC-22 ACX-01 ACX-09: hashes canónicos, leasing, deduplicación, reconciliación y límites de reintento",
+      "tests": [
+        "AC-10",
+        "AC-22",
+        "ACX-01",
+        "ACX-09"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-12": {
+      "severity": "alta",
+      "entities": [
+        "ai_run",
+        "retrieval_citation",
+        "usage_budget",
+        "external_case",
+        "external_case_review",
+        "model_version"
+      ],
+      "requirements": [
+        "FR-034",
+        "FR-035",
+        "FR-040",
+        "FR-053",
+        "FR-054",
+        "FR-059",
+        "DX-06"
+      ],
+      "phase": "F16",
+      "mechanisms": [
+        "authorization",
+        "workflow",
+        "external"
+      ],
+      "justification": "Procedencia, permisos y presupuesto separados del núcleo",
+      "criterion": "AC-16 AC-33 AC-35 AC-38 ACX-10: ACL antes y después, flags, límites y revisión humana",
+      "tests": [
+        "AC-16",
+        "AC-33",
+        "AC-35",
+        "AC-38",
+        "ACX-10"
+      ],
+      "status": "contrato especificado, ejecución futura"
+    },
+    "INV-13": {
+      "severity": "alta",
+      "entities": [
+        "legal_hold",
+        "retention_policy",
+        "evidence",
+        "generated_artifact"
+      ],
+      "requirements": [
+        "FR-033",
+        "FR-060",
+        "NFR-04",
+        "NFR-05",
+        "DX-07"
+      ],
+      "phase": "F04",
+      "mechanisms": [
+        "database",
+        "infrastructure",
+        "external"
+      ],
+      "justification": "Objetos privados, huella y referencias reproducibles",
+      "criterion": "AC-18 AC-37 ACX-12: restaurar y conciliar objetos y metadatos, respetar hold y política aprobada",
+      "tests": [
+        "AC-18",
+        "AC-37",
+        "ACX-12"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-14": {
+      "severity": "media",
+      "entities": [
+        "metric_value",
+        "exposure_record",
+        "objective"
+      ],
+      "requirements": [
+        "FR-025",
+        "FR-026",
+        "FR-056",
+        "NFR-14"
+      ],
+      "phase": "F11",
+      "mechanisms": [
+        "database",
+        "domain"
+      ],
+      "justification": "Cobertura desconocida y denominador cero sin tasa",
+      "criterion": "AC-14 AC-34 ACX-07: verificar fórmula, exposición y unidad de medida",
+      "tests": [
+        "AC-14",
+        "AC-34",
+        "ACX-07"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    },
+    "INV-15": {
+      "severity": "alta",
+      "entities": [
+        "meeting",
+        "decision",
+        "training",
+        "qualification",
+        "communication",
+        "acknowledgement",
+        "emergency_plan",
+        "exercise"
+      ],
+      "requirements": [
+        "FR-021",
+        "FR-022",
+        "FR-023",
+        "FR-057"
+      ],
+      "phase": "F12",
+      "mechanisms": [
+        "authorization",
+        "domain"
+      ],
+      "justification": "Convocatoria, audiencia, resultados y evidencia sujetos al ámbito",
+      "criterion": "AC-12 ACX-08: validar competencia y revisión sin rankings reidentificables",
+      "tests": [
+        "AC-12",
+        "ACX-08"
+      ],
+      "status": "contrato especificado, ejecución futura"
+    },
+    "INV-16": {
+      "severity": "alta",
+      "entities": [
+        "membership",
+        "authority_grant",
+        "delegation",
+        "policy_version"
+      ],
+      "requirements": [
+        "FR-002",
+        "FR-013",
+        "NFR-15"
+      ],
+      "phase": "F05",
+      "mechanisms": [
+        "database",
+        "authorization",
+        "domain"
+      ],
+      "justification": "Vigencias y no reutilización de versiones publicadas",
+      "criterion": "AC-06 AC-27 ACX-01: impedir asignación fuera del permiso concedible y revalidar conflictos y alcance",
+      "tests": [
+        "AC-06",
+        "AC-27",
+        "ACX-01"
+      ],
+      "status": "restricciones seleccionadas probadas localmente; integración futura"
+    }
+  },
+  "lifecycles": {
+    "tenant.status": [
+      {
+        "source": "draft",
+        "command": "activate",
+        "target": "active",
+        "permission": "admin",
+        "guard": "Validar paquete de alta y aviso; las puertas de actividad se activan individualmente",
+        "execution": {
+          "operation": "tenant_activate",
+          "entity": "tenant",
+          "permission": "admin",
+          "path": "/organizations/{id}/activate",
+          "method": "post"
+        }
+      },
+      {
+        "source": "active",
+        "command": "suspend",
+        "target": "suspended",
+        "permission": "admin",
+        "guard": "Motivo y plan de continuidad",
+        "execution": {
+          "operation": "tenant_suspend",
+          "entity": "tenant",
+          "permission": "admin",
+          "path": "/organizations/{id}/suspend",
+          "method": "post"
+        }
+      },
+      {
+        "source": "suspended",
+        "command": "resume",
+        "target": "active",
+        "permission": "admin",
+        "guard": "Restaurar acceso con membresías vigentes",
+        "execution": {
+          "operation": "tenant_resume",
+          "entity": "tenant",
+          "permission": "admin",
+          "path": "/organizations/{id}/resume",
+          "method": "post"
+        }
+      }
+    ],
+    "membership.status": [
+      {
+        "source": "invited",
+        "command": "accept",
+        "target": "active",
+        "permission": "invite_accept",
+        "guard": "OIDC verificado y consumo de invitación en la misma transacción",
+        "execution": {
+          "operation": "acceptInvitation",
+          "entity": "membership",
+          "permission": "invite_accept",
+          "path": "/invitations/accept",
+          "method": "post"
+        }
+      },
+      {
+        "source": "active",
+        "command": "revoke",
+        "target": "revoked",
+        "permission": "admin",
+        "guard": "Invalidar sesiones y delegaciones",
+        "execution": {
+          "operation": "membership_revoke",
+          "entity": "membership",
+          "permission": "admin",
+          "path": "/memberships/{id}/revoke",
+          "method": "post"
+        }
+      }
+    ],
+    "policy_version.status": [
+      {
+        "source": "draft",
+        "command": "approve",
+        "target": "approved",
+        "permission": "accept",
+        "guard": "Validar documento, ámbito y vigencia sin autoaprobación",
+        "execution": {
+          "operation": "policy_version_approve",
+          "entity": "policy_version",
+          "permission": "accept",
+          "path": "/policies/{id}/approve",
+          "method": "post"
+        }
+      },
+      {
+        "source": "approved",
+        "command": "retire",
+        "target": "retired",
+        "permission": "accept",
+        "guard": "Conservar revisiones y retirar solo disponibilidad futura",
+        "execution": {
+          "operation": "policy_version_retire",
+          "entity": "policy_version",
+          "permission": "accept",
+          "path": "/policies/{id}/retire",
+          "method": "post"
+        }
+      }
+    ],
+    "taxonomy_version.status": [
+      {
+        "source": "draft",
+        "command": "approve",
+        "target": "approved",
+        "permission": "accept",
+        "guard": "Validar documento, ámbito y vigencia sin autoaprobación",
+        "execution": {
+          "operation": "taxonomy_version_approve",
+          "entity": "taxonomy_version",
+          "permission": "accept",
+          "path": "/taxonomies/{id}/approve",
+          "method": "post"
+        }
+      },
+      {
+        "source": "approved",
+        "command": "retire",
+        "target": "retired",
+        "permission": "accept",
+        "guard": "Conservar revisiones y retirar solo disponibilidad futura",
+        "execution": {
+          "operation": "taxonomy_version_retire",
+          "entity": "taxonomy_version",
+          "permission": "accept",
+          "path": "/taxonomies/{id}/retire",
+          "method": "post"
+        }
+      }
+    ],
+    "report.status": [
+      {
+        "source": "draft",
+        "command": "submit",
+        "target": "received",
+        "permission": "capture",
+        "guard": "Validar política, sellar original y emitir folio único",
+        "execution": {
+          "operation": "report_submit",
+          "entity": "report",
+          "permission": "capture",
+          "path": "/reports/{id}/submit",
+          "method": "post"
+        }
+      },
+      {
+        "source": "received",
+        "command": "triage",
+        "target": "triaged",
+        "permission": "triage",
+        "guard": "Clasificar y asignar con motivo",
+        "execution": {
+          "operation": "report_triage",
+          "entity": "report",
+          "permission": "triage",
+          "path": "/reports/{id}/triage",
+          "method": "post"
+        }
+      },
+      {
+        "source": "triaged",
+        "command": "close",
+        "target": "closed",
+        "permission": "close",
+        "guard": "Revisar pendientes, eficacia y decisión residual autorizada",
+        "execution": {
+          "operation": "report_close",
+          "entity": "report",
+          "permission": "close",
+          "path": "/reports/{id}/close",
+          "method": "post"
+        }
+      },
+      {
+        "source": "closed",
+        "command": "reopen",
+        "target": "triaged",
+        "permission": "close",
+        "guard": "Registrar motivo y preservar historial",
+        "execution": {
+          "operation": "report_reopen",
+          "entity": "report",
+          "permission": "close",
+          "path": "/reports/{id}/reopen",
+          "method": "post"
+        }
+      }
+    ],
+    "hazard_identification.status": [
+      {
+        "source": "proposed",
+        "command": "confirm",
+        "target": "confirmed",
+        "permission": "triage",
+        "guard": "Validar origen y pertinencia local",
+        "execution": {
+          "operation": "hazard_identification_confirm",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications/{id}/confirm",
+          "method": "post"
+        }
+      },
+      {
+        "source": "proposed",
+        "command": "dismiss",
+        "target": "dismissed",
+        "permission": "triage",
+        "guard": "Documentar exclusión",
+        "execution": {
+          "operation": "hazard_identification_dismiss",
+          "entity": "hazard_identification",
+          "permission": "triage",
+          "path": "/identifications/{id}/dismiss",
+          "method": "post"
+        }
+      }
+    ],
+    "hazard.status": [
+      {
+        "source": "candidate",
+        "command": "confirm",
+        "target": "confirmed",
+        "permission": "triage",
+        "guard": "Vincular origen validado",
+        "execution": {
+          "operation": "hazard_confirm",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards/{id}/confirm",
+          "method": "post"
+        }
+      },
+      {
+        "source": "candidate",
+        "command": "dismiss",
+        "target": "dismissed",
+        "permission": "triage",
+        "guard": "Explicar falta de sustento",
+        "execution": {
+          "operation": "hazard_dismiss",
+          "entity": "hazard",
+          "permission": "triage",
+          "path": "/hazards/{id}/dismiss",
+          "method": "post"
+        }
+      },
+      {
+        "source": "confirmed",
+        "command": "archive",
+        "target": "archived",
+        "permission": "close",
+        "guard": "Resolver consecuencias y controles",
+        "execution": {
+          "operation": "hazard_archive",
+          "entity": "hazard",
+          "permission": "close",
+          "path": "/hazards/{id}/archive",
+          "method": "post"
+        }
+      }
+    ],
+    "investigation.status": [
+      {
+        "source": "opened",
+        "command": "start",
+        "target": "investigating",
+        "permission": "investigate",
+        "guard": "Confirmar investigador y alcance",
+        "execution": {
+          "operation": "investigation_start",
+          "entity": "investigation",
+          "permission": "investigate",
+          "path": "/investigations/{id}/start",
+          "method": "post"
+        }
+      },
+      {
+        "source": "investigating",
+        "command": "request_review",
+        "target": "review",
+        "permission": "investigate",
+        "guard": "Hallazgos, sustento y revisión versionada",
+        "execution": {
+          "operation": "investigation_request_review",
+          "entity": "investigation",
+          "permission": "investigate",
+          "path": "/investigations/{id}/request-review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "review",
+        "command": "return",
+        "target": "investigating",
+        "permission": "accept",
+        "guard": "Motivar devolución",
+        "execution": {
+          "operation": "investigation_return",
+          "entity": "investigation",
+          "permission": "accept",
+          "path": "/investigations/{id}/return",
+          "method": "post"
+        }
+      },
+      {
+        "source": "review",
+        "command": "approve",
+        "target": "closed",
+        "permission": "accept",
+        "guard": "Congelar versión, validar autoridad y conflicto",
+        "execution": {
+          "operation": "investigation_approve",
+          "entity": "investigation",
+          "permission": "accept",
+          "path": "/investigations/{id}/approve",
+          "method": "post"
+        }
+      },
+      {
+        "source": "closed",
+        "command": "reopen",
+        "target": "investigating",
+        "permission": "accept",
+        "guard": "Motivar y abrir revisión nueva",
+        "execution": {
+          "operation": "investigation_reopen",
+          "entity": "investigation",
+          "permission": "accept",
+          "path": "/investigations/{id}/reopen",
+          "method": "post"
+        }
+      }
+    ],
+    "finding.status": [
+      {
+        "source": "draft",
+        "command": "confirm",
+        "target": "confirmed",
+        "permission": "accept",
+        "guard": "Constatar evidencia válida y tipo factual",
+        "execution": {
+          "operation": "finding_confirm",
+          "entity": "finding",
+          "permission": "accept",
+          "path": "/findings/{id}/confirm",
+          "method": "post"
+        }
+      },
+      {
+        "source": "draft",
+        "command": "reject",
+        "target": "rejected",
+        "permission": "accept",
+        "guard": "Conservar hipótesis rechazada y motivo",
+        "execution": {
+          "operation": "finding_reject",
+          "entity": "finding",
+          "permission": "accept",
+          "path": "/findings/{id}/reject",
+          "method": "post"
+        }
+      }
+    ],
+    "evidence.status": [
+      {
+        "source": "quarantined",
+        "command": "clear",
+        "target": "clean",
+        "permission": "scan",
+        "guard": "Hash, firma de escaneo y política de contenido",
+        "execution": {
+          "process": "scanner",
+          "module": "documents",
+          "permission": "scan"
+        }
+      },
+      {
+        "source": "quarantined",
+        "command": "block",
+        "target": "blocked",
+        "permission": "scan",
+        "guard": "Registrar hallazgo sin servir archivo",
+        "execution": {
+          "process": "scanner",
+          "module": "documents",
+          "permission": "scan"
+        }
+      }
+    ],
+    "risk_matrix_version.status": [
+      {
+        "source": "draft",
+        "command": "activate",
+        "target": "active",
+        "permission": "accept",
+        "guard": "Celdas completas, aprobación, manual y autoridad vigentes",
+        "execution": {
+          "operation": "risk_matrix_version_activate",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-matrices/{id}/activate",
+          "method": "post"
+        }
+      },
+      {
+        "source": "active",
+        "command": "retire",
+        "target": "retired",
+        "permission": "accept",
+        "guard": "Conservar matriz histórica y congelar sus celdas",
+        "execution": {
+          "operation": "risk_matrix_version_retire",
+          "entity": "risk_matrix_version",
+          "permission": "accept",
+          "path": "/risk-matrices/{id}/retire",
+          "method": "post"
+        }
+      }
+    ],
+    "risk_assessment.status": [
+      {
+        "source": "pending",
+        "command": "approve",
+        "target": "approved",
+        "permission": "accept",
+        "guard": "Validar celda, alcance, autoridad y segregación",
+        "execution": {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        }
+      },
+      {
+        "source": "pending",
+        "command": "reject",
+        "target": "rejected",
+        "permission": "accept",
+        "guard": "Motivar, conservar y crear revisión si procede",
+        "execution": {
+          "operation": "decideAssessment",
+          "entity": "risk_assessment",
+          "permission": "accept",
+          "path": "/assessments/{id}/decision",
+          "method": "post"
+        }
+      }
+    ],
+    "control.status": [
+      {
+        "source": "proposed",
+        "command": "enable",
+        "target": "active",
+        "permission": "mitigate",
+        "guard": "Registrar alcance, responsable y condición de aplicación",
+        "execution": {
+          "operation": "control_enable",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/enable",
+          "method": "post"
+        }
+      },
+      {
+        "source": "active",
+        "command": "retire",
+        "target": "retired",
+        "permission": "mitigate",
+        "guard": "Revisar consecuencias y nueva versión si procede",
+        "execution": {
+          "operation": "control_retire",
+          "entity": "control",
+          "permission": "mitigate",
+          "path": "/controls/{id}/retire",
+          "method": "post"
+        }
+      }
+    ],
+    "control_application.status": [
+      {
+        "source": "planned",
+        "command": "apply",
+        "target": "applied",
+        "permission": "execute",
+        "guard": "Adjuntar evidencia limpia cuando corresponda",
+        "execution": {
+          "operation": "control_application_apply",
+          "entity": "control_application",
+          "permission": "execute",
+          "path": "/control-applications/{id}/apply",
+          "method": "post"
+        }
+      },
+      {
+        "source": "applied",
+        "command": "withdraw",
+        "target": "withdrawn",
+        "permission": "mitigate",
+        "guard": "Documentar retiro y reevaluación",
+        "execution": {
+          "operation": "control_application_withdraw",
+          "entity": "control_application",
+          "permission": "mitigate",
+          "path": "/control-applications/{id}/withdraw",
+          "method": "post"
+        }
+      }
+    ],
+    "action.status": [
+      {
+        "source": "assigned",
+        "command": "start",
+        "target": "in_progress",
+        "permission": "execute",
+        "guard": "Asignación vigente",
+        "execution": {
+          "operation": "action_start",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/start",
+          "method": "post"
+        }
+      },
+      {
+        "source": "in_progress",
+        "command": "complete",
+        "target": "executed",
+        "permission": "execute",
+        "guard": "Fecha y evidencia limpia según criterio",
+        "execution": {
+          "operation": "action_complete",
+          "entity": "action",
+          "permission": "execute",
+          "path": "/actions/{id}/complete",
+          "method": "post"
+        }
+      },
+      {
+        "source": "executed",
+        "command": "close",
+        "target": "closed",
+        "permission": "close",
+        "guard": "Eficacia demostrada o disposición autorizada documentada sin ocultar fallos",
+        "execution": {
+          "operation": "action_close",
+          "entity": "action",
+          "permission": "close",
+          "path": "/actions/{id}/close",
+          "method": "post"
+        }
+      },
+      {
+        "source": "executed",
+        "command": "reopen",
+        "target": "in_progress",
+        "permission": "mitigate",
+        "guard": "Investigar causa y generar reevaluación",
+        "execution": {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        }
+      },
+      {
+        "source": "closed",
+        "command": "reopen",
+        "target": "in_progress",
+        "permission": "mitigate",
+        "guard": "Registrar evidencia nueva",
+        "execution": {
+          "operation": "action_reopen",
+          "entity": "action",
+          "permission": "mitigate",
+          "path": "/actions/{id}/reopen",
+          "method": "post"
+        }
+      }
+    ],
+    "effectiveness_check.status": [
+      {
+        "source": "planned",
+        "command": "verify_effective",
+        "target": "effective",
+        "permission": "verify",
+        "guard": "Verificador independiente, criterio, método y evidencia",
+        "execution": {
+          "operation": "effectiveness_check_verify_effective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-effective",
+          "method": "post"
+        }
+      },
+      {
+        "source": "planned",
+        "command": "verify_ineffective",
+        "target": "ineffective",
+        "permission": "verify",
+        "guard": "Registrar evidencia y reabrir seguimiento",
+        "execution": {
+          "operation": "effectiveness_check_verify_ineffective",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-ineffective",
+          "method": "post"
+        }
+      },
+      {
+        "source": "planned",
+        "command": "verify_inconclusive",
+        "target": "inconclusive",
+        "permission": "verify",
+        "guard": "Explicar insuficiencia y programar verificación",
+        "execution": {
+          "operation": "effectiveness_check_verify_inconclusive",
+          "entity": "effectiveness_check",
+          "permission": "verify",
+          "path": "/effectiveness-checks/{id}/verify-inconclusive",
+          "method": "post"
+        }
+      }
+    ],
+    "authority_notice.status": [
+      {
+        "source": "draft",
+        "command": "prepare",
+        "target": "prepared",
+        "permission": "regulate",
+        "guard": "Confirmar canal y obligación",
+        "execution": {
+          "operation": "authority_notice_prepare",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/prepare",
+          "method": "post"
+        }
+      },
+      {
+        "source": "prepared",
+        "command": "record_filing",
+        "target": "filed",
+        "permission": "regulate",
+        "guard": "Constancia limpia, fecha, autor y canal oficial",
+        "execution": {
+          "operation": "authority_notice_record_filing",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-filing",
+          "method": "post"
+        }
+      },
+      {
+        "source": "filed",
+        "command": "record_outcome",
+        "target": "resolved",
+        "permission": "regulate",
+        "guard": "Resultado oficial verificable",
+        "execution": {
+          "operation": "authority_notice_record_outcome",
+          "entity": "authority_notice",
+          "permission": "regulate",
+          "path": "/authority-notices/{id}/record-outcome",
+          "method": "post"
+        }
+      }
+    ],
+    "gap_item.status": [
+      {
+        "source": "unreviewed",
+        "command": "identify",
+        "target": "open",
+        "permission": "regulate",
+        "guard": "Evaluar requisito aplicable y evidencia",
+        "execution": {
+          "operation": "gap_item_identify",
+          "entity": "gap_item",
+          "permission": "regulate",
+          "path": "/gaps/{id}/identify",
+          "method": "post"
+        }
+      },
+      {
+        "source": "open",
+        "command": "resolve",
+        "target": "reviewed",
+        "permission": "accept",
+        "guard": "Validar evidencia del faltante sin inferir aprobación oficial",
+        "execution": {
+          "operation": "gap_item_resolve",
+          "entity": "gap_item",
+          "permission": "accept",
+          "path": "/gaps/{id}/resolve",
+          "method": "post"
+        }
+      }
+    ],
+    "implementation_milestone.status": [
+      {
+        "source": "planned",
+        "command": "complete_internal",
+        "target": "reviewed",
+        "permission": "regulate",
+        "guard": "Dependencias resueltas y expediente completo",
+        "execution": {
+          "operation": "implementation_milestone_complete_internal",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones/{id}/complete-internal",
+          "method": "post"
+        }
+      },
+      {
+        "source": "reviewed",
+        "command": "record_approval",
+        "target": "official",
+        "permission": "regulate",
+        "guard": "Constancia específica de fase",
+        "execution": {
+          "operation": "implementation_milestone_record_approval",
+          "entity": "implementation_milestone",
+          "permission": "regulate",
+          "path": "/implementation/milestones/{id}/record-approval",
+          "method": "post"
+        }
+      }
+    ],
+    "authority_observation.status": [
+      {
+        "source": "received",
+        "command": "prepare",
+        "target": "prepared",
+        "permission": "regulate",
+        "guard": "Asociar respuesta y documentos",
+        "execution": {
+          "operation": "authority_observation_prepare",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/prepare",
+          "method": "post"
+        }
+      },
+      {
+        "source": "prepared",
+        "command": "record_filing",
+        "target": "filed",
+        "permission": "regulate",
+        "guard": "Constancia verificable de presentación",
+        "execution": {
+          "operation": "authority_observation_record_filing",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/record-filing",
+          "method": "post"
+        }
+      },
+      {
+        "source": "filed",
+        "command": "resolve",
+        "target": "resolved",
+        "permission": "regulate",
+        "guard": "Comprobación oficial o disposición aplicable documentada",
+        "execution": {
+          "operation": "authority_observation_resolve",
+          "entity": "authority_observation",
+          "permission": "regulate",
+          "path": "/authority-observations/{id}/resolve",
+          "method": "post"
+        }
+      }
+    ],
+    "document_version.status": [
+      {
+        "source": "draft",
+        "command": "review",
+        "target": "reviewed",
+        "permission": "document",
+        "guard": "Comparar revisiones y páginas, conservar original",
+        "execution": {
+          "operation": "document_version_review",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "reviewed",
+        "command": "approve_internal",
+        "target": "internal",
+        "permission": "accept",
+        "guard": "Autoridad vigente y registro firmado",
+        "execution": {
+          "operation": "document_version_approve_internal",
+          "entity": "document_version",
+          "permission": "accept",
+          "path": "/document-versions/{id}/approve-internal",
+          "method": "post"
+        }
+      },
+      {
+        "source": "internal",
+        "command": "record_filing",
+        "target": "filed",
+        "permission": "regulate",
+        "guard": "Constancia de presentación",
+        "execution": {
+          "operation": "document_version_record_filing",
+          "entity": "document_version",
+          "permission": "regulate",
+          "path": "/document-versions/{id}/record-filing",
+          "method": "post"
+        }
+      },
+      {
+        "source": "filed",
+        "command": "record_approval",
+        "target": "official",
+        "permission": "regulate",
+        "guard": "Acto oficial del documento exacto",
+        "execution": {
+          "operation": "document_version_record_approval",
+          "entity": "document_version",
+          "permission": "regulate",
+          "path": "/document-versions/{id}/record-approval",
+          "method": "post"
+        }
+      },
+      {
+        "source": "official",
+        "command": "supersede",
+        "target": "superseded",
+        "permission": "document",
+        "guard": "Revisión sucesora con evidencia de vigencia",
+        "execution": {
+          "operation": "document_version_supersede",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/supersede",
+          "method": "post"
+        }
+      },
+      {
+        "source": "internal",
+        "command": "supersede",
+        "target": "superseded",
+        "permission": "document",
+        "guard": "Revisión sucesora con aprobación interna",
+        "execution": {
+          "operation": "document_version_supersede",
+          "entity": "document_version",
+          "permission": "document",
+          "path": "/document-versions/{id}/supersede",
+          "method": "post"
+        }
+      }
+    ],
+    "audit.status": [
+      {
+        "source": "planned",
+        "command": "start",
+        "target": "running",
+        "permission": "audit",
+        "guard": "Lista y alcance congelados",
+        "execution": {
+          "operation": "audit_start",
+          "entity": "audit",
+          "permission": "audit",
+          "path": "/audits/{id}/start",
+          "method": "post"
+        }
+      },
+      {
+        "source": "running",
+        "command": "request_review",
+        "target": "review",
+        "permission": "audit",
+        "guard": "Motivar N/A y enlazar hallazgos",
+        "execution": {
+          "operation": "audit_request_review",
+          "entity": "audit",
+          "permission": "audit",
+          "path": "/audits/{id}/request-review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "review",
+        "command": "close",
+        "target": "closed",
+        "permission": "accept",
+        "guard": "Revisión independiente y acciones asignadas",
+        "execution": {
+          "operation": "audit_close",
+          "entity": "audit",
+          "permission": "accept",
+          "path": "/audits/{id}/close",
+          "method": "post"
+        }
+      }
+    ],
+    "change_request.status": [
+      {
+        "source": "draft",
+        "command": "request_review",
+        "target": "review",
+        "permission": "mitigate",
+        "guard": "Evaluar cambios y peligros según política",
+        "execution": {
+          "operation": "change_request_request_review",
+          "entity": "change_request",
+          "permission": "mitigate",
+          "path": "/changes/{id}/request-review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "review",
+        "command": "approve",
+        "target": "approved",
+        "permission": "accept",
+        "guard": "Registrar decisión y revisión previa aplicable",
+        "execution": {
+          "operation": "change_request_approve",
+          "entity": "change_request",
+          "permission": "accept",
+          "path": "/changes/{id}/approve",
+          "method": "post"
+        }
+      },
+      {
+        "source": "approved",
+        "command": "implement",
+        "target": "implemented",
+        "permission": "execute",
+        "guard": "Registrar ejecución y mitigaciones",
+        "execution": {
+          "operation": "change_request_implement",
+          "entity": "change_request",
+          "permission": "execute",
+          "path": "/changes/{id}/implement",
+          "method": "post"
+        }
+      },
+      {
+        "source": "implemented",
+        "command": "verify",
+        "target": "reviewed",
+        "permission": "verify",
+        "guard": "Revisar desempeño posterior",
+        "execution": {
+          "operation": "change_request_verify",
+          "entity": "change_request",
+          "permission": "verify",
+          "path": "/changes/{id}/verify",
+          "method": "post"
+        }
+      }
+    ],
+    "import_batch.status": [
+      {
+        "source": "staged",
+        "command": "preview",
+        "target": "previewed",
+        "permission": "integrate",
+        "guard": "Validar esquema, filas y hash",
+        "execution": {
+          "operation": "previewImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/preview",
+          "method": "post"
+        }
+      },
+      {
+        "source": "previewed",
+        "command": "commit",
+        "target": "committed",
+        "permission": "integrate",
+        "guard": "Verificar hash, idempotencia y reconciliación",
+        "execution": {
+          "operation": "commitImport",
+          "entity": "import_batch",
+          "permission": "integrate",
+          "path": "/imports/{id}/commit",
+          "method": "post"
+        }
+      },
+      {
+        "source": "committed",
+        "command": "reconcile",
+        "target": "reconciled",
+        "permission": "integrate",
+        "guard": "Compensar únicamente registros elegibles con historia",
+        "execution": {
+          "process": "importReconciliation",
+          "module": "integrations",
+          "permission": "integrate"
+        }
+      }
+    ],
+    "model_version.status": [
+      {
+        "source": "candidate",
+        "command": "validate",
+        "target": "validated",
+        "permission": "review_ai",
+        "guard": "Superar línea base y evaluación prospectiva",
+        "execution": {
+          "process": "evaluateModel",
+          "module": "ml",
+          "permission": "review_ai"
+        }
+      },
+      {
+        "source": "validated",
+        "command": "enable",
+        "target": "enabled",
+        "permission": "accept",
+        "guard": "Flag por organización y monitoreo operativo",
+        "execution": {
+          "operation": "model_version_enable",
+          "entity": "model_version",
+          "permission": "accept",
+          "path": "/models/{id}/enable",
+          "method": "post"
+        }
+      },
+      {
+        "source": "enabled",
+        "command": "disable",
+        "target": "disabled",
+        "permission": "review_ai",
+        "guard": "Deriva, falta de cobertura o revocación",
+        "execution": {
+          "operation": "model_version_disable",
+          "entity": "model_version",
+          "permission": "review_ai",
+          "path": "/models/{id}/disable",
+          "method": "post"
+        }
+      }
+    ],
+    "ai_run.status": [
+      {
+        "source": "queued",
+        "command": "claim",
+        "target": "running",
+        "permission": "worker",
+        "guard": "Lease y deduplicación",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "succeed",
+        "target": "succeeded",
+        "permission": "worker",
+        "guard": "Publicar salida autorizada y registrar consumo",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "retry",
+        "target": "queued",
+        "permission": "worker",
+        "guard": "Backoff y nuevo lease",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "fail",
+        "target": "failed",
+        "permission": "worker",
+        "guard": "Código estable y envío a revisión operativa",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      }
+    ],
+    "ai_run.review_state": [
+      {
+        "source": "awaiting",
+        "command": "accept",
+        "target": "accepted",
+        "permission": "review_ai",
+        "guard": "Revisar citas permisos y límites, conservar sugerencia",
+        "execution": {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "awaiting",
+        "command": "modify",
+        "target": "modified",
+        "permission": "review_ai",
+        "guard": "Guardar edición como registro nuevo",
+        "execution": {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      },
+      {
+        "source": "awaiting",
+        "command": "reject",
+        "target": "rejected",
+        "permission": "review_ai",
+        "guard": "Registrar motivo y evitar propagación",
+        "execution": {
+          "operation": "reviewIntelligence",
+          "entity": "ai_run",
+          "permission": "review_ai",
+          "path": "/intelligence/runs/{id}/review",
+          "method": "post"
+        }
+      }
+    ],
+    "outbox.status": [
+      {
+        "source": "queued",
+        "command": "claim",
+        "target": "running",
+        "permission": "worker",
+        "guard": "Lease y deduplicación",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "succeed",
+        "target": "succeeded",
+        "permission": "worker",
+        "guard": "Publicar salida autorizada y registrar consumo",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "retry",
+        "target": "queued",
+        "permission": "worker",
+        "guard": "Backoff y nuevo lease",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "fail",
+        "target": "failed",
+        "permission": "worker",
+        "guard": "Código estable y envío a revisión operativa",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      }
+    ],
+    "job.status": [
+      {
+        "source": "queued",
+        "command": "claim",
+        "target": "running",
+        "permission": "worker",
+        "guard": "Lease y deduplicación",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "succeed",
+        "target": "succeeded",
+        "permission": "worker",
+        "guard": "Publicar salida autorizada y registrar consumo",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "retry",
+        "target": "queued",
+        "permission": "worker",
+        "guard": "Backoff y nuevo lease",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "fail",
+        "target": "failed",
+        "permission": "worker",
+        "guard": "Código estable y envío a revisión operativa",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      }
+    ],
+    "notification.delivery_status": [
+      {
+        "source": "queued",
+        "command": "claim",
+        "target": "running",
+        "permission": "worker",
+        "guard": "Lease y deduplicación",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "succeed",
+        "target": "succeeded",
+        "permission": "worker",
+        "guard": "Publicar salida autorizada y registrar consumo",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "retry",
+        "target": "queued",
+        "permission": "worker",
+        "guard": "Backoff y nuevo lease",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      },
+      {
+        "source": "running",
+        "command": "fail",
+        "target": "failed",
+        "permission": "worker",
+        "guard": "Código estable y envío a revisión operativa",
+        "execution": {
+          "process": "leaseJob",
+          "module": "workflow",
+          "permission": "worker"
+        }
+      }
+    ],
+    "membership_invitation.status": [
+      {
+        "source": "pending",
+        "command": "accept",
+        "target": "accepted",
+        "permission": "invite_accept",
+        "guard": "Secreto vigente y principal OIDC esperado; activa pertenencia una sola vez",
+        "execution": {
+          "operation": "acceptInvitation",
+          "entity": "membership",
+          "permission": "invite_accept",
+          "path": "/invitations/accept",
+          "method": "post"
+        }
+      },
+      {
+        "source": "pending",
+        "command": "decline",
+        "target": "declined",
+        "permission": "invite_accept",
+        "guard": "Secreto vigente y principal OIDC esperado; sin acceso operacional",
+        "execution": {
+          "operation": "declineInvitation",
+          "entity": "membership_invitation",
+          "permission": "invite_accept",
+          "path": "/invitations/decline",
+          "method": "post"
+        }
+      },
+      {
+        "source": "pending",
+        "command": "revoke",
+        "target": "revoked",
+        "permission": "admin",
+        "guard": "Invalidar secreto y conservar destinatario y registro",
+        "execution": {
+          "operation": "revokeInvitation",
+          "entity": "membership_invitation",
+          "permission": "admin",
+          "path": "/invitations/{id}/revoke",
+          "method": "post"
+        }
+      }
+    ]
+  }
+}

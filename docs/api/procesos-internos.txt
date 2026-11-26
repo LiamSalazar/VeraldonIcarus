@@ -1,0 +1,19 @@
+# proceso | módulo | permiso de servicio | contrato
+draftRecovery|reporting|capture|Cargar sólo borrador del principal, o reenviar copia protegida desde el cliente; expirar al cerrar sesión. Leer mediante getReport sujeto a relación de propiedad.
+scanner|documents|scan|Leer objeto cuarentenado, comprobar hash y análisis, registrar resultado y mutar sólo estado y versión.
+regulatoryImport|compliance|regulate|Importar revisión aprobada a catálogo con identificador y hash, emitir revisión humana de impacto sin reescribir expedientes.
+calculateIndicators|analytics|worker|Calcular por tenant, definición versionada y cobertura comprobada. Cerrar ejecución con fuente y período.
+importReconciliation|integrations|integrate|Intento idempotente, compensación seleccionada, registro de filas y referencia a commit previo.
+publishExport|documents|worker|Verificar ACL inicial y final, snapshot portable con hash, salida de corta vigencia y sin datos de bóveda.
+authorizedAfacConnector|compliance|worker|Transmitir exclusivamente con contrato oficial autorizado, idempotencia o reconciliación y constancia verificable.
+auditAppend|auditlog|worker|Registrar en transacción, metadatos mínimos y actor autorizado. Denegaciones por canal separado.
+evaluateModel|ml|review_ai|Congelar conjunto, métricas y baseline autorizado antes de validar; registrar revisión sin activar automáticamente.
+reserveAiBudget|usage|worker|Reservar costo por tenant previo al despacho, deduplicar y reconciliar aunque proveedor falle.
+authorizedMroConnector|integrations|integrate|Aislar conector P2, autorización y contrato de contraparte, reconciliación, revisión y límites.
+externalIngest|external|worker|Preparar edición y procedencia, validar esquema y licencia, deduplicar y promover sin escrituras sobre eventos internos.
+recordValueStudy|usage|usage|Recibir estudio acordado, cronometraje de tareas y calidad agregados; impedir rankings.
+leaseJob|workflow|worker|Tomar fila elegible por tenant con lease, versión y deduplicación. Liberar o reintentar con backoff y distinguir efectos externos indeterminados.
+tenantIsolation|identity|admin|Verificar pertenencia y ámbito, fijar contexto por transacción, revocar acceso y verificar restauración de contexto del pool.
+measureCapture|reporting|capture|Medir carga, tiempo y accesibilidad futura con fixtures representativos y reglas obligatorias. NFR-09 y NFR-13 requieren interfaz definitiva.
+measureBackend|workflow|worker|Replay de carga con request IDs, disponibilidad, p95 y observabilidad sin datos protegidos; simular incidentes y conciliación.
+restoreAndOperate|documents|worker|Medir RPO y RTO, reconstruir objetos, conservar permisos y retención, y verificar objetivos de operación y soporte.

@@ -1,0 +1,8 @@
+# ID | fase | módulo | flujo | entidades | requisitos padres | necesidad
+DX-01|F05|identity|alta|membership authority_grant delegation|FR-001 FR-002 FR-013|Llaves compuestas por tenant y vigencia antes de otorgar o evaluar permisos, incluidas suplencias.
+DX-02|F07|risk|riesgo|risk_matrix_version risk_cell risk_assessment assessment_decision|FR-011 FR-012 FR-013|Serializar activación y decisión; congelar matriz y conservar evaluación por consecuencia.
+DX-03|F06|reporting|captura|reporter_identity report_access_token evidence|FR-004 FR-009 FR-044|Separar la bóveda, rotar tokens y conservar cuarentena hasta escaneo.
+DX-04|F08|mitigation|riesgo|action effectiveness_check control_application|FR-014 FR-015 FR-016|Bloquear cierre con falla activa y exigir criterio independiente.
+DX-05|F09|compliance|regulatorio|authority_notice authority_observation document_version|FR-019 FR-029 FR-050|Validar constancia por expediente, fase, fecha y versión.
+DX-06|F16|ai|datos|ai_run retrieval_citation usage_budget|FR-035 FR-053 FR-059 NFR-14|Revalidar autorización sobre citas al publicar y aislar IA del núcleo.
+DX-07|F04|documents|regulatorio|evidence legal_hold audit_event|NFR-04 NFR-05 FR-060|Restaurar metadatos junto con objetos verificando hash, retención y permisos.

@@ -1,0 +1,814 @@
+{
+  "AC-01": {
+    "statement": "Técnico envía reporte desde móvil; recibe folio y consulta estado sin conocer información no autorizada.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "FR-005"
+    ],
+    "phases": [
+      "F06",
+      "F18"
+    ]
+  },
+  "AC-02": {
+    "statement": "Reporte confidencial oculta identidad a responsable sin privilegio para descubrirla.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-002",
+      "FR-004"
+    ],
+    "phases": [
+      "F05",
+      "F18"
+    ]
+  },
+  "AC-03": {
+    "statement": "Al enviar evidencia, se conserva hash, versión, fecha, autor y permiso.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-009",
+      "FR-031"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F18"
+    ]
+  },
+  "AC-04": {
+    "statement": "Un reporte se relaciona con dos peligros y ambos con consecuencias distintas.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-007",
+      "FR-008"
+    ],
+    "phases": [
+      "F06",
+      "F18"
+    ]
+  },
+  "AC-05": {
+    "statement": "La escala del riesgo cambia de versión sin modificar evaluaciones aprobadas anteriores.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-006",
+      "FR-008",
+      "FR-011",
+      "FR-012"
+    ],
+    "phases": [
+      "F06",
+      "F07",
+      "F18"
+    ]
+  },
+  "AC-06": {
+    "statement": "Se bloquea la aprobación por rol no autorizado y se registra el intento.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-002",
+      "FR-006",
+      "FR-012",
+      "FR-013",
+      "FR-031",
+      "NFR-06"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F07",
+      "F18"
+    ]
+  },
+  "AC-07": {
+    "statement": "Un control ejecutado no se marca automáticamente «eficaz».",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-014",
+      "FR-015",
+      "FR-016"
+    ],
+    "phases": [
+      "F08",
+      "F18"
+    ]
+  },
+  "AC-08": {
+    "statement": "Control fallido permite reabrir acción, registrar causa y nueva evaluación residual.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-014",
+      "FR-015",
+      "FR-016",
+      "FR-017"
+    ],
+    "phases": [
+      "F08",
+      "F11",
+      "F18"
+    ]
+  },
+  "AC-09": {
+    "statement": "Investigación registra hechos, factores, conclusiones y aprobaciones sin sobreescribir el expediente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-010"
+    ],
+    "phases": [
+      "F07",
+      "F18"
+    ]
+  },
+  "AC-10": {
+    "statement": "Importación XLSX con errores devuelve filas rechazadas; no deja importación parcial no controlada.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-027",
+      "FR-038"
+    ],
+    "phases": [
+      "F13",
+      "F18"
+    ]
+  },
+  "AC-11": {
+    "statement": "Exportación reconstruye histórico autorizado con documentos y vínculos.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-028",
+      "FR-030",
+      "FR-033"
+    ],
+    "phases": [
+      "F10",
+      "F18"
+    ]
+  },
+  "AC-12": {
+    "statement": "Acta de Junta contiene acuerdos y tareas con responsables y seguimiento.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-015",
+      "FR-021"
+    ],
+    "phases": [
+      "F08",
+      "F12",
+      "F18"
+    ]
+  },
+  "AC-13": {
+    "statement": "Gestión de cambio exige evaluación previa cuando el procedimiento configurado lo indica.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-017",
+      "FR-024"
+    ],
+    "phases": [
+      "F11",
+      "F18"
+    ]
+  },
+  "AC-14": {
+    "statement": "Indicador presenta fórmula, numerador/denominador, período y datos fuente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-025",
+      "FR-026"
+    ],
+    "phases": [
+      "F11",
+      "F18"
+    ]
+  },
+  "AC-15": {
+    "statement": "Notificación «preparada» no se muestra como «presentada ante AFAC» sin constancia.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-029",
+      "FR-041"
+    ],
+    "phases": [
+      "F09",
+      "F13",
+      "F18"
+    ]
+  },
+  "AC-16": {
+    "statement": "Consulta semántica devuelve solo evidencia permitida y señala cuándo carece de sustento.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-030",
+      "FR-034",
+      "FR-035"
+    ],
+    "phases": [
+      "F10",
+      "F16",
+      "F18"
+    ]
+  },
+  "AC-17": {
+    "statement": "Prueba intertenant rechaza lectura/escritura directa, search y exportación.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-001",
+      "FR-031",
+      "FR-038",
+      "NFR-03"
+    ],
+    "phases": [
+      "F05",
+      "F13",
+      "F17",
+      "F18"
+    ]
+  },
+  "AC-18": {
+    "statement": "Restauración de backup reproduce registros y adjuntos de entorno de prueba.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "NFR-04",
+      "NFR-05",
+      "NFR-10",
+      "NFR-11"
+    ],
+    "phases": [
+      "F04",
+      "F18"
+    ]
+  },
+  "AC-19": {
+    "statement": "Usuario con rol técnico completa reporte en condiciones de conexión móvil regular.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "NFR-02",
+      "NFR-09"
+    ],
+    "phases": [
+      "F06",
+      "F17",
+      "F18"
+    ]
+  },
+  "AC-20": {
+    "statement": "Se demuestra ahorro de tiempo con protocolo antes/después y calidad equivalente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-058",
+      "NFR-12"
+    ],
+    "phases": [
+      "F14",
+      "F18"
+    ]
+  },
+  "AC-21": {
+    "statement": "Desde tenant vacío, completar alta y registrar faltantes sin inventar evidencias ni mostrar fase aprobada.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-001",
+      "FR-011",
+      "FR-019",
+      "FR-020",
+      "FR-043"
+    ],
+    "phases": [
+      "F05",
+      "F07",
+      "F09",
+      "F18"
+    ]
+  },
+  "AC-22": {
+    "statement": "QR revocado o alterado no permite envío fuera del ámbito; reporte válido recibe un solo folio ante reintento.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "FR-038",
+      "FR-044",
+      "FR-045",
+      "NFR-13",
+      "NFR-15"
+    ],
+    "phases": [
+      "F06",
+      "F13",
+      "F18"
+    ]
+  },
+  "AC-23": {
+    "statement": "Captura simple cumple objetivo de tiempo y completitud; medir n, mediana y errores.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "NFR-09",
+      "NFR-13"
+    ],
+    "phases": [
+      "F06",
+      "F17",
+      "F18"
+    ]
+  },
+  "AC-24": {
+    "statement": "Borrador se recupera sin divulgar información protegida; fallo de conexión no duplica registros.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "FR-045",
+      "NFR-13"
+    ],
+    "phases": [
+      "F06",
+      "F18"
+    ]
+  },
+  "AC-25": {
+    "statement": "Retroalimentación al notificante no revela identidad o datos ajenos.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-004",
+      "FR-005",
+      "FR-023",
+      "FR-046",
+      "FR-057",
+      "NFR-15"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F12",
+      "F18"
+    ]
+  },
+  "AC-26": {
+    "statement": "Observación proactiva registra fuente/evidencia y se vincula a peligro sin crear evento histórico inexistente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-007",
+      "FR-008",
+      "FR-037",
+      "FR-047"
+    ],
+    "phases": [
+      "F06",
+      "F13",
+      "F18"
+    ]
+  },
+  "AC-27": {
+    "statement": "Bandeja muestra pendientes correctos por usuario, suplencia y autoridad; no permite autoaprobación prohibida.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-002",
+      "FR-013",
+      "FR-032",
+      "FR-048"
+    ],
+    "phases": [
+      "F05",
+      "F07",
+      "F08",
+      "F18"
+    ]
+  },
+  "AC-28": {
+    "statement": "Generación de reporte, evaluación y CAPA reutiliza datos con snapshot y versión de plantilla; valores coinciden con expediente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-028",
+      "FR-049"
+    ],
+    "phases": [
+      "F10",
+      "F18"
+    ]
+  },
+  "AC-29": {
+    "statement": "Observación de AFAC conserva referencia, respuesta y constancia; sin evidencia no marca resolución oficial.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-019",
+      "FR-020",
+      "FR-029",
+      "FR-050"
+    ],
+    "phases": [
+      "F09",
+      "F18"
+    ]
+  },
+  "AC-30": {
+    "statement": "Comparar manuales, generar registro de enmiendas, páginas efectivas y versión integrada; conservar versión anterior.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-018",
+      "FR-051"
+    ],
+    "phases": [
+      "F10",
+      "F18"
+    ]
+  },
+  "AC-31": {
+    "statement": "Cambio normativo se registra con vigencia y revisión humana sin reescribir decisiones históricas.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-019",
+      "FR-052"
+    ],
+    "phases": [
+      "F09",
+      "F18"
+    ]
+  },
+  "AC-32": {
+    "statement": "Asistencia de manual, si se habilita, distingue evidencia localizada de faltante y cita página; no declara conformidad automática.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-035",
+      "FR-053"
+    ],
+    "phases": [
+      "F16",
+      "F18"
+    ]
+  },
+  "AC-33": {
+    "statement": "Caso externo conserva fuente y limitaciones; no genera peligro local automáticamente.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-007",
+      "FR-034",
+      "FR-047",
+      "FR-054"
+    ],
+    "phases": [
+      "F06",
+      "F13",
+      "F16",
+      "F18"
+    ]
+  },
+  "AC-34": {
+    "statement": "Dashboard vacío diferencia cero, sin datos y denominador faltante; no calcula tasa inválida.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-025",
+      "FR-026",
+      "FR-056",
+      "NFR-14"
+    ],
+    "phases": [
+      "F11",
+      "F17",
+      "F18"
+    ]
+  },
+  "AC-35": {
+    "statement": "Presupuesto IA agotado o proveedor caído: núcleo SMS y exportaciones siguen funcionando.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-035",
+      "FR-039",
+      "FR-059",
+      "NFR-01",
+      "NFR-08",
+      "NFR-14",
+      "NFR-16"
+    ],
+    "phases": [
+      "F04",
+      "F16",
+      "F17",
+      "F18"
+    ]
+  },
+  "AC-36": {
+    "statement": "Medir tiempo de preparación documental frente a tarea manual equivalente y registrar errores/completitud.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-049",
+      "FR-058"
+    ],
+    "phases": [
+      "F10",
+      "F14",
+      "F18"
+    ]
+  },
+  "AC-37": {
+    "statement": "Exportación portable incluye manifiesto, relaciones, versiones y hashes comprobables.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-009",
+      "FR-018",
+      "FR-028",
+      "FR-031",
+      "FR-033",
+      "FR-060",
+      "NFR-07"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F10",
+      "F18"
+    ]
+  },
+  "AC-38": {
+    "statement": "Clasificación/recuperación semántica P1 supera baseline y criterios acordados; si no, flag apagado y fuera de promesa comercial.",
+    "legacy_assignment": "18 / fase propietaria",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-034",
+      "FR-036",
+      "FR-040",
+      "FR-055"
+    ],
+    "phases": [
+      "F15",
+      "F16",
+      "F18"
+    ]
+  },
+  "ACX-01": {
+    "statement": "Crear dos tenants y otorgamiento expirado; verificar rechazo de referencia cruzada, revocación efectiva y auditoría de denegación sin datos protegidos.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-001",
+      "FR-002",
+      "FR-031",
+      "NFR-06",
+      "DX-01"
+    ],
+    "phases": [
+      "F05"
+    ]
+  },
+  "ACX-02": {
+    "statement": "Activar matriz sin una celda y conceder autoridad caducada; rechazar ambas operaciones. Dos aprobaciones simultáneas producen una sola decisión y versión.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-011",
+      "FR-012",
+      "FR-013",
+      "DX-02"
+    ],
+    "phases": [
+      "F07"
+    ]
+  },
+  "ACX-03": {
+    "statement": "Consultar reporte protegido por listado, búsqueda, exportación y RAG; identidad ausente. Revocar QR y verificar que no permite nuevas capturas. Evidencia cuarentenada no admite descarga.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-004",
+      "FR-009",
+      "FR-044",
+      "NFR-15",
+      "DX-03"
+    ],
+    "phases": [
+      "F05",
+      "F06"
+    ]
+  },
+  "ACX-04": {
+    "statement": "Ejecutar acción y registrar una verificación ineficaz; intentar cierre, comprobar bloqueo y reapertura con reevaluación.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-014",
+      "FR-015",
+      "FR-016",
+      "FR-032",
+      "DX-04"
+    ],
+    "phases": [
+      "F08"
+    ]
+  },
+  "ACX-05": {
+    "statement": "Actualizar texto normativo sin reescribir revisiones de expedientes; intentar registrar aprobación sin constancia exacta y verificar rechazo.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-019",
+      "FR-020",
+      "FR-029",
+      "FR-050",
+      "FR-052",
+      "DX-05"
+    ],
+    "phases": [
+      "F09"
+    ]
+  },
+  "ACX-06": {
+    "statement": "Renderizar dos veces la misma instantánea y cotejar contenido y hash bajo entorno fijado; recomponer expediente y negar a quien perdió acceso.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-018",
+      "FR-028",
+      "FR-030",
+      "FR-033",
+      "FR-049",
+      "FR-051",
+      "FR-060",
+      "NFR-07"
+    ],
+    "phases": [
+      "F10"
+    ]
+  },
+  "ACX-07": {
+    "statement": "Motivar N/A, intentar presentar tasa sin denominador y registrar cambio sin revisión previa exigida; verificar guardas y cobertura visible.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-017",
+      "FR-024",
+      "FR-025",
+      "FR-026",
+      "FR-056"
+    ],
+    "phases": [
+      "F11"
+    ]
+  },
+  "ACX-08": {
+    "statement": "Registrar simulacro, acuerdo, formación y comunicación; comprobar enlaces, público autorizado y ausencia de ranking individual.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-021",
+      "FR-022",
+      "FR-023",
+      "FR-057"
+    ],
+    "phases": [
+      "F12"
+    ]
+  },
+  "ACX-09": {
+    "statement": "Previsualizar lote mixto, reenviar commit, reconciliar y revisar antecedente. Sin autorización no existe envío oficial ni mutación del ERP.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-027",
+      "FR-037",
+      "FR-038",
+      "FR-041",
+      "FR-042",
+      "FR-054"
+    ],
+    "phases": [
+      "F13"
+    ]
+  },
+  "ACX-10": {
+    "statement": "Revocar ACL tras recuperar pasajes, agotar presupuesto y simular caída; bloquear citas, proveedor y exceso, manteniendo núcleo y exportación disponibles.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-034",
+      "FR-035",
+      "FR-053",
+      "FR-059",
+      "NFR-14",
+      "NFR-16",
+      "DX-06"
+    ],
+    "phases": [
+      "F16",
+      "F17"
+    ]
+  },
+  "ACX-11": {
+    "statement": "Comparar línea base temporal y bilingüe, calibración y abstención. Si no pasa las tolerancias predefinidas, conservar flag apagado.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-036",
+      "FR-040",
+      "FR-055"
+    ],
+    "phases": [
+      "F15"
+    ]
+  },
+  "ACX-12": {
+    "statement": "Restaurar BD y objetos con manifiesto, medir RPO/RTO y verificar alertas. Ejecutar migración adelante y recuperación con staging aislado.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "NFR-04",
+      "NFR-05",
+      "NFR-10",
+      "NFR-11",
+      "DX-07"
+    ],
+    "phases": [
+      "F04"
+    ]
+  },
+  "ACX-13": {
+    "statement": "Aplicar carga mínima de referencia, medir p95 objetivo y calcular disponibilidad con exclusiones publicadas. Simular incidente de soporte y verificar atención contra contrato aprobado.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "NFR-01",
+      "NFR-02",
+      "NFR-03",
+      "NFR-12"
+    ],
+    "phases": [
+      "F04",
+      "F17",
+      "F18"
+    ]
+  },
+  "ACX-14": {
+    "statement": "Conciliar almacenamiento, trabajos e IA frente a factura y eventos; verificar tope concurrente de IA y cargos separados de soporte.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-039",
+      "FR-059",
+      "NFR-08",
+      "NFR-16"
+    ],
+    "phases": [
+      "F17"
+    ]
+  },
+  "ACX-15": {
+    "statement": "Completar captura móvil por teclado y lector, desconectar y recuperar borrador autorizado. Medir mediana ≤60 s con todos los campos obligatorios.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-003",
+      "FR-045",
+      "NFR-09",
+      "NFR-13"
+    ],
+    "phases": [
+      "F06",
+      "F17"
+    ]
+  },
+  "ACX-16": {
+    "statement": "Aportar documento con instrucciones no confiables; verificar que sólo produce evidencia citada o abstención y no obtiene permisos ni emite comandos.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-035",
+      "FR-053",
+      "NFR-14",
+      "DX-06"
+    ],
+    "phases": [
+      "F16",
+      "F17"
+    ]
+  },
+  "ACX-17": {
+    "statement": "Comparar tareas emparejadas con tiempos activos, errores y completitud. Verificar cálculo agregado y traza reproducible sin ranking por persona.",
+    "status": "futura sin ejecución",
+    "requirements": [
+      "FR-058"
+    ],
+    "phases": [
+      "F14"
+    ]
+  }
+}

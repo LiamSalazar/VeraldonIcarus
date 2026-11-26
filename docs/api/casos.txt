@@ -1,0 +1,33 @@
+# requisitos FR | caso de uso | invariantes | secuencia HTTP o proceso interno
+1 43|Alta vacía y configuración por organización|INV-01 INV-05|createOrganization listOrganizations getOrganization createSite createTeam listTeams createPolicy policy_version_approve tenant_activate
+2|Emitir, aceptar y administrar pertenencia y autoridad|INV-05 INV-16|inviteMember acceptInvitation declineInvitation revokeInvitation reissueInvitation listMemberships getMembership listRoles listRolePermissions grantAuthority revokeAuthority delegateAuthority
+3 6 45|Capturar, recuperar borrador y recibir por sesión autorizada|INV-02 INV-07|createReport getReport reviseReportDraft report_submit report_triage submitQr ::draftRecovery
+4|Consultar y aplicar modalidad aprobada, guardar o revelar identidad con custodia|INV-04 INV-07|createPolicy policy_version_approve readCapturePolicy submitQr discloseReportIdentity
+5 46|Entregar acuse, consultar reporte propio y publicar retroalimentación|INV-03 INV-04|submitQr trackReport prepareFeedback publishFeedback
+7 8 47|Revisar fuentes y taxonomía, confirmar peligros y registrar consecuencias|INV-02 INV-10|createTaxonomy taxonomy_version_approve addTaxonomyTerm createIdentification hazard_identification_confirm createHazard linkReportHazard hazard_confirm addConsequence listConsequences getConsequence
+9|Custodiar evidencia, verificar cuarentena y adjuntar al expediente|INV-02 INV-04|reserveEvidenceUpload finalizeEvidence attachReportEvidence getEvidence downloadEvidence ::scanner
+10|Investigar, revisar conclusión y conservar versiones y hallazgos|INV-10|openInvestigation investigation_start recordTimelineEvent addFinding finding_confirm investigation_request_review investigation_approve listTimeline listFindings listInvestigationRevisions
+11 12 13|Configurar matriz, evaluar y decidir con historia de controles y evidencia|INV-06 INV-16|createRiskMethod createRiskMatrix risk_matrix_version_activate requestAssessment linkAssessmentControl linkAssessmentEvidence decideAssessment getAssessment readRiskDecision listAssessmentControls listAssessmentEvidence
+14 15 16 32 48|Registrar barreras y CAPA, ejecutar, verificar y reabrir|INV-08 INV-11|createControl control_enable planControlApplication control_application_apply assignAction action_start linkActionEvidence action_complete planEffectiveness effectiveness_check_verify_ineffective action_reopen requestAssessment effectiveness_check_verify_effective action_close listTasks
+17|Programar auditoría y revisar criterios y hallazgos|INV-10|createAudit audit_start recordAuditItem listAuditItems audit_request_review audit_close
+18 49 51|Biblioteca, revisiones y generación determinista|INV-09 INV-13|createDocument createDocumentVersion getDocumentVersion document_version_review document_version_approve_internal createAmendment listAmendments listEffectivePages generateDocument getJob
+19 20 52|Versionar catálogo, evaluar aplicabilidad, gestionar faltantes y plan|INV-09 INV-10|::regulatoryImport listRequirements reviewApplicability createGap gap_item_identify gap_item_resolve createMilestone listMilestones implementation_milestone_complete_internal
+21|Convocar y documentar acuerdos|INV-15|scheduleMeeting listMeetings recordMeetingDecision
+22|Aprobar plan, programar simulacro y registrar resultados|INV-15|createEmergencyPlan scheduleExercise recordExerciseResult listExercises
+23 57|Formación, competencia y difusión autorizadas|INV-15|scheduleTraining listTraining getTraining recordQualification prepareCommunication publishCommunication acknowledgeCommunication
+24|Evaluar cambio y verificar resultado|INV-10 INV-08|createChange change_request_request_review change_request_approve change_request_implement change_request_verify getChange
+25 26 56|Definir objetivo, calcular y leer indicadores con cobertura|INV-14|createObjective createMetric listDefinitions ::calculateIndicators listIndicators
+27 38|Validar lote, consultar errores y confirmar con idempotencia|INV-11|previewImport getImport listImportRows commitImport ::importReconciliation
+28 33 60|Generar y recuperar expediente portable autorizado|INV-13|generateDocument requestExport getJob downloadJobResult ::publishExport
+29 41|Preparar aviso y asociar constancias o usar conector autorizado|INV-09 INV-11|createNotice authority_notice_prepare authority_notice_record_filing authority_notice_record_outcome listNotices getNotice ::authorizedAfacConnector
+30|Consultar folio, catálogo y referencias disponibles|INV-01|listReports listDocuments listHazards searchSafetyRecords
+31|Registrar decisiones y accesos críticos|INV-01 INV-11|::auditAppend
+34 35 53|Consultar evidencia y revisar IA según permisos y presupuesto|INV-12|searchSafetyRecords listExternalCases queryIntelligence startManualReview getJob getIntelligenceRun listIntelligenceCitations reviewIntelligence
+36 40 55|Validar, versionar y activar modelo por organización|INV-12|::evaluateModel model_version_enable model_version_disable
+37|Administrar referencias a equipos y componentes|INV-01 INV-11|createAssetReference listAssetReferences
+39 59|Configurar límites y conciliar costos|INV-12|setUsageBudget listUsageCosts ::reserveAiBudget
+42|Intercambiar datos con ERP/MRO tras habilitación autorizada|INV-01 INV-11|previewImport requestExport ::authorizedMroConnector
+44|Administrar QR, intercambiar secreto y enviar con reserva de carga|INV-02 INV-03|createCaptureQr rotateQr listQrCredentials exchangeQr readCapturePolicy reserveQrUpload submitQr revokeQr
+50|Registrar observación, preparar respuesta y resolver con constancia|INV-09|createObservation createObservationResponse authority_observation_prepare authority_observation_record_filing authority_observation_resolve getObservation listObservationResponses
+54|Ingerir y revisar casos externos sin crear eventos internos|INV-12|::externalIngest listExternalCases reviewExternalCase
+58|Medir eficiencia sin identificación individual|INV-14 INV-15|::recordValueStudy listValueStudies requestExport

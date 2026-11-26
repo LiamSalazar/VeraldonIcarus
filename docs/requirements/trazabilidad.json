@@ -1,0 +1,2477 @@
+{
+  "FR-001": {
+    "statement": "Administrar organizaciones, bases y áreas con aislamiento lógico por tenant.",
+    "priority": "P0",
+    "phase": "F05",
+    "legacy_phase": "05",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-17",
+      "AC-21",
+      "ACX-01"
+    ],
+    "module": "identity",
+    "flow": "alta",
+    "entities": [
+      "tenant",
+      "site",
+      "team"
+    ],
+    "sources": [
+      "MX-02"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "alta",
+      "permisos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-002": {
+    "statement": "Gestionar perfiles, invitación, desactivación, suplencia y MFA de administradores.",
+    "priority": "P0",
+    "phase": "F05",
+    "legacy_phase": "05",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-02",
+      "AC-06",
+      "AC-27",
+      "ACX-01"
+    ],
+    "module": "identity",
+    "flow": "alta",
+    "entities": [
+      "user_ref",
+      "membership",
+      "membership_invitation",
+      "role",
+      "authority_grant",
+      "delegation"
+    ],
+    "sources": [
+      "MX-02",
+      "MX-03",
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-01",
+      "EXT-04"
+    ],
+    "screens": [
+      "acceso",
+      "permisos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-003": {
+    "statement": "Captura móvil/PC mediante QR/enlace o sesión; formulario progresivo, borrador y envío idempotente con campos locales exigidos.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-01",
+      "AC-19",
+      "AC-22",
+      "AC-23",
+      "AC-24",
+      "ACX-15"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "report_draft_access",
+      "policy_version"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "reportar"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-004": {
+    "statement": "Modalidades identificado, confidencial y anónimo solo si autorizado; explicación visible de acceso, privacidad y límites.",
+    "priority": "P0",
+    "phase": "F05",
+    "legacy_phase": "05",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-02",
+      "AC-25",
+      "ACX-03"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "reporter_identity",
+      "report_draft_access",
+      "policy_version"
+    ],
+    "sources": [
+      "MX-07",
+      "MX-16",
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-04",
+      "EXT-01"
+    ],
+    "screens": [
+      "reportar"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-005": {
+    "statement": "Acuse interno con folio, seguimiento seguro y retroalimentación sin revelar información protegida.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-01",
+      "AC-25"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "followup_message",
+      "report_access_token"
+    ],
+    "sources": [
+      "MX-07",
+      "MX-13"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "seguimiento"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-006": {
+    "statement": "Separar evaluación de quien notifica de evaluación formal del gestor SMS.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-05",
+      "AC-06"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "risk_assessment"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "reportar",
+      "evaluacion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-007": {
+    "statement": "Vincular reportes, auditorías, inspecciones, cambios y antecedentes revisados a peligros y consecuencias reales.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-04",
+      "AC-26",
+      "AC-33"
+    ],
+    "module": "hazards",
+    "flow": "investigacion",
+    "entities": [
+      "hazard",
+      "report_hazard",
+      "hazard_identification",
+      "consequence"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "peligros"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-008": {
+    "statement": "Taxonomía de peligros, fuentes y actividades versionada, configurable y revisada por especialista.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-04",
+      "AC-05",
+      "AC-26"
+    ],
+    "module": "identity",
+    "flow": "investigacion",
+    "entities": [
+      "taxonomy_version",
+      "taxonomy_term"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "peligros"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-009": {
+    "statement": "Capturar evidencia documental con hash, permisos, metadata y revisión.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-03",
+      "AC-37",
+      "ACX-03"
+    ],
+    "module": "documents",
+    "flow": "captura",
+    "entities": [
+      "evidence"
+    ],
+    "sources": [
+      "MX-07",
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-01",
+      "EXT-04"
+    ],
+    "screens": [
+      "reportar"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-010": {
+    "statement": "Registrar investigaciones, cronologías, hipótesis, factores y conclusiones aprobadas.",
+    "priority": "P0",
+    "phase": "F07",
+    "legacy_phase": "07",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-09"
+    ],
+    "module": "investigations",
+    "flow": "investigacion",
+    "entities": [
+      "investigation",
+      "finding",
+      "timeline_event",
+      "investigation_revision"
+    ],
+    "sources": [
+      "MX-09"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "investigacion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-011": {
+    "statement": "Configurar matrices y umbrales de tolerabilidad conforme al manual del cliente.",
+    "priority": "P0",
+    "phase": "F07",
+    "legacy_phase": "07",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-05",
+      "AC-21",
+      "ACX-02"
+    ],
+    "module": "risk",
+    "flow": "riesgo",
+    "entities": [
+      "risk_method",
+      "risk_matrix_version",
+      "risk_probability",
+      "risk_severity",
+      "risk_cell"
+    ],
+    "sources": [
+      "MX-08"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "configuracion",
+      "evaluacion",
+      "matriz"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-012": {
+    "statement": "Conservar evaluación inicial, residual, fecha, autor, justificación y matriz histórica.",
+    "priority": "P0",
+    "phase": "F07",
+    "legacy_phase": "07",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-05",
+      "AC-06",
+      "ACX-02"
+    ],
+    "module": "risk",
+    "flow": "riesgo",
+    "entities": [
+      "risk_assessment",
+      "risk_cell",
+      "assessment_control",
+      "assessment_decision"
+    ],
+    "sources": [
+      "MX-08"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "evaluacion",
+      "historial"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-013": {
+    "statement": "Exigir autorización para decisiones conforme a la matriz de autoridad del cliente.",
+    "priority": "P0",
+    "phase": "F07",
+    "legacy_phase": "07",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-06",
+      "AC-27",
+      "ACX-02"
+    ],
+    "module": "risk",
+    "flow": "riesgo",
+    "entities": [
+      "assessment_decision",
+      "authority_grant",
+      "delegation"
+    ],
+    "sources": [
+      "MX-02",
+      "MX-08"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "configuracion",
+      "evaluacion",
+      "matriz",
+      "historial",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-014": {
+    "statement": "Administrar controles existentes y propuestos, efectividad esperada y vínculos.",
+    "priority": "P0",
+    "phase": "F08",
+    "legacy_phase": "08",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-07",
+      "AC-08",
+      "ACX-04"
+    ],
+    "module": "mitigation",
+    "flow": "riesgo",
+    "entities": [
+      "control",
+      "control_application",
+      "assessment_control"
+    ],
+    "sources": [
+      "MX-08"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "controles"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-015": {
+    "statement": "Gestionar acciones, responsables, plazos, evidencias, alertas y reaperturas.",
+    "priority": "P0",
+    "phase": "F08",
+    "legacy_phase": "08",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-07",
+      "AC-08",
+      "AC-12",
+      "ACX-04"
+    ],
+    "module": "mitigation",
+    "flow": "riesgo",
+    "entities": [
+      "action",
+      "notification"
+    ],
+    "sources": [
+      "MX-08",
+      "MX-11"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "mitigaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-016": {
+    "statement": "Separar prueba de ejecución, verificación de eficacia y cierre definitivo.",
+    "priority": "P0",
+    "phase": "F08",
+    "legacy_phase": "08",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-07",
+      "AC-08",
+      "ACX-04"
+    ],
+    "module": "mitigation",
+    "flow": "riesgo",
+    "entities": [
+      "effectiveness_check",
+      "action",
+      "control_application"
+    ],
+    "sources": [
+      "MX-08",
+      "MX-11"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "historial",
+      "eficacia"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-017": {
+    "statement": "Crear e inspeccionar listas de auditoría versionadas y hallazgos.",
+    "priority": "P0",
+    "phase": "F11",
+    "legacy_phase": "11",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-08",
+      "AC-13",
+      "ACX-07"
+    ],
+    "module": "assurance",
+    "flow": "garantia",
+    "entities": [
+      "checklist_version",
+      "checklist_item",
+      "audit",
+      "audit_item",
+      "finding"
+    ],
+    "sources": [
+      "MX-09",
+      "MX-11"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "auditorias"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-018": {
+    "statement": "Biblioteca SMS, versiones, vigencias, permisos, archivo, comparación y control de enmiendas.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-30",
+      "AC-37",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "document",
+      "document_version",
+      "amendment",
+      "effective_page",
+      "document_section",
+      "retention_policy"
+    ],
+    "sources": [
+      "MX-05",
+      "MX-06",
+      "MX-19"
+    ],
+    "dependencies": [
+      "EXT-02",
+      "EXT-04",
+      "EXT-01"
+    ],
+    "screens": [
+      "biblioteca",
+      "comparacion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-019": {
+    "statement": "Matriz normativa con fuentes, vigencias, cambios, evidencia y revisión humana; no declarar conformidad automáticamente.",
+    "priority": "P0",
+    "phase": "F09",
+    "legacy_phase": "09",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-21",
+      "AC-29",
+      "AC-31",
+      "ACX-05"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "requirement_version",
+      "regulatory_revision",
+      "applicability",
+      "compliance_evidence"
+    ],
+    "sources": [
+      "MX-14"
+    ],
+    "dependencies": [
+      "EXT-02",
+      "EXT-07"
+    ],
+    "screens": [
+      "implementacion",
+      "faltantes"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-020": {
+    "statement": "Análisis de faltantes, Gantt, responsables, dependencias y evidencias por fase, incluso desde organización vacía.",
+    "priority": "P0",
+    "phase": "F09",
+    "legacy_phase": "09",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-21",
+      "AC-29",
+      "ACX-05"
+    ],
+    "module": "implementation",
+    "flow": "regulatorio",
+    "entities": [
+      "gap_item",
+      "implementation_milestone",
+      "milestone_dependency"
+    ],
+    "sources": [
+      "MX-14"
+    ],
+    "dependencies": [
+      "EXT-02"
+    ],
+    "screens": [
+      "implementacion",
+      "faltantes",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-021": {
+    "statement": "Registro de Junta de Control: convocatorias, asistentes, acuerdos y acciones.",
+    "priority": "P0",
+    "phase": "F12",
+    "legacy_phase": "12",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-12",
+      "ACX-08"
+    ],
+    "module": "governance",
+    "flow": "garantia",
+    "entities": [
+      "meeting",
+      "meeting_attendee",
+      "decision"
+    ],
+    "sources": [
+      "MX-01",
+      "MX-03"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "junta"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-022": {
+    "statement": "Registro de plan de emergencias, simulacros y acciones derivadas.",
+    "priority": "P0",
+    "phase": "F12",
+    "legacy_phase": "12",
+    "legacy_note": "Definir prueba dedicada en diseño detallado; no omitir.",
+    "tests": [
+      "ACX-08"
+    ],
+    "module": "emergency",
+    "flow": "garantia",
+    "entities": [
+      "emergency_plan",
+      "exercise",
+      "action"
+    ],
+    "sources": [
+      "MX-04"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "emergencias"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-023": {
+    "statement": "Capacitación, comunicación, evidencias, cultura de reporte y mecanismos de retroalimentación.",
+    "priority": "P0",
+    "phase": "F12",
+    "legacy_phase": "12",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-25",
+      "ACX-08"
+    ],
+    "module": "governance",
+    "flow": "garantia",
+    "entities": [
+      "training",
+      "qualification",
+      "communication",
+      "acknowledgement"
+    ],
+    "sources": [
+      "MX-01",
+      "MX-12",
+      "MX-13"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "capacitacion",
+      "comunicaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-024": {
+    "statement": "Gestión de cambios potencialmente relevantes para seguridad y reevaluación.",
+    "priority": "P0",
+    "phase": "F11",
+    "legacy_phase": "11",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-13",
+      "ACX-07"
+    ],
+    "module": "assurance",
+    "flow": "garantia",
+    "entities": [
+      "change_request",
+      "change_hazard",
+      "assessment_decision"
+    ],
+    "sources": [
+      "MX-10"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "cambios"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-025": {
+    "statement": "Objetivos, SPI/SPT, fórmula, período, procedencia, denominador y condiciones mínimas de interpretación.",
+    "priority": "P0",
+    "phase": "F11",
+    "legacy_phase": "11",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-14",
+      "AC-34",
+      "ACX-07"
+    ],
+    "module": "analytics",
+    "flow": "garantia",
+    "entities": [
+      "objective",
+      "metric_definition",
+      "metric_value",
+      "exposure_record"
+    ],
+    "sources": [
+      "MX-01",
+      "MX-09",
+      "MX-11"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "indicadores",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-026": {
+    "statement": "Dashboard con estados vacíos, información insuficiente, valores cero diferenciados y filtros.",
+    "priority": "P0",
+    "phase": "F11",
+    "legacy_phase": "11",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-14",
+      "AC-34",
+      "ACX-07"
+    ],
+    "module": "analytics",
+    "flow": "garantia",
+    "entities": [
+      "metric_value",
+      "exposure_record"
+    ],
+    "sources": [
+      "MX-09"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "indicadores",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-027": {
+    "statement": "Importar Excel/CSV con mapeo, validación, reversión y registro; opcional durante alta si no hay historial.",
+    "priority": "P0",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-10",
+      "ACX-09"
+    ],
+    "module": "integrations",
+    "flow": "datos",
+    "entities": [
+      "import_batch",
+      "import_row",
+      "idempotency_key"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-028": {
+    "statement": "Exportar CSV/XLSX/PDF y documentos reproducibles basados en expedientes, con permisos y versiones.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-11",
+      "AC-28",
+      "AC-37",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "generated_artifact",
+      "template_version",
+      "job"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "expedientes",
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-029": {
+    "statement": "Preparar expedientes regulatorios por fase y reportes oficiales; presentación solo con constancia verificable.",
+    "priority": "P0",
+    "phase": "F09",
+    "legacy_phase": "09",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-15",
+      "AC-29",
+      "ACX-05"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "authority_notice",
+      "implementation_milestone",
+      "evidence"
+    ],
+    "sources": [
+      "MX-15",
+      "MX-16",
+      "MX-17"
+    ],
+    "dependencies": [
+      "EXT-02",
+      "EXT-03",
+      "EXT-01"
+    ],
+    "screens": [
+      "observaciones",
+      "expedientes",
+      "notificaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-030": {
+    "statement": "Buscar por texto, filtros, folio, actividad, peligro, equipo y estado.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-11",
+      "AC-16",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "document_version",
+      "hazard",
+      "asset_reference",
+      "report"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "biblioteca"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-031": {
+    "statement": "Bitácora inmutable a nivel aplicación de cambios, accesos sensibles y aprobaciones.",
+    "priority": "P0",
+    "phase": "F05",
+    "legacy_phase": "05",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-03",
+      "AC-06",
+      "AC-17",
+      "AC-37",
+      "ACX-01"
+    ],
+    "module": "auditlog",
+    "flow": "alta",
+    "entities": [
+      "audit_event"
+    ],
+    "sources": [
+      "MX-06",
+      "MX-16",
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-04",
+      "EXT-01"
+    ],
+    "screens": [
+      "permisos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-032": {
+    "statement": "Bandeja y recordatorios por rol, vencimiento y prioridad aprobada; digest y escalamiento configurables.",
+    "priority": "P0",
+    "phase": "F08",
+    "legacy_phase": "08",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-27",
+      "ACX-04"
+    ],
+    "module": "workflow",
+    "flow": "riesgo",
+    "entities": [
+      "task_inbox",
+      "notification",
+      "job"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "bandeja",
+      "mitigaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-033": {
+    "statement": "Permitir descarga total de datos propios al término del servicio.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-11",
+      "AC-37",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "datos",
+    "entities": [
+      "generated_artifact",
+      "job",
+      "evidence"
+    ],
+    "sources": [
+      "MX-06"
+    ],
+    "dependencies": [
+      "EXT-04"
+    ],
+    "screens": [
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-034": {
+    "statement": "Buscar casos internos y externos con filtros, procedencia, límites de aplicabilidad y revisión.",
+    "priority": "P1",
+    "phase": "F16",
+    "legacy_phase": "16",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-16",
+      "AC-33",
+      "AC-38",
+      "ACX-10"
+    ],
+    "module": "ai",
+    "flow": "datos",
+    "entities": [
+      "external_case",
+      "external_case_review",
+      "document_version",
+      "retrieval_citation"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "observatorio"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-035": {
+    "statement": "Asistente RAG de documentos y mitigaciones; citas granulares, vigencia, revisión y abstención.",
+    "priority": "P1",
+    "phase": "F16",
+    "legacy_phase": "16",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-16",
+      "AC-32",
+      "AC-35",
+      "ACX-10",
+      "ACX-16"
+    ],
+    "module": "ai",
+    "flow": "datos",
+    "entities": [
+      "ai_run",
+      "retrieval_citation",
+      "ai_review_event"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-04"
+    ],
+    "screens": [
+      "asistente"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-036": {
+    "statement": "Clasificación asistida con evaluación en español del dominio, abstención y registro de correcciones.",
+    "priority": "P1",
+    "phase": "F15",
+    "legacy_phase": "15",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-38",
+      "ACX-11"
+    ],
+    "module": "ml",
+    "flow": "datos",
+    "entities": [
+      "model_version",
+      "model_review"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-05"
+    ],
+    "screens": [
+      "asistente"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-037": {
+    "statement": "Catálogo de equipos/tareas/componentes como metadatos, sin reemplazar MRO.",
+    "priority": "P1",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-26",
+      "ACX-09"
+    ],
+    "module": "integrations",
+    "flow": "datos",
+    "entities": [
+      "asset_reference"
+    ],
+    "sources": [
+      "MX-19"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "observatorio"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-038": {
+    "statement": "API versionada para importaciones integradas con seguridad e idempotencia.",
+    "priority": "P1",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-10",
+      "AC-17",
+      "AC-22",
+      "ACX-09"
+    ],
+    "module": "integrations",
+    "flow": "datos",
+    "entities": [
+      "import_batch",
+      "import_row",
+      "idempotency_key"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-039": {
+    "statement": "Controlar gasto, cuotas y almacenamiento por tenant; núcleo SMS siempre disponible sin IA.",
+    "priority": "P0",
+    "phase": "F17",
+    "legacy_phase": "17",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-35",
+      "ACX-14"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "usage_cost",
+      "usage_budget"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "costos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-040": {
+    "statement": "Investigar modelos de recurrencia, retraso y anomalías; activar solo con datos suficientes y validación prospectiva.",
+    "priority": "P2",
+    "phase": "F15",
+    "legacy_phase": "15",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-38",
+      "ACX-11"
+    ],
+    "module": "ml",
+    "flow": "datos",
+    "entities": [
+      "model_version",
+      "model_review",
+      "exposure_record"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-05"
+    ],
+    "screens": [
+      "asistente"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-041": {
+    "statement": "Integraciones automáticas AFAC exclusivamente por mecanismo oficial autorizado.",
+    "priority": "P2",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-15",
+      "ACX-09"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "authority_notice",
+      "evidence"
+    ],
+    "sources": [
+      "MX-17"
+    ],
+    "dependencies": [
+      "EXT-03"
+    ],
+    "screens": [
+      "notificaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-042": {
+    "statement": "Integraciones bidireccionales profundas con ERP/MRO de terceros.",
+    "priority": "P2",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Definir prueba dedicada en diseño detallado; no omitir.",
+    "tests": [
+      "ACX-09"
+    ],
+    "module": "integrations",
+    "flow": "datos",
+    "entities": [
+      "asset_reference",
+      "import_batch",
+      "audit_event"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-043": {
+    "statement": "Onboarding guiado: organización vacía, roles, áreas, estado de implementación, catálogo y lista de configuración; bloquear publicación de decisiones hasta validar parámetros críticos.",
+    "priority": "P0",
+    "phase": "F05",
+    "legacy_phase": "05",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-21"
+    ],
+    "module": "identity",
+    "flow": "alta",
+    "entities": [
+      "tenant",
+      "site",
+      "policy_version",
+      "authority_grant"
+    ],
+    "sources": [
+      "MX-14"
+    ],
+    "dependencies": [
+      "EXT-01",
+      "EXT-02"
+    ],
+    "screens": [
+      "alta",
+      "configuracion",
+      "implementacion",
+      "permisos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-044": {
+    "statement": "Acceso QR por organización/base, token revocable, protección antiabuso, expiración de sesiones y registro seguro de recepción; sin exponer directorio ni expedientes.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-22",
+      "ACX-03"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "capture_qr",
+      "capture_credential",
+      "capture_exchange",
+      "capture_session",
+      "report_access_token",
+      "upload_reservation",
+      "report",
+      "idempotency_key"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "reportar"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-045": {
+    "statement": "Guardar borradores seguros, reintentar sin duplicar y confirmar envío; dictado nativo opcional sin contratar API adicional.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-22",
+      "AC-24",
+      "ACX-15"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "report_draft_access",
+      "idempotency_key"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "reportar"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-046": {
+    "statement": "Generar retroalimentación al notificante con mensaje aprobado y canal protegido; ocultar identidades y detalles de terceros.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-25"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "followup_message",
+      "report_access_token"
+    ],
+    "sources": [
+      "MX-07",
+      "MX-13"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "seguimiento",
+      "comunicaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-047": {
+    "statement": "Registrar identificación proactiva por inspecciones, observaciones, auditorías, cambios, encuestas y revisión externa; incluir evidencia y origen; prohibir creación de sucesos ficticios.",
+    "priority": "P0",
+    "phase": "F06",
+    "legacy_phase": "06",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-26",
+      "AC-33"
+    ],
+    "module": "hazards",
+    "flow": "investigacion",
+    "entities": [
+      "hazard_identification",
+      "identification_hazard",
+      "external_case_review"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "peligros"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-048": {
+    "statement": "Bandeja del gestor SMS: tareas, fechas, aprobaciones, informes, revisión documental y escalamiento; filtros y suplencia con vigencia.",
+    "priority": "P0",
+    "phase": "F08",
+    "legacy_phase": "08",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-27"
+    ],
+    "module": "workflow",
+    "flow": "riesgo",
+    "entities": [
+      "task_inbox",
+      "delegation",
+      "notification"
+    ],
+    "sources": [
+      "MX-03"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "bandeja"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-049": {
+    "statement": "Generar documentos deterministas desde registros: reporte, evaluación, registro de peligros, plan y seguimiento CAPA, acta, informe y dossier; guardar plantilla, versión y snapshot.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-28",
+      "AC-36",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "generated_artifact",
+      "template_version",
+      "evidence"
+    ],
+    "sources": [
+      "MX-05"
+    ],
+    "dependencies": [
+      "EXT-02"
+    ],
+    "screens": [
+      "expedientes"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-050": {
+    "statement": "Gestionar observaciones de AFAC: referencia, fecha, texto, responsable, plazo confirmado, evidencia, respuesta y estado; cierre solo con comprobación apropiada.",
+    "priority": "P0",
+    "phase": "F09",
+    "legacy_phase": "09",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-29",
+      "ACX-05"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "authority_observation",
+      "response_evidence"
+    ],
+    "sources": [
+      "MX-14",
+      "MX-15"
+    ],
+    "dependencies": [
+      "EXT-02"
+    ],
+    "screens": [
+      "observaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-051": {
+    "statement": "Comparar versiones de manual y mantener registro de enmiendas, referencias a páginas, lista de páginas efectivas y paquete de revisión, con validación humana.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-30",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "document_version",
+      "amendment",
+      "effective_page"
+    ],
+    "sources": [
+      "MX-05"
+    ],
+    "dependencies": [
+      "EXT-02"
+    ],
+    "screens": [
+      "comparacion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-052": {
+    "statement": "Registrar revisión normativa: fuente oficial, versión, publicación, vigencia, requisitos impactados, decisión, responsable y fecha de siguiente revisión.",
+    "priority": "P0",
+    "phase": "F09",
+    "legacy_phase": "09",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-31",
+      "ACX-05"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "regulatory_source",
+      "regulatory_revision",
+      "requirement_version",
+      "applicability"
+    ],
+    "sources": [
+      "MX-14"
+    ],
+    "dependencies": [
+      "EXT-07",
+      "EXT-02"
+    ],
+    "screens": [
+      "faltantes"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-053": {
+    "statement": "Analizar manual autorizado mediante recuperación semántica por requisito; sugerir evidencia localizada/faltante/conflictiva y borrador de cambio con cita; nunca aprobar el manual.",
+    "priority": "P1",
+    "phase": "F16",
+    "legacy_phase": "16",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-32",
+      "ACX-10",
+      "ACX-16"
+    ],
+    "module": "ai",
+    "flow": "datos",
+    "entities": [
+      "ai_run",
+      "retrieval_citation",
+      "requirement_version",
+      "document_version"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-05"
+    ],
+    "screens": [
+      "comparacion",
+      "asistente"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-054": {
+    "statement": "Ofrecer biblioteca curada de antecedentes externos aplicables a componentes con origen, fecha, alcance y limitación; guardar evaluación local de pertinencia sin crear incidente interno.",
+    "priority": "P0",
+    "phase": "F13",
+    "legacy_phase": "13",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-33",
+      "ACX-09"
+    ],
+    "module": "external",
+    "flow": "datos",
+    "entities": [
+      "external_source",
+      "external_case",
+      "external_case_review"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "observatorio"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-055": {
+    "statement": "Clasificar y recuperar antecedentes mediante NLP bilingüe evaluado con casos de mantenimiento; registrar fuente, resultado, revisión y versión de modelo.",
+    "priority": "P1",
+    "phase": "F15",
+    "legacy_phase": "15",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-38",
+      "ACX-11"
+    ],
+    "module": "ml",
+    "flow": "datos",
+    "entities": [
+      "model_version",
+      "model_review",
+      "external_case"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-05"
+    ],
+    "screens": [
+      "observatorio",
+      "asistente"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-056": {
+    "statement": "Mostrar indicadores en arranque sin historial: sin observaciones, cobertura incompleta y cero confirmado; sin extrapolar riesgo cuando faltan datos.",
+    "priority": "P0",
+    "phase": "F11",
+    "legacy_phase": "11",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-34",
+      "ACX-07"
+    ],
+    "module": "analytics",
+    "flow": "garantia",
+    "entities": [
+      "metric_value",
+      "exposure_record"
+    ],
+    "sources": [
+      "MX-09"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "indicadores",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-057": {
+    "statement": "Registrar sesiones breves de formación, comunicaciones y retroalimentación sobre cultura de reporte, sin métricas individuales punitivas ni reidentificación.",
+    "priority": "P0",
+    "phase": "F12",
+    "legacy_phase": "12",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-25",
+      "ACX-08"
+    ],
+    "module": "governance",
+    "flow": "garantia",
+    "entities": [
+      "training",
+      "communication",
+      "acknowledgement"
+    ],
+    "sources": [
+      "MX-12",
+      "MX-13"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [
+      "capacitacion",
+      "comunicaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-058": {
+    "statement": "Registrar tiempo activo y resultado de tareas mediante estudios autorizados y métricas agregadas; exportar comparación con línea base y supuestos.",
+    "priority": "P0",
+    "phase": "F14",
+    "legacy_phase": "14",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-20",
+      "AC-36",
+      "ACX-17"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "value_measurement"
+    ],
+    "sources": [
+      "MX-11"
+    ],
+    "dependencies": [
+      "EXT-06",
+      "EXT-01"
+    ],
+    "screens": [
+      "indicadores",
+      "direccion"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-059": {
+    "statement": "Controlar costo atribuible por cliente y presupuesto de IA: límites, aviso, degradación segura y continuidad del núcleo sin servicio externo.",
+    "priority": "P0",
+    "phase": "F17",
+    "legacy_phase": "17",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-35",
+      "ACX-10",
+      "ACX-14"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "usage_cost",
+      "usage_budget",
+      "ai_run"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-06"
+    ],
+    "screens": [
+      "asistente",
+      "costos"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "FR-060": {
+    "statement": "Generar expediente portable por organización con manifiesto de documentos, versiones, relaciones, aprobaciones y hashes; comprobar reconstrucción y acceso autorizado.",
+    "priority": "P0",
+    "phase": "F10",
+    "legacy_phase": "10",
+    "legacy_note": "Cobertura relacionada, no prueba ejecutada; añadir AC específico si el existente no cubre el requisito completo.",
+    "tests": [
+      "AC-37",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "datos",
+    "entities": [
+      "generated_artifact",
+      "job",
+      "evidence"
+    ],
+    "sources": [
+      "MX-06"
+    ],
+    "dependencies": [
+      "EXT-04"
+    ],
+    "screens": [
+      "exportaciones"
+    ],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-01": {
+    "statement": "Disponibilidad objetivo mensual inicial >=99.5 % (exclusiones contractuales explícitas).",
+    "priority": "NFR",
+    "phase": "F04",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-35",
+      "ACX-13"
+    ],
+    "module": "workflow",
+    "flow": "datos",
+    "entities": [
+      "job"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-02": {
+    "statement": "p95 de consultas comunes <=2 s y creación de reporte <=4 s bajo carga piloto medida.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-19",
+      "ACX-13"
+    ],
+    "module": "workflow",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "job"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-03": {
+    "statement": "Carga mínima de referencia: 25 usuarios por taller, concurrencia realista y pruebas de crecimiento multi-tenant.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-17",
+      "ACX-13"
+    ],
+    "module": "identity",
+    "flow": "alta",
+    "entities": [
+      "tenant",
+      "membership"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-04": {
+    "statement": "RPO objetivo <=24 h y RTO <=8 h en R1, revisables por criticidad y presupuesto.",
+    "priority": "NFR",
+    "phase": "F04",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-18",
+      "ACX-12"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "evidence",
+      "document_version"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-05": {
+    "statement": "Backups automatizados con restauración probada al menos antes de salir a producción y periódicamente.",
+    "priority": "NFR",
+    "phase": "F04",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-18",
+      "ACX-12"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "evidence"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-06": {
+    "statement": "Todos los cambios de estado crítico tienen evento de auditoría trazable, con control de acceso.",
+    "priority": "NFR",
+    "phase": "F05",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-06",
+      "ACX-01"
+    ],
+    "module": "auditlog",
+    "flow": "alta",
+    "entities": [
+      "audit_event"
+    ],
+    "sources": [
+      "MX-01",
+      "MX-02",
+      "MX-03",
+      "MX-04",
+      "MX-06",
+      "MX-08",
+      "MX-10",
+      "MX-11",
+      "MX-14",
+      "MX-15",
+      "MX-16",
+      "MX-17",
+      "MX-18",
+      "MX-19"
+    ],
+    "dependencies": [
+      "EXT-01",
+      "EXT-04",
+      "EXT-02",
+      "EXT-03"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-07": {
+    "statement": "Exportación completa por organización validada y documentada; sin formatos propietarios excluyentes.",
+    "priority": "NFR",
+    "phase": "F10",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-37",
+      "ACX-06"
+    ],
+    "module": "documents",
+    "flow": "datos",
+    "entities": [
+      "generated_artifact"
+    ],
+    "sources": [
+      "MX-05",
+      "MX-06"
+    ],
+    "dependencies": [
+      "EXT-02",
+      "EXT-04"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-08": {
+    "statement": "Control de costos por tenant (almacenamiento, IA, tareas) con alertas internas.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-35",
+      "ACX-14"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "usage_budget",
+      "usage_cost"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-09": {
+    "statement": "Interfaces accesibles con objetivo WCAG 2.2 AA y compatibilidad móvil; pruebas con usuarios.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-19",
+      "AC-23",
+      "ACX-15"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report"
+    ],
+    "sources": [
+      "MX-12",
+      "MX-13"
+    ],
+    "dependencies": [
+      "EXT-06",
+      "EXT-01"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-10": {
+    "statement": "Entornos dev/staging/prod separados; migraciones reversibles y feature flags.",
+    "priority": "NFR",
+    "phase": "F04",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-18",
+      "ACX-12"
+    ],
+    "module": "workflow",
+    "flow": "alta",
+    "entities": [
+      "job"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-04"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-11": {
+    "statement": "Observabilidad: métricas, alertas, trazas y runbooks; datos personales minimizados.",
+    "priority": "NFR",
+    "phase": "F04",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-18",
+      "ACX-12"
+    ],
+    "module": "auditlog",
+    "flow": "alta",
+    "entities": [
+      "audit_event",
+      "job"
+    ],
+    "sources": [
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-04"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-12": {
+    "statement": "Contrato de soporte con horarios, severidades, tiempos y canales explícitos.",
+    "priority": "NFR",
+    "phase": "F18",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-20",
+      "ACX-13"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "usage_cost"
+    ],
+    "sources": [],
+    "dependencies": [
+      "EXT-06"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-13": {
+    "statement": "Reporte simple: objetivo de mediana ≤60 s en prueba representativa, sin perder campos obligatorios; reintentos idempotentes.",
+    "priority": "NFR",
+    "phase": "F06",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-22",
+      "AC-23",
+      "AC-24",
+      "ACX-15"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report",
+      "idempotency_key"
+    ],
+    "sources": [
+      "MX-07"
+    ],
+    "dependencies": [
+      "EXT-06",
+      "EXT-01"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-14": {
+    "statement": "Modo sin historial y caída IA: reportes, riesgos, documentos, tareas y exportaciones operativos; indicadores expresan ausencia de datos.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-34",
+      "AC-35",
+      "ACX-10",
+      "ACX-16"
+    ],
+    "module": "analytics",
+    "flow": "garantia",
+    "entities": [
+      "metric_value"
+    ],
+    "sources": [
+      "MX-09"
+    ],
+    "dependencies": [
+      "EXT-01"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-15": {
+    "statement": "QR protegido: tokens revocables, límites de abuso, sesión segura y no exposición de identidades ni otros reportes.",
+    "priority": "NFR",
+    "phase": "F06",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-22",
+      "AC-25",
+      "ACX-03"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "report_access_token"
+    ],
+    "sources": [
+      "MX-07",
+      "MX-16",
+      "MX-18"
+    ],
+    "dependencies": [
+      "EXT-01",
+      "EXT-04"
+    ],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "NFR-16": {
+    "statement": "Costos atribuibles registrados por tenant; alertas y topes para IA, sin bloquear flujos esenciales.",
+    "priority": "NFR",
+    "phase": "F17",
+    "legacy_phase": "04–18",
+    "legacy_note": "Criterio de calidad original; validar antes de salida",
+    "tests": [
+      "AC-35",
+      "ACX-10",
+      "ACX-14"
+    ],
+    "module": "usage",
+    "flow": "datos",
+    "entities": [
+      "usage_cost",
+      "usage_budget"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-01": {
+    "statement": "Llaves compuestas por tenant y vigencia antes de otorgar o evaluar permisos, incluidas suplencias.",
+    "priority": "derivado",
+    "phase": "F05",
+    "parents": [
+      "FR-001",
+      "FR-002",
+      "FR-013"
+    ],
+    "tests": [
+      "ACX-01"
+    ],
+    "module": "identity",
+    "flow": "alta",
+    "entities": [
+      "membership",
+      "authority_grant",
+      "delegation"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-02": {
+    "statement": "Serializar activación y decisión; congelar matriz y conservar evaluación por consecuencia.",
+    "priority": "derivado",
+    "phase": "F07",
+    "parents": [
+      "FR-011",
+      "FR-012",
+      "FR-013"
+    ],
+    "tests": [
+      "ACX-02"
+    ],
+    "module": "risk",
+    "flow": "riesgo",
+    "entities": [
+      "risk_matrix_version",
+      "risk_cell",
+      "risk_assessment",
+      "assessment_decision"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-03": {
+    "statement": "Separar la bóveda, rotar tokens y conservar cuarentena hasta escaneo.",
+    "priority": "derivado",
+    "phase": "F06",
+    "parents": [
+      "FR-004",
+      "FR-009",
+      "FR-044"
+    ],
+    "tests": [
+      "ACX-03"
+    ],
+    "module": "reporting",
+    "flow": "captura",
+    "entities": [
+      "reporter_identity",
+      "report_access_token",
+      "evidence"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-04": {
+    "statement": "Bloquear cierre con falla activa y exigir criterio independiente.",
+    "priority": "derivado",
+    "phase": "F08",
+    "parents": [
+      "FR-014",
+      "FR-015",
+      "FR-016"
+    ],
+    "tests": [
+      "ACX-04"
+    ],
+    "module": "mitigation",
+    "flow": "riesgo",
+    "entities": [
+      "action",
+      "effectiveness_check",
+      "control_application"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-05": {
+    "statement": "Validar constancia por expediente, fase, fecha y versión.",
+    "priority": "derivado",
+    "phase": "F09",
+    "parents": [
+      "FR-019",
+      "FR-029",
+      "FR-050"
+    ],
+    "tests": [
+      "ACX-05"
+    ],
+    "module": "compliance",
+    "flow": "regulatorio",
+    "entities": [
+      "authority_notice",
+      "authority_observation",
+      "document_version"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-06": {
+    "statement": "Revalidar autorización sobre citas al publicar y aislar IA del núcleo.",
+    "priority": "derivado",
+    "phase": "F16",
+    "parents": [
+      "FR-035",
+      "FR-053",
+      "FR-059",
+      "NFR-14"
+    ],
+    "tests": [
+      "ACX-10",
+      "ACX-16"
+    ],
+    "module": "ai",
+    "flow": "datos",
+    "entities": [
+      "ai_run",
+      "retrieval_citation",
+      "usage_budget"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  },
+  "DX-07": {
+    "statement": "Restaurar metadatos junto con objetos verificando hash, retención y permisos.",
+    "priority": "derivado",
+    "phase": "F04",
+    "parents": [
+      "NFR-04",
+      "NFR-05",
+      "FR-060"
+    ],
+    "tests": [
+      "ACX-12"
+    ],
+    "module": "documents",
+    "flow": "regulatorio",
+    "entities": [
+      "evidence",
+      "legal_hold",
+      "audit_event"
+    ],
+    "sources": [],
+    "dependencies": [],
+    "screens": [],
+    "status": "especificado",
+    "implementation": "futura",
+    "validation_condition": "Ejecutar criterios en fase propietaria; repetir puertas pertinentes en F18."
+  }
+}

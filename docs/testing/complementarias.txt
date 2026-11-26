@@ -1,0 +1,18 @@
+# ID | fase | requisitos | escenario y resultado verificable
+ACX-01|F05|FR-001 FR-002 FR-031 NFR-06 DX-01|Crear dos tenants y otorgamiento expirado; verificar rechazo de referencia cruzada, revocación efectiva y auditoría de denegación sin datos protegidos.
+ACX-02|F07|FR-011 FR-012 FR-013 DX-02|Activar matriz sin una celda y conceder autoridad caducada; rechazar ambas operaciones. Dos aprobaciones simultáneas producen una sola decisión y versión.
+ACX-03|F06|FR-004 FR-009 FR-044 NFR-15 DX-03|Consultar reporte protegido por listado, búsqueda, exportación y RAG; identidad ausente. Revocar QR y verificar que no permite nuevas capturas. Evidencia cuarentenada no admite descarga.
+ACX-04|F08|FR-014 FR-015 FR-016 FR-032 DX-04|Ejecutar acción y registrar una verificación ineficaz; intentar cierre, comprobar bloqueo y reapertura con reevaluación.
+ACX-05|F09|FR-019 FR-020 FR-029 FR-050 FR-052 DX-05|Actualizar texto normativo sin reescribir revisiones de expedientes; intentar registrar aprobación sin constancia exacta y verificar rechazo.
+ACX-06|F10|FR-018 FR-028 FR-030 FR-033 FR-049 FR-051 FR-060 NFR-07|Renderizar dos veces la misma instantánea y cotejar contenido y hash bajo entorno fijado; recomponer expediente y negar a quien perdió acceso.
+ACX-07|F11|FR-017 FR-024 FR-025 FR-026 FR-056|Motivar N/A, intentar presentar tasa sin denominador y registrar cambio sin revisión previa exigida; verificar guardas y cobertura visible.
+ACX-08|F12|FR-021 FR-022 FR-023 FR-057|Registrar simulacro, acuerdo, formación y comunicación; comprobar enlaces, público autorizado y ausencia de ranking individual.
+ACX-09|F13|FR-027 FR-037 FR-038 FR-041 FR-042 FR-054|Previsualizar lote mixto, reenviar commit, reconciliar y revisar antecedente. Sin autorización no existe envío oficial ni mutación del ERP.
+ACX-10|F16|FR-034 FR-035 FR-053 FR-059 NFR-14 NFR-16 DX-06|Revocar ACL tras recuperar pasajes, agotar presupuesto y simular caída; bloquear citas, proveedor y exceso, manteniendo núcleo y exportación disponibles.
+ACX-11|F15|FR-036 FR-040 FR-055|Comparar línea base temporal y bilingüe, calibración y abstención. Si no pasa las tolerancias predefinidas, conservar flag apagado.
+ACX-12|F04|NFR-04 NFR-05 NFR-10 NFR-11 DX-07|Restaurar BD y objetos con manifiesto, medir RPO/RTO y verificar alertas. Ejecutar migración adelante y recuperación con staging aislado.
+ACX-13|F18|NFR-01 NFR-02 NFR-03 NFR-12|Aplicar carga mínima de referencia, medir p95 objetivo y calcular disponibilidad con exclusiones publicadas. Simular incidente de soporte y verificar atención contra contrato aprobado.
+ACX-14|F17|FR-039 FR-059 NFR-08 NFR-16|Conciliar almacenamiento, trabajos e IA frente a factura y eventos; verificar tope concurrente de IA y cargos separados de soporte.
+ACX-15|F17|FR-003 FR-045 NFR-09 NFR-13|Completar captura móvil por teclado y lector, desconectar y recuperar borrador autorizado. Medir mediana ≤60 s con todos los campos obligatorios.
+ACX-16|F16|FR-035 FR-053 NFR-14 DX-06|Aportar documento con instrucciones no confiables; verificar que sólo produce evidencia citada o abstención y no obtiene permisos ni emite comandos.
+ACX-17|F14|FR-058|Comparar tareas emparejadas con tiempos activos, errores y completitud. Verificar cálculo agregado y traza reproducible sin ranking por persona.

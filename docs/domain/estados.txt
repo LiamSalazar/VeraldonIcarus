@@ -1,0 +1,81 @@
+# máquina | origen | comando | destino | permiso | guarda
+tenant|draft|activate|active|admin|Validar paquete de alta y aviso; las puertas de actividad se activan individualmente
+tenant|active|suspend|suspended|admin|Motivo y plan de continuidad
+tenant|suspended|resume|active|admin|Restaurar acceso con membresías vigentes
+membership|invited|accept|active|invite_accept|OIDC verificado y consumo de invitación en la misma transacción
+membership|active|revoke|revoked|admin|Invalidar sesiones y delegaciones
+policy|draft|approve|approved|accept|Validar documento, ámbito y vigencia sin autoaprobación
+policy|approved|retire|retired|accept|Conservar revisiones y retirar solo disponibilidad futura
+report|draft|submit|received|capture|Validar política, sellar original y emitir folio único
+report|received|triage|triaged|triage|Clasificar y asignar con motivo
+report|triaged|close|closed|close|Revisar pendientes, eficacia y decisión residual autorizada
+report|closed|reopen|triaged|close|Registrar motivo y preservar historial
+identification|proposed|confirm|confirmed|triage|Validar origen y pertinencia local
+identification|proposed|dismiss|dismissed|triage|Documentar exclusión
+hazard|candidate|confirm|confirmed|triage|Vincular origen validado
+hazard|candidate|dismiss|dismissed|triage|Explicar falta de sustento
+hazard|confirmed|archive|archived|close|Resolver consecuencias y controles
+investigation|opened|start|investigating|investigate|Confirmar investigador y alcance
+investigation|investigating|request_review|review|investigate|Hallazgos, sustento y revisión versionada
+investigation|review|return|investigating|accept|Motivar devolución
+investigation|review|approve|closed|accept|Congelar versión, validar autoridad y conflicto
+investigation|closed|reopen|investigating|accept|Motivar y abrir revisión nueva
+finding|draft|confirm|confirmed|accept|Constatar evidencia válida y tipo factual
+finding|draft|reject|rejected|accept|Conservar hipótesis rechazada y motivo
+evidence|quarantined|clear|clean|scan|Hash, firma de escaneo y política de contenido
+evidence|quarantined|block|blocked|scan|Registrar hallazgo sin servir archivo
+matrix|draft|activate|active|accept|Celdas completas, aprobación, manual y autoridad vigentes
+matrix|active|retire|retired|accept|Conservar matriz histórica y congelar sus celdas
+assessment|pending|approve|approved|accept|Validar celda, alcance, autoridad y segregación
+assessment|pending|reject|rejected|accept|Motivar, conservar y crear revisión si procede
+control|proposed|enable|active|mitigate|Registrar alcance, responsable y condición de aplicación
+control|active|retire|retired|mitigate|Revisar consecuencias y nueva versión si procede
+application|planned|apply|applied|execute|Adjuntar evidencia limpia cuando corresponda
+application|applied|withdraw|withdrawn|mitigate|Documentar retiro y reevaluación
+action|assigned|start|in_progress|execute|Asignación vigente
+action|in_progress|complete|executed|execute|Fecha y evidencia limpia según criterio
+action|executed|close|closed|close|Eficacia demostrada o disposición autorizada documentada sin ocultar fallos
+action|executed|reopen|in_progress|mitigate|Investigar causa y generar reevaluación
+action|closed|reopen|in_progress|mitigate|Registrar evidencia nueva
+effectiveness|planned|verify_effective|effective|verify|Verificador independiente, criterio, método y evidencia
+effectiveness|planned|verify_ineffective|ineffective|verify|Registrar evidencia y reabrir seguimiento
+effectiveness|planned|verify_inconclusive|inconclusive|verify|Explicar insuficiencia y programar verificación
+notice|draft|prepare|prepared|regulate|Confirmar canal y obligación
+notice|prepared|record_filing|filed|regulate|Constancia limpia, fecha, autor y canal oficial
+notice|filed|record_outcome|resolved|regulate|Resultado oficial verificable
+gap|unreviewed|identify|open|regulate|Evaluar requisito aplicable y evidencia
+gap|open|resolve|reviewed|accept|Validar evidencia del faltante sin inferir aprobación oficial
+milestone|planned|complete_internal|reviewed|regulate|Dependencias resueltas y expediente completo
+milestone|reviewed|record_approval|official|regulate|Constancia específica de fase
+observation|received|prepare|prepared|regulate|Asociar respuesta y documentos
+observation|prepared|record_filing|filed|regulate|Constancia verificable de presentación
+observation|filed|resolve|resolved|regulate|Comprobación oficial o disposición aplicable documentada
+document|draft|review|reviewed|document|Comparar revisiones y páginas, conservar original
+document|reviewed|approve_internal|internal|accept|Autoridad vigente y registro firmado
+document|internal|record_filing|filed|regulate|Constancia de presentación
+document|filed|record_approval|official|regulate|Acto oficial del documento exacto
+document|official|supersede|superseded|document|Revisión sucesora con evidencia de vigencia
+document|internal|supersede|superseded|document|Revisión sucesora con aprobación interna
+audit|planned|start|running|audit|Lista y alcance congelados
+audit|running|request_review|review|audit|Motivar N/A y enlazar hallazgos
+audit|review|close|closed|accept|Revisión independiente y acciones asignadas
+change|draft|request_review|review|mitigate|Evaluar cambios y peligros según política
+change|review|approve|approved|accept|Registrar decisión y revisión previa aplicable
+change|approved|implement|implemented|execute|Registrar ejecución y mitigaciones
+change|implemented|verify|reviewed|verify|Revisar desempeño posterior
+import|staged|preview|previewed|integrate|Validar esquema, filas y hash
+import|previewed|commit|committed|integrate|Verificar hash, idempotencia y reconciliación
+import|committed|reconcile|reconciled|integrate|Compensar únicamente registros elegibles con historia
+job|queued|claim|running|worker|Lease y deduplicación
+job|running|succeed|succeeded|worker|Publicar salida autorizada y registrar consumo
+job|running|retry|queued|worker|Backoff y nuevo lease
+job|running|fail|failed|worker|Código estable y envío a revisión operativa
+ai_review|awaiting|accept|accepted|review_ai|Revisar citas permisos y límites, conservar sugerencia
+ai_review|awaiting|modify|modified|review_ai|Guardar edición como registro nuevo
+ai_review|awaiting|reject|rejected|review_ai|Registrar motivo y evitar propagación
+model|candidate|validate|validated|review_ai|Superar línea base y evaluación prospectiva
+model|validated|enable|enabled|accept|Flag por organización y monitoreo operativo
+model|enabled|disable|disabled|review_ai|Deriva, falta de cobertura o revocación
+invitation|pending|accept|accepted|invite_accept|Secreto vigente y principal OIDC esperado; activa pertenencia una sola vez
+invitation|pending|decline|declined|invite_accept|Secreto vigente y principal OIDC esperado; sin acceso operacional
+invitation|pending|revoke|revoked|admin|Invalidar secreto y conservar destinatario y registro

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "F00",
+    "title": "Investigación normativa y operacional",
+    "scope": "Revisar la NOM-064, normativa de talleres, documentos de OACI, guías AFAC, manuales de ejemplo, procedimientos de mantenimiento, competidores y necesidades confirmadas de ATS GDL.",
+    "deliverable": "Catálogo de requisitos normativos y operacionales con fuentes y trazabilidad.",
+    "status": "Cierre condicionado al cotejo integral de instrumentos y documentación restringida"
+  },
+  {
+    "id": "F01",
+    "title": "Definición funcional y modelo de dominio",
+    "scope": "Consolidar la especificación del producto, módulos, entidades, relaciones, taxonomías, reglas de negocio, autoridades, estados y flujos operacionales.",
+    "deliverable": "Modelo funcional definitivo, con las configuraciones particulares del taller identificadas cuando corresponda.",
+    "status": "Línea base backend validada; configuración aeronáutica por organización pendiente"
+  },
+  {
+    "id": "F02",
+    "title": "Arquitectura e ingeniería del sistema",
+    "scope": "Definir tecnologías, estructura del repositorio, arquitectura modular, esquema de PostgreSQL, contratos API, procesamiento de datos, seguridad e infraestructura.",
+    "deliverable": "Diseño técnico ejecutable y decisiones de arquitectura documentadas.",
+    "status": "Contratos backend y PostgreSQL de referencia validados; servicios futuros"
+  },
+  {
+    "id": "F03",
+    "title": "Diseño de experiencia de usuario",
+    "scope": "Diseñar navegación, interfaces, identidad visual, experiencia móvil, formularios, centro de trabajo SMS y vistas para dirección.",
+    "deliverable": "Sistema de diseño y especificación de interfaces de Icarus.",
+    "status": "Referencia histórica conservada; entrega visual definitiva y validación UX diferidas"
+  },
+  {
+    "id": "F04",
+    "title": "Infraestructura y servicios fundamentales",
+    "scope": "Configurar repositorio, entornos de desarrollo y producción, base de datos, almacenamiento, Docker, migraciones, CI/CD, monitoreo, respaldos y pruebas de restauración.",
+    "deliverable": "Infraestructura funcional, reproducible y segura.",
+    "status": "No iniciada; siguiente fase de infraestructura backend-first"
+  },
+  {
+    "id": "F05",
+    "title": "Identidad, organizaciones y seguridad",
+    "scope": "Implementar autenticación, usuarios, organizaciones, talleres, áreas, roles, permisos, confidencialidad, aislamiento multiempresa y registros de auditoría.",
+    "deliverable": "Núcleo SaaS multiempresa con controles de acceso verificados.",
+    "status": "futura"
+  },
+  {
+    "id": "F06",
+    "title": "Reportes e identificación de peligros",
+    "scope": "Desarrollar reportes mediante QR, captura móvil, evidencias, confidencialidad, folios, seguimiento, retroalimentación e identificación proactiva de peligros.",
+    "deliverable": "Sistema completo de notificación y registro de peligros.",
+    "status": "futura"
+  },
+  {
+    "id": "F07",
+    "title": "Motor de investigación y evaluación de riesgos",
+    "scope": "Implementar investigaciones, factores contribuyentes, consecuencias, matrices configurables, probabilidad, gravedad, tolerabilidad, riesgo inicial y residual, y autorizaciones.",
+    "deliverable": "Motor de gestión y evaluación de riesgos trazable.",
+    "status": "futura"
+  },
+  {
+    "id": "F08",
+    "title": "Mitigaciones y automatización operacional",
+    "scope": "Implementar controles, acciones correctivas y preventivas, responsables, vencimientos, notificaciones, evidencias, verificación de eficacia, reapertura de expedientes y bandeja centralizada del responsable SMS.",
+    "deliverable": "Ciclo completo desde el reporte hasta la verificación de la mitigación.",
+    "status": "futura"
+  },
+  {
+    "id": "F09",
+    "title": "Cumplimiento normativo e implementación SMS",
+    "scope": "Desarrollar la matriz normativa, análisis de faltantes, cronograma Gantt, seguimiento de las cuatro fases de implementación, observaciones de AFAC y gestión de evidencias.",
+    "deliverable": "Centro de implementación y cumplimiento SMS.",
+    "status": "futura"
+  },
+  {
+    "id": "F10",
+    "title": "Gestión documental y generación automática",
+    "scope": "Implementar biblioteca documental, versiones, manuales, enmiendas, aprobaciones, comparación de revisiones y generación automática de documentos, informes y expedientes.",
+    "deliverable": "Motor documental que reutiliza la información registrada sin duplicar trabajo.",
+    "status": "futura"
+  },
+  {
+    "id": "F11",
+    "title": "Garantía de seguridad operacional",
+    "scope": "Desarrollar auditorías, inspecciones, hallazgos, indicadores SPI y SPT, evaluación del desempeño, eficacia de controles, gestión del cambio y mejora continua.",
+    "deliverable": "Sistema de supervisión y garantía de seguridad.",
+    "status": "futura"
+  },
+  {
+    "id": "F12",
+    "title": "Gobernanza, promoción y emergencias",
+    "scope": "Implementar políticas, objetivos, Junta de Control, responsabilidades, capacitación, comunicaciones, lecciones aprendidas, planes de respuesta ante emergencias y simulacros.",
+    "deliverable": "Cobertura funcional de los cuatro componentes y doce elementos del SMS.",
+    "status": "futura"
+  },
+  {
+    "id": "F13",
+    "title": "Ingeniería de datos e integraciones",
+    "scope": "Desarrollar pipelines de adquisición, procesamiento, normalización y almacenamiento de fuentes públicas (FAA SDR, NASA ASRS y NTSB), importación y exportación Excel, API de integración, expedientes para notificación oficial y observatorio externo.",
+    "deliverable": "Infraestructura de datos reproducible, trazable e interoperable.",
+    "status": "futura"
+  },
+  {
+    "id": "F14",
+    "title": "Estadística, visualización e inteligencia preventiva",
+    "scope": "Implementar estadísticas descriptivas, indicadores, análisis temporal, recurrencias, alertas mediante reglas, visualizaciones, comparaciones y medición de eficiencia operacional. Adaptar el sistema a organizaciones sin historial.",
+    "deliverable": "Motor analítico funcional con resultados reproducibles.",
+    "status": "futura"
+  },
+  {
+    "id": "F15",
+    "title": "Investigación y desarrollo de modelos predictivos",
+    "scope": "Investigar, entrenar y evaluar clasificación NLP, agrupamiento, anomalías, recurrencias, retrasos y otros modelos pertinentes. Comparar métodos, validar temporalmente, medir incertidumbre y definir condiciones de activación.",
+    "deliverable": "Laboratorio reproducible y despliegue exclusivo de modelos que demuestren utilidad y validez.",
+    "status": "futura"
+  },
+  {
+    "id": "F16",
+    "title": "Icarus Intelligence — Inteligencia artificial",
+    "scope": "Desarrollar el asistente especializado, recuperación documental y de antecedentes, clasificación asistida, revisión de manuales, detección de posibles faltantes y asistencia para mitigaciones. Evaluar respuestas, referencias, privacidad, abstención, consumo y revisión humana.",
+    "deliverable": "Sistema de IA integrado, evaluado y con costos controlados.",
+    "status": "futura"
+  },
+  {
+    "id": "F17",
+    "title": "Integración y optimización del producto",
+    "scope": "Consolidar funcionalidades, perfeccionar interfaces, navegación, automatizaciones, rendimiento, accesibilidad y experiencia móvil. Optimizar costos de infraestructura, almacenamiento, procesamiento e IA.",
+    "deliverable": "Producto integral, visualmente consistente y optimizado.",
+    "status": "futura"
+  },
+  {
+    "id": "F18",
+    "title": "Auditoría integral y preparación para producción",
+    "scope": "Ejecutar pruebas funcionales, end-to-end, seguridad, aislamiento, privacidad, carga, recuperación, integridad documental y validación aeronáutica. Revisar requisitos, corregir deficiencias y preparar documentación técnica, operativa y de soporte.",
+    "deliverable": "Icarus v1.0, candidato comercial listo para despliegue controlado.",
+    "status": "futura"
+  },
+  {
+    "id": "F19",
+    "title": "Validación comercial e implementación del primer cliente",
+    "scope": "Preparar presentación para ATS GDL, demostración de funcionalidades reales, propuesta económica, contratación y medición de ahorro. Si se acepta, configurar la organización, validar procedimientos, capacitar, desplegar y evaluar resultados, costos y rentabilidad.",
+    "deliverable": "Primera implementación comercial aceptada, con resultados medidos y autorización para referencias comerciales cuando corresponda.",
+    "status": "futura"
+  }
+]

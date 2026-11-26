@@ -1,0 +1,82 @@
+[
+  {
+    "path": "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf",
+    "type": "pdf",
+    "version": "1.1",
+    "date": "2026-11-23",
+    "role": "Alcance y requisitos",
+    "limitation": "Extracción por columnas, filas partidas en saltos de página",
+    "sha256": "d81b2e33743dd2cbe5eeacacc43575551ea87607efb8c6668d382be52b256323",
+    "read": "extraído y consultado",
+    "related": [
+      "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx",
+      "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf",
+      "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md",
+      "documentation/Veraldon_Icarus_B1_Trazabilidad.csv"
+    ]
+  },
+  {
+    "path": "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx",
+    "type": "docx",
+    "version": "1 (metadato)",
+    "date": "Fecha editorial ausente",
+    "role": "Fases y límites",
+    "limitation": "Fechas 2013 del metadato de plantilla no identifican fecha editorial",
+    "sha256": "e691d16005cf19e7c4bdaa137de3810421b350f1155dd1e7e948e4101f80d5b5",
+    "read": "extraído y consultado",
+    "related": [
+      "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf",
+      "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf",
+      "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md",
+      "documentation/Veraldon_Icarus_B1_Trazabilidad.csv"
+    ]
+  },
+  {
+    "path": "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf",
+    "type": "pdf",
+    "version": "B1.0",
+    "date": "2026-11-24",
+    "role": "Investigación y diseño",
+    "limitation": "Índices oficiales, anexos externos y textos restringidos con cobertura parcial",
+    "sha256": "796e9e2fab7d2d3a101768ff7e9eb6a65693cfc9739d16e8da59cd11d2f2ebef",
+    "read": "extraído y consultado",
+    "related": [
+      "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf",
+      "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx",
+      "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md",
+      "documentation/Veraldon_Icarus_B1_Trazabilidad.csv"
+    ]
+  },
+  {
+    "path": "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md",
+    "type": "md",
+    "version": "B1.0",
+    "date": "2026-11-24",
+    "role": "Contratos propuestos",
+    "limitation": "Relaciones y API revisadas en derivados",
+    "sha256": "6b1fba88fce6e8732ce0ca697f419a24d0e403824c32f44f7c6f53fee3f12299",
+    "read": "extraído y consultado",
+    "related": [
+      "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf",
+      "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx",
+      "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf",
+      "documentation/Veraldon_Icarus_B1_Trazabilidad.csv"
+    ]
+  },
+  {
+    "path": "documentation/Veraldon_Icarus_B1_Trazabilidad.csv",
+    "type": "csv",
+    "version": "B1.0 (asociación)",
+    "date": "Fecha intrínseca ausente",
+    "role": "Asignación de fases y AC",
+    "limitation": "Cobertura propuesta, no ejecución",
+    "sha256": "fa00e475d6ff51d622e9d1093b62d3a2ee2f68e4868b467db7ae9d81d9acb519",
+    "read": "extraído y consultado",
+    "related": [
+      "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf",
+      "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx",
+      "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf",
+      "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md"
+    ]
+  }
+]

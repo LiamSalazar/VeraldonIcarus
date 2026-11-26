@@ -1,0 +1,20 @@
+# ID | fuente | numeral | componente.elemento | resumen | FR | NFR | evidencia | dependencia | REG legado
+MX-01|S05|6.1.1; A4 g|1.1|Política, objetivos y compromiso de dirección|21 23 25|06|Política versionada y difusión|EXT-01|REG-01
+MX-02|S05|6.1.2; A4 g|1.2|Responsabilidades, ejecutivo y niveles de decisión|1 2 13|06|Designaciones y decisiones firmadas|EXT-01|REG-01
+MX-03|S05|6.1.3; A4 h|1.3|Titular SMS y Junta de Control; revisar periodicidad y composición|2 21 48|06|Designación, actas y calendario|EXT-01|REG-01
+MX-04|S05|6.1.4; A4 i|1.4|Coordinación de respuesta a emergencias|22|06|Plan, contactos, simulacro y resultados|EXT-01|REG-02
+MX-05|S05|6.1.5; A3–A4|1.5|Manual, revisiones, distribución, páginas y procedimientos|18 49 51|07|Manual, revisiones y lista de páginas efectivas|EXT-02|REG-03 REG-16
+MX-06|S05|6.1.5.3|1.5|Resguardo de registros indicados durante cinco años|18 31 33 60|06 07|Regla de resguardo, expediente y extracción autorizada|EXT-04|REG-04
+MX-07|S05|6.2.1; A4 j|2.1|Identificar peligros con métodos reactivos y proactivos y retroalimentación|3 4 5 7 8 9 44 45 46 47 54|13 15|Registro de orígenes confirmados y mensajes protegidos|EXT-01|REG-05 REG-17
+MX-08|S05|6.2.2; A4 j|2.2|Evaluar consecuencias y tolerabilidad, mitigar y reevaluar|11 12 13 14 15 16|06|Celdas, decisiones, controles y riesgo residual|EXT-01|REG-06
+MX-09|S05|6.3.1; A4 k|3.1|Supervisar desempeño, eficacia, auditorías e investigaciones|10 17 25 26 56|14|Fórmulas, evidencia de eficacia, expediente auditado|EXT-01|REG-07 REG-18
+MX-10|S05|6.3.2; A4 k|3.2|Gestionar riesgos asociados a cambios y supervisar efectos|24|06|Evaluación previa, autorización y revisión posterior|EXT-01|REG-08
+MX-11|S05|6.3.3; A4 k|3.3|Revisar desempeño y documentar mejora continua|15 16 17 25 58|06|Hallazgos, verificación y decisiones de mejora|EXT-01|REG-09 REG-18
+MX-12|S05|6.4.1; A4 l|4.1|Capacitación proporcional a funciones SMS|23 57|09|Programa, formación y competencia|EXT-01|REG-10
+MX-13|S05|6.4.2; A4 l|4.2|Comunicación formal y retroalimentación|5 23 46 57|09|Publicaciones y evidencia de difusión|EXT-01|REG-10 REG-17
+MX-14|S05|6.1.5.2; B3–B5|1.5|Fases regulatorias, plan ≤48 meses, faltantes y Gantt|19 20 43 50 52|06|Dependencias, plan y constancia por fase|EXT-02|REG-11 REG-16
+MX-15|S05|11.9|1.5|Solicitud de certificado dentro de 30 días naturales de aprobación IV|29 50|06|Constancia IV y fecha detonante, solicitud y acuse|EXT-02|REG-11
+MX-16|S03|78 Bis y 78 Bis 1–8|2.1|Marco SMS, información y confidencialidad|4 29 31|06 15|Aviso, autorización y bitácora protegida|EXT-01|REG-12
+MX-17|S19|CA SSP 01/25; NOM-064 11.7|2.1|Canal voluntario y medios específicos de reportes obligatorios|29 41|06|Canal, regla vigente y acuse oficial|EXT-03|REG-13
+MX-18|S13|Arts. 6–21 y 22–35|1.5|Principios, aviso, medidas de seguridad y derechos ARCO|2 4 9 31|06 11 15|Aviso, contratos, rotación y evidencia de respuesta a derechos|EXT-04|REG-14
+MX-19|S10–11|NOM-145/1 objeto; NOM-145/2 4.6|1.5|Contexto de taller y referencia a revisión autorizada de procedimientos|18 37|06|Permiso, alcance y manual de procedimientos cotejados|EXT-01|REG-15

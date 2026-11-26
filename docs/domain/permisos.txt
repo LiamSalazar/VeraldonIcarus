@@ -1,0 +1,28 @@
+# permiso | roles candidatos | alcance
+member|technician sms investigator owner verifier authority director auditor admin|pertenencia
+capture|technician sms qr|base o sesión de captura
+track|technician tracking|reporte propio o token separado
+triage|sms|base asignada
+investigate|investigator|expediente asignado
+accept|authority director|otorgamiento vigente y segregación según política
+close|sms authority|expediente autorizado, consenso residual donde corresponda
+mitigate|sms owner|consecuencia o acción asignada
+execute|owner|acción asignada
+verify|verifier|verificación independiente asignada
+regulate|sms|organización con delegación documental
+document|sms|clasificación y expediente autorizado
+audit|auditor|mandato de auditoría
+integrate|admin sms|organización y conector autorizado
+read|sms investigator owner verifier authority director auditor admin|recurso y campo autorizado
+disclose|identity_custodian|bóveda por expediente con justificación y MFA
+admin|admin|organización activa o alta explícita
+platform_onboard|platform_admin|plano de control, sin acceso operacional
+review_ai|sms verifier|caso, corpus y presupuesto autorizados
+scan|scanner|evidencia cuarentenada
+worker|worker|trabajo concedido y ámbito fijado
+usage|admin director|agregado de organización
+govern|sms director|mandato de Junta, promoción o emergencias
+invite_accept|invited_principal|Secreto de invitación y principal OIDC verificado; sin pertenencia activa
+qr_exchange|qr|Credencial reusable de captura y sin acceso operacional
+qr_admin|admin sms|Base administrada y política de captura aprobada
+read_report|technician sms investigator owner verifier authority director auditor admin|Borrador propio o expediente explícitamente autorizado; proyección sin identidad ni claves de seguimiento

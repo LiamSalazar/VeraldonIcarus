@@ -1,0 +1,114 @@
+# módulo | tabla | propósito | columnas nombre:tipo, ? opcional, @ referencia | claves únicas
+identity|tenant|Organización y puerta de alta|legal_name:text display_name:text timezone:text permit_ref:text? status:tenant|
+identity|user_ref|Identidad OIDC global restringida|issuer:text subject:text|issuer+subject
+identity|site|Base de operación|name:text code:text timezone:text active:boolean|code
+identity|team|Área de una base|site_id:@site name:text active:boolean|site_id+name site_id+id
+identity|membership|Pertenencia y vigencia|user_id:@user_ref invited_at:instant status:membership revoked_at:instant?|user_id id+user_id
+identity|role|Rol adaptable|code:text label:text|code
+identity|permission|Acción reconocida|code:text|code
+identity|role_permission|Permiso asignado a rol|role_id:@role permission_id:@permission|role_id+permission_id
+identity|authority_grant|Otorgamiento con ámbito y vigencia|member_id:@membership role_id:@role site_id:@site? valid_from:instant valid_to:instant? revoked_at:instant?|
+identity|delegation|Suplencia acotada|grant_id:@authority_grant delegate_id:@membership approved_by:@membership valid_from:instant valid_to:instant reason:text revoked_at:instant?|
+identity|policy_version|Política local versionada|kind:text revision:int status:policy rules:json document_id:@document_version approved_by:@membership? approved_at:instant? effective_from:instant? supersedes_id:@policy_version?|kind+revision kind+id
+identity|taxonomy_version|Catálogo revisado localmente|revision:int status:policy reviewed_by:@membership?|revision
+identity|taxonomy_term|Término estable por revisión|taxonomy_id:@taxonomy_version parent_id:@taxonomy_term? code:text label:text domain:text source_ref:text|taxonomy_id+code taxonomy_id+id
+integrations|asset_reference|Metadatos SMS de equipo o parte|kind:text external_id:text? label:text part_number:text? serial_number:text? source_ref:text verified_at:instant?|
+reporting|report|Original y estado de recepción|folio:text mode:text status:report site_id:@site? team_id:@team? occurred_at:instant? occurred_on:date? occurred_month:text? date_precision:text received_at:instant? subject:text narrative:text location_text:text? reported_consequence:text? preliminary_probability:text? preliminary_severity:text? possible_causes:text? immediate_actions:text? proposed_mitigations:text? policy_id:@policy_version|folio id+mode
+reporting|reporter_identity|Bóveda de identidad protegida|report_id:@report report_mode:text ciphertext:bytes key_ref:text disclosure_policy_id:@policy_version identity_source:text|report_id
+reporting|report_event|Historia del reporte y correcciones|report_id:@report author_id:@membership? event_type:text reason:text revision_payload:json|
+reporting|report_access_token|Secreto exclusivo de seguimiento, ligado a un reporte|report_id:@report digest:hash expires_at:instant revoked_at:instant?|digest
+reporting|followup_message|Retroalimentación filtrada|report_id:@report direction:text body:text approved_by:@membership? sent_at:instant? visibility:text|
+hazards|hazard_identification|Observación clasificada y revisada|method:text source_type:text source_ref:text observed_at:instant? narrative:text status:identification reviewed_by:@membership? relevance_reason:text?|
+hazards|hazard|Condición con potencial de daño|code:text title:text description:text taxonomy_term_id:@taxonomy_term site_id:@site? asset_id:@asset_reference? status:hazard owner_id:@membership?|code
+hazards|report_hazard|Reporte enlazado a peligro|report_id:@report hazard_id:@hazard linked_by:@membership|report_id+hazard_id
+hazards|identification_hazard|Origen proactivo o reactivo confirmado|identification_id:@hazard_identification hazard_id:@hazard linked_by:@membership|identification_id+hazard_id
+hazards|consequence|Resultado posible por peligro|hazard_id:@hazard context:text possible_outcome:text|
+investigations|investigation|Expediente de investigación|code:text assigned_to:@membership trigger_reason:text scope:text status:investigation|code
+investigations|investigation_revision|Conclusión y fundamento sellados|investigation_id:@investigation revision:int conclusion:text approved_by:@membership approved_at:instant|investigation_id+revision
+investigations|investigation_report|Reportes del expediente|investigation_id:@investigation report_id:@report|investigation_id+report_id
+investigations|investigation_hazard|Peligros del expediente|investigation_id:@investigation hazard_id:@hazard|investigation_id+hazard_id
+investigations|timeline_event|Hecho declaración o hipótesis|investigation_id:@investigation occurred_at:instant? sequence:int fact_type:text description:text source_ref:text|investigation_id+sequence
+investigations|finding|Hallazgo con origen exclusivo|investigation_id:@investigation? audit_item_id:@audit_item? classification:text statement:text evidence_id:@evidence reviewed_by:@membership? status:finding|
+documents|evidence|Objeto inmutable y estado de escaneo|blob_key:text sha256:hash size_bytes:bigint content_type:text status:evidence classification:text origin:text captured_at:instant? retention_class:text|blob_key
+risk|risk_method|Familia de matrices|name:text|name
+risk|risk_matrix_version|Metodología validada y congelada|method_id:@risk_method revision:int status:matrix authority_policy_id:@policy_version effective_at:instant? approved_by:@membership? approval_id:@evidence?|method_id+revision
+risk|risk_probability|Escala de probabilidad|matrix_id:@risk_matrix_version code:text label:text criterion:text ordinal:int|matrix_id+code
+risk|risk_severity|Escala de gravedad|matrix_id:@risk_matrix_version code:text label:text criterion:text ordinal:int|matrix_id+code
+risk|risk_cell|Resultado único por combinación|matrix_id:@risk_matrix_version probability_code:text severity_code:text risk_index:text tolerability:text escalation_rule:text|matrix_id+probability_code+severity_code matrix_id+id
+risk|risk_assessment|Evaluación formal trazable|consequence_id:@consequence matrix_id:@risk_matrix_version kind:text previous_id:@risk_assessment? risk_cell_id:@risk_cell rationale:text status:assessment assessed_at:instant assessor_id:@membership|consequence_id+id
+risk|assessment_control|Control considerado en evaluación|assessment_id:@risk_assessment control_id:@control application_id:@control_application? justification:text|assessment_id+control_id
+risk|assessment_decision|Decisión de autoridad versionada|assessment_id:@risk_assessment decision:text authority_policy_id:@policy_version grant_id:@authority_grant approver_id:@membership reason:text decided_at:instant snapshot:json?|assessment_id
+mitigation|control|Barrera y efecto buscado|description:text objective:text kind:text owner_id:@membership? expected_effect:text status:control supersedes_id:@control?|
+mitigation|control_application|Aplicación de barrera en contexto|control_id:@control consequence_id:@consequence applied_at:instant? status:application evidence_id:@evidence?|control_id+id
+mitigation|action|CAPA con plazo trazable|source_type:text source_ref:text control_id:@control? owner_id:@membership description:text due_at:instant? due_source:text? status:action executed_at:instant?|
+mitigation|effectiveness_check|Verificación con criterio y resultado|action_id:@action? application_id:@control_application? verifier_id:@membership criterion:text method:text planned_at:instant? evaluated_at:instant? status:effectiveness evidence_id:@evidence? rationale:text?|
+compliance|authority_notice|Expediente para reporte oficial|report_id:@report? kind:text legal_reference:text obligation_review:text channel:text deadline_at:instant? deadline_source:text? status:notice receipt_id:@evidence? submitted_at:instant? submitted_by:@membership? outcome_id:@evidence?|
+compliance|regulatory_source|Fuente pública oficial|publisher:text jurisdiction:text canonical_url:text|canonical_url
+compliance|regulatory_revision|Edición normativa congelada|source_id:@regulatory_source revision:text published_at:instant? effective_at:instant? retrieved_at:instant sha256:hash? access_status:text|source_id+revision
+compliance|requirement_version|Numeral de edición normativa|revision_id:@regulatory_revision clause:text summary:text applicable_to:text supersedes_id:@requirement_version?|revision_id+clause
+compliance|applicability|Revisión motivada por organización|requirement_id:@requirement_version decision:text reason:text approved_by:@membership? reviewed_at:instant?|requirement_id
+compliance|compliance_evidence|Valoración interna de evidencia|applicability_id:@applicability evidence_id:@evidence? document_id:@document_version? reviewer_id:@membership? result:text reviewed_at:instant?|
+implementation|gap_item|Faltante evaluado|applicability_id:@applicability status:gap owner_id:@membership due_date:date?|
+implementation|implementation_milestone|Hito del plan SMS|sms_phase:int target_date:date? owner_id:@membership status:milestone approval_evidence_id:@evidence?|
+implementation|milestone_dependency|Precedencia acíclica de hitos|milestone_id:@implementation_milestone predecessor_id:@implementation_milestone|milestone_id+predecessor_id
+compliance|authority_observation|Observación formal y seguimiento|reference:text received_at:instant description:text due_at:instant? due_source:text? owner_id:@membership status:observation closure_id:@evidence?|reference
+compliance|response_evidence|Paquete de respuesta y constancia|observation_id:@authority_observation submission_ref:text document_id:@document_version receipt_id:@evidence? reviewed_at:instant?|
+documents|document|Expediente documental|category:text title:text owner_id:@membership classification:text|
+documents|document_version|Revisión, archivo y estado oficial|document_id:@document revision:int evidence_id:@evidence status:document approved_by:@membership? approved_at:instant? filing_id:@evidence? official_id:@evidence? supersedes_id:@document_version?|document_id+revision document_id+id
+documents|document_section|Página y cláusula localizables|version_id:@document_version clause_key:text page_from:int page_to:int|version_id+clause_key
+documents|amendment|Delta entre revisiones|previous_id:@document_version version_id:@document_version summary:text affected_pages:json|previous_id+version_id
+documents|effective_page|Lista de páginas efectivas|version_id:@document_version page_no:int revision:text revision_date:date|version_id+page_no
+documents|template_version|Plantilla y contrato versionados|kind:text revision:int input_schema:json source_hash:hash|kind+revision
+documents|generated_artifact|Instantánea y documento reproducible|template_id:@template_version snapshot:json snapshot_hash:hash file_id:@evidence generated_by:@membership|
+documents|retention_policy|Regla de resguardo aprobada|category:text period_days:int start_event:text policy_id:@policy_version|category+policy_id
+documents|legal_hold|Conservación de evidencia|evidence_id:@evidence reason:text placed_at:instant released_at:instant?|
+assurance|checklist_version|Lista de inspección revisada|source_ref:text revision:int applicability:text|source_ref+revision
+assurance|checklist_item|Criterio de lista|checklist_id:@checklist_version code:text description:text evidence_required:boolean|checklist_id+code checklist_id+id
+assurance|audit|Programa y expediente de auditoría|checklist_id:@checklist_version scheduled_at:instant scope:text auditor_id:@membership status:audit|checklist_id+id
+assurance|audit_item|Resultado por criterio|audit_id:@audit checklist_id:@checklist_version checklist_item_id:@checklist_item result:text rationale:text evidence_id:@evidence?|audit_id+checklist_item_id
+analytics|objective|Objetivo medible vigente|description:text owner_id:@membership valid_from:instant valid_to:instant?|
+analytics|metric_definition|SPI y objetivo cuantitativo versionado|objective_id:@objective code:text revision:int formula_code:text unit:text denominator_type:text? scale:numeric target:numeric?|objective_id+code+revision
+analytics|metric_value|Resultado con cobertura y linaje|definition_id:@metric_definition period_start:date period_end:date numerator:numeric? denominator:numeric? value:numeric? coverage_state:text provenance:json|definition_id+period_start+period_end
+analytics|exposure_record|Exposición en unidad homogénea|unit_type:text period_start:date period_end:date quantity:numeric? source:text coverage:text verified_at:instant?|
+governance|meeting|Sesión y acta de Junta|kind:text scheduled_at:instant minutes_id:@document_version?|
+governance|meeting_attendee|Asistencia con calidad de participación|meeting_id:@meeting member_id:@membership capacity:text attended:boolean|meeting_id+member_id
+governance|decision|Acuerdo y responsable|meeting_id:@meeting description:text owner_id:@membership due_at:instant? action_id:@action?|
+governance|training|Sesión de formación|subject:text role_id:@role scheduled_at:instant provider:text content_id:@document_version|
+governance|qualification|Evidencia de competencia|training_id:@training member_id:@membership completed_at:instant evidence_id:@evidence expires_at:instant?|
+governance|communication|Comunicación y audiencia|title:text document_id:@document_version role_id:@role? published_at:instant?|
+governance|acknowledgement|Acuse de comunicación|communication_id:@communication member_id:@membership acknowledged_at:instant|communication_id+member_id
+assurance|change_request|Riesgo y aprobación de cambio|description:text impact_scope:text planned_date:date? plan_id:@document_version? approved_by:@membership? implemented_at:instant? review_at:instant? status:change|
+assurance|change_hazard|Peligros asociados al cambio|change_id:@change_request hazard_id:@hazard|change_id+hazard_id
+emergency|emergency_plan|Plan y coordinación|document_id:@document_version coordinator_id:@membership approved_at:instant?|
+emergency|exercise|Simulacro documentado|plan_id:@emergency_plan kind:text scheduled_at:instant performed_at:instant? outcomes:text? evidence_id:@evidence?|
+external|external_source|Metadatos de dataset público|url:text license_note:text geography:text dataset_version:text retrieved_at:instant schema_version:text|url+dataset_version
+external|external_case|Caso público con atribución|source_id:@external_source external_id:text revision:text narrative:text? fields:json attribution:text data_quality:text source_hash:hash|source_id+external_id+revision
+external|external_case_review|Pertinencia local|case_id:@external_case reviewed_by:@membership rationale:text relevance:text hazard_id:@hazard?|
+integrations|import_batch|Preparación y ejecución de importación|file_id:@evidence mapping_version:text status:import preview_hash:hash? committed_at:instant?|
+integrations|import_row|Reconciliación por fila|batch_id:@import_batch row_index:int validation_state:text errors:json target_ref:text?|batch_id+row_index
+ml|model_version|Versión y puerta de evaluación|use_case:text revision:text artifact_hash:hash metrics:json corpus_version:text status:model|
+ml|model_review|Decisión humana sobre sugerencia|model_id:@model_version reviewer_id:@membership outcome:text rationale:text|
+ai|ai_run|Ejecución asistida con revisión humana|use_case:text model_version:text prompt_version:text status:job review_state:ai_review cost_mxn:numeric input_refs:json output:text?|
+ai|retrieval_citation|Cita autorizada y localizable|run_id:@ai_run document_id:@document_version? case_id:@external_case? locator:text excerpt_hash:hash|
+ai|ai_review_event|Decisión y revisión inmutable|run_id:@ai_run reviewer_id:@membership disposition:text reason:text|
+usage|value_measurement|Medición agregada de tarea|task_type:text duration_ms:int baseline_flag:boolean quality_result:text study_id:text|
+usage|usage_cost|Costo atribuible por período|cost_type:text period_start:date units:numeric cost_mxn:numeric method:text|
+usage|usage_budget|Presupuesto y límite por capacidad|cost_type:text period_start:date limit_mxn:numeric|cost_type+period_start
+auditlog|audit_event|Bitácora sin contenido sensible|actor_id:@membership? action:text aggregate_type:text aggregate_id:uuid correlation_id:uuid occurred_at:instant before_hash:hash? after_hash:hash? outcome:text|
+workflow|outbox|Evento comprometido con la mutación|event_type:text payload_refs:json attempts:int next_attempt:instant lease_until:instant? lease_token:uuid? status:job|
+workflow|job|Trabajo duradero e idempotente|outbox_id:@outbox? job_type:text dedupe_key:hash status:job lease_until:instant? lease_token:uuid? result_ref:text? error_code:text?|job_type+dedupe_key
+workflow|notification|Entrega gestionada por canal|job_id:@job channel:text recipient_id:@membership template_id:@template_version delivery_status:job|
+workflow|task_inbox|Proyección de pendientes|resource_type:text resource_id:uuid assignee_id:@membership? due_at:instant? source_version:int|resource_type+resource_id
+workflow|idempotency_key|Huella de comando y resultado|principal_scope:text endpoint:text key_digest:hash payload_hash:hash result_ref:text? expires_at:instant|principal_scope+endpoint+key_digest
+documents|report_evidence|Archivo asociado al reporte con propósito y visibilidad|report_id:@report evidence_id:@evidence purpose:text visibility:text is_original:boolean|report_id+evidence_id+purpose
+documents|investigation_evidence|Evidencia del expediente de investigación|investigation_id:@investigation evidence_id:@evidence purpose:text|investigation_id+evidence_id+purpose
+documents|assessment_evidence|Evidencia de evaluación preservada|assessment_id:@risk_assessment evidence_id:@evidence purpose:text|assessment_id+evidence_id+purpose
+documents|action_evidence|Evidencia de ejecución o reapertura|action_id:@action evidence_id:@evidence purpose:text|action_id+evidence_id+purpose
+identity|membership_invitation|Secreto de alta, ligado a identidad OIDC esperada|membership_id:@membership expected_user_id:@user_ref digest:hash status:invitation expires_at:instant resolved_at:instant? resolution_key:hash?|digest
+reporting|capture_qr|Ubicación persistente del QR físico|site_id:@site? team_id:@team? label:text|id+site_id
+reporting|capture_credential|Generación revocable de secreto reutilizable|qr_id:@capture_qr digest:hash expires_at:instant revoked_at:instant? use_limit:int? use_count:int|digest
+reporting|capture_session|Autorización efímera individual, un envío|credential_id:@capture_credential digest:hash expires_at:instant revoked_at:instant? consumed_at:instant? request_key:hash? payload_hash:hash? report_id:@report? encrypted_receipt:bytes?|digest report_id id+credential_id
+documents|upload_reservation|Reserva temporal vinculada a un único principal|session_id:@capture_session? member_id:@membership? evidence_id:@evidence? blob_key:text expected_sha256:hash expected_size:bigint content_type:text expires_at:instant finalized_at:instant?|blob_key
+reporting|capture_exchange|Resultado idempotente del intercambio QR, secreto cifrado y efímero|credential_id:@capture_credential request_key:hash session_id:@capture_session encrypted_response:bytes|credential_id+request_key
+reporting|report_draft_access|Pertenencia efímera de borrador; se retira en recepción|report_id:@report member_id:@membership expires_at:instant|report_id
+workflow|consumer_receipt|Dedupe duradero por consumidor y evento|event_id:@outbox consumer_code:text completed_at:instant|event_id+consumer_code

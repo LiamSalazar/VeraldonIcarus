@@ -1,0 +1,174 @@
+# método | ruta | operación | permiso | tabla | campos de entrada | campos salida, '-' base | tipo
+POST|/organizations|createOrganization|platform_onboard|tenant|legal_name:text display_name:text timezone:text initial_admin_issuer:issuer initial_admin_subject:text|legal_name display_name timezone|create
+GET|/organizations/{id}/reports|listReports|read|report||folio subject received_at|list
+POST|/organizations/{id}/reports|createReport|capture|report|subject:text? narrative:text site_id:uuid? team_id:uuid? mode:reportmode occurred_at:instant? occurred_on:date? occurred_month:month? date_precision:dateprecision? location_text:text? reported_consequence:text? preliminary_probability:text? preliminary_severity:text? possible_causes:text? immediate_actions:text? proposed_mitigations:text? identity:declaredidentity?|folio|create
+POST|/report-access/submit|submitQr|capture|report|subject:text? narrative:text mode:reportmode occurred_at:instant? occurred_on:date? occurred_month:month? date_precision:dateprecision? location_text:text? reported_consequence:text? preliminary_probability:text? preliminary_severity:text? possible_causes:text? immediate_actions:text? proposed_mitigations:text? upload_ids:uuids? identity:declaredidentity?|folio|qr
+POST|/report-access/track|trackReport|track|report||folio|track
+POST|/reports/{id}/evidence|attachReportEvidence|capture|evidence|upload_id:uuid purpose:text|-|command
+POST|/reports/{id}/feedback|prepareFeedback|triage|followup_message|message:text visibility:text|-|command
+POST|/identifications|createIdentification|triage|hazard_identification|method:text source_type:text source_ref:text narrative:text observed_at:instant?|method|create
+POST|/hazards|createHazard|triage|hazard|title:text description:text taxonomy_term_id:uuid source_ids:uuids site_id:uuid?|code title|create
+GET|/hazards|listHazards|read|hazard||code title|list
+POST|/hazards/{id}/consequences|addConsequence|triage|consequence|context:text possible_outcome:text|context possible_outcome|command
+POST|/investigations|openInvestigation|investigate|investigation|report_ids:uuids trigger_reason:text assigned_to:uuid scope:text|code|create
+POST|/investigations/{id}/findings|addFinding|investigate|finding|classification:text statement:text evidence_id:uuid|classification|command
+POST|/hazards/{id}/assessments|requestAssessment|investigate|risk_assessment|consequence_id:uuid matrix_id:uuid probability_code:text severity_code:text kind:text rationale:text previous_id:uuid? control_ids:uuids evidence_ids:uuids|risk_cell_id kind|assessment
+POST|/assessments/{id}/decision|decideAssessment|accept|risk_assessment|decision:decision reason:text|risk_cell_id kind|command
+POST|/controls|createControl|mitigate|control|description:text objective:text expected_effect:text kind:text owner_id:uuid?|description|create
+POST|/actions|assignAction|mitigate|action|source_type:text source_ref:text description:text owner_id:uuid due_at:instant? due_source:text? control_id:uuid?|description due_at|create
+POST|/actions/{id}/effectiveness|planEffectiveness|mitigate|effectiveness_check|criterion:text method:text verifier_id:uuid planned_at:instant?|criterion method|command
+POST|/authority-notices|createNotice|regulate|authority_notice|report_id:uuid? kind:text legal_reference:text channel:text obligation_review:text deadline_at:instant? deadline_source:text?|channel|create
+POST|/authority-notices/{id}/acknowledgement|recordNoticeAcknowledgement|regulate|authority_notice|receipt_id:uuid submitted_at:instant channel:text reason:text|channel submitted_at|command
+GET|/work-inbox|listTasks|read|task_inbox||resource_type resource_id assignee_id due_at|list
+GET|/compliance/requirements|listRequirements|read|requirement_version||revision_id clause summary applicable_to|list
+POST|/compliance/applicability|reviewApplicability|regulate|applicability|requirement_id:uuid decision:text reason:text|decision|create
+POST|/implementation/milestones|createMilestone|regulate|implementation_milestone|sms_phase:int target_date:date? predecessor_ids:uuids owner_id:uuid|sms_phase target_date|create
+POST|/authority-observations|createObservation|regulate|authority_observation|reference:text received_at:instant description:text due_at:instant? due_source:text? owner_id:uuid|reference due_at|create
+POST|/manuals/{id}/amendments|createAmendment|document|amendment|previous_id:uuid version_id:uuid summary:text affected_pages:positiveints|previous_id version_id|command
+POST|/documents/generate|generateDocument|document|job|template_id:uuid source_ids:uuids snapshot_version:int|-|async
+GET|/documents|listDocuments|read|document||title category|list
+POST|/audits|createAudit|audit|audit|checklist_id:uuid scheduled_at:instant scope:text auditor_id:uuid|scheduled_at scope|create
+POST|/changes|createChange|mitigate|change_request|description:text impact_scope:text planned_date:date? plan_id:uuid?|description planned_date|create
+POST|/meetings|scheduleMeeting|govern|meeting|kind:text scheduled_at:instant attendee_ids:uuids|kind scheduled_at|create
+POST|/training|scheduleTraining|govern|training|subject:text role_id:uuid scheduled_at:instant provider:text content_id:uuid|subject scheduled_at|create
+POST|/communications|prepareCommunication|govern|communication|title:text document_id:uuid role_id:uuid?|title published_at|create
+POST|/exercises|scheduleExercise|govern|exercise|plan_id:uuid kind:text scheduled_at:instant|kind scheduled_at|create
+POST|/metrics/definitions|createMetric|govern|metric_definition|objective_id:uuid formula_code:text code:text unit:text denominator_type:text? scale:numeric target:numeric?|code unit scale target|create
+GET|/analytics/indicators|listIndicators|read|metric_value||definition_id period_start period_end numerator denominator value coverage_state provenance|list
+POST|/imports/preview|previewImport|integrate|import_batch|file_id:uuid mapping_version:text|preview_hash|create
+POST|/imports/{id}/commit|commitImport|integrate|import_batch|preview_hash:hash accepted_rows:positiveints|preview_hash committed_at|command
+POST|/exports|requestExport|read|job|scope_ids:uuids format:exportformat include_evidence:boolean|-|async
+GET|/external-cases|listExternalCases|read|external_case||source_id external_id revision attribution data_quality|list
+POST|/external-cases/{id}/review|reviewExternalCase|triage|external_case_review|rationale:text relevance:text hazard_id:uuid?|relevance|command
+POST|/intelligence/query|queryIntelligence|review_ai|job|use_case:text query:text scope_ids:uuids|-|async
+POST|/intelligence/manual-review|startManualReview|review_ai|job|manual_version_id:uuid requirement_ids:uuids|-|async
+POST|/intelligence/runs/{id}/review|reviewIntelligence|review_ai|ai_run|disposition:review reason:text revised_output:text?|review_state|command
+GET|/usage/costs|listUsageCosts|usage|usage_cost||period_start cost_type units cost_mxn method|list
+GET|/jobs/{id}|getJob|read|job||result_ref error_code|get
+POST|/sites|createSite|admin|site|name:text code:text timezone:text|name code timezone|create
+POST|/sites/{id}/teams|createTeam|admin|team|name:text|name site_id|command
+POST|/memberships|inviteMember|admin|membership_invitation|expected_issuer:issuer expected_subject:text expires_at:instant|status expires_at|invite-issue
+POST|/authority-grants|grantAuthority|admin|authority_grant|member_id:uuid role_id:uuid site_id:uuid? valid_from:instant valid_to:instant?|member_id role_id site_id valid_from valid_to|create
+POST|/authority-grants/{id}/delegations|delegateAuthority|accept|delegation|delegate_id:uuid valid_from:instant valid_to:instant reason:text|delegate_id valid_from valid_to|command
+POST|/risk-methods|createRiskMethod|accept|risk_method|name:text|name|create
+POST|/risk-methods/{id}/matrices|createRiskMatrix|accept|risk_matrix_version|revision:int authority_policy_id:uuid probabilities:scales severities:scales cells:riskcells|revision authority_policy_id|command
+GET|/risk-matrices/{id}/cells|listMatrixCells|read|risk_cell||matrix_id probability_code severity_code risk_index tolerability escalation_rule|list
+GET|/hazards/{id}/assessments|listHazardAssessments|read|risk_assessment||consequence_id matrix_id kind previous_id risk_cell_id assessed_at|list
+POST|/controls/{id}/applications|planControlApplication|mitigate|control_application|consequence_id:uuid|control_id consequence_id|command
+POST|/documents|createDocument|document|document|category:text title:text classification:text owner_id:uuid|title category|create
+POST|/documents/{id}/versions|createDocumentVersion|document|document_version|revision:int evidence_id:uuid supersedes_id:uuid?|revision evidence_id supersedes_id|command
+GET|/documents/{id}/versions|listDocumentVersions|read|document_version||revision approved_at filing_id official_id|list
+POST|/authority-observations/{id}/responses|createObservationResponse|regulate|response_evidence|submission_ref:text document_id:uuid|submission_ref document_id|command
+GET|/training|listTraining|member|training||subject scheduled_at provider|list
+GET|/communications|listCommunications|member|communication||title published_at|list
+GET|/actions|listActions|read|action||owner_id description due_at|list
+POST|/evidence/uploads|reserveEvidenceUpload|capture|upload_reservation|content_type:text size_bytes:bigint sha256:hash purpose:text|-|upload
+POST|/report-access/uploads|reserveQrUpload|capture|upload_reservation|content_type:text size_bytes:bigint sha256:hash purpose:text|-|qr-upload
+POST|/evidence/{id}/finalize|finalizeEvidence|capture|evidence|sha256:hash|-|command
+GET|/organizations|listOrganizations|member|tenant||display_name timezone|list
+GET|/organizations/{id}|getOrganization|member|tenant||display_name timezone|detail
+GET|/sites|listSites|member|site||name code timezone active|list
+GET|/sites/{id}/teams|listTeams|member|team||site_id name active|list
+GET|/memberships|listMemberships|admin|membership||invited_at revoked_at|list
+GET|/memberships/{id}|getMembership|admin|membership||user_id invited_at revoked_at|detail
+GET|/memberships/{id}/authority-grants|listMembershipGrants|admin|authority_grant||role_id site_id valid_from valid_to revoked_at|list
+POST|/invitations/accept|acceptInvitation|invite_accept|membership||-|invite
+POST|/invitations/decline|declineInvitation|invite_accept|membership_invitation||status|invite
+POST|/invitations/{id}/revoke|revokeInvitation|admin|membership_invitation|reason:text|expires_at|command
+POST|/memberships/{id}/reissue-invitation|reissueInvitation|admin|membership_invitation|expires_at:instant reason:text|status expires_at|invite-reissue
+POST|/authority-grants/{id}/revoke|revokeAuthority|admin|authority_grant|reason:text|revoked_at|command
+POST|/policies|createPolicy|admin|policy_version|kind:policykind document_id:uuid rules:policyrules supersedes_id:uuid?|kind revision rules|create
+GET|/policies|listPolicies|read|policy_version||kind revision effective_from|list
+GET|/policies/{id}|getPolicy|read|policy_version||kind revision effective_from document_id rules|detail
+POST|/capture-qr|createCaptureQr|qr_admin|capture_qr|label:text site_id:uuid? team_id:uuid?|label site_id team_id|create
+GET|/capture-qr|listCaptureQr|qr_admin|capture_qr||label site_id team_id|list
+GET|/capture-qr/{id}/credentials|listQrCredentials|qr_admin|capture_credential||expires_at revoked_at use_limit use_count|list
+POST|/capture-qr/{id}/rotate|rotateQr|qr_admin|capture_credential|expires_at:instant use_limit:int? reason:text|expires_at use_limit|qr-issue
+POST|/capture-qr/{id}/revoke|revokeQr|qr_admin|capture_qr|reason:text|-|command
+POST|/report-access/sessions|exchangeQr|qr_exchange|capture_session||-|exchange
+GET|/report-access/policy|readCapturePolicy|capture|policy_version||-|capture-policy
+GET|/reports/{id}|getReport|read_report|report||folio mode subject narrative received_at date_precision occurred_at occurred_on occurred_month location_text policy_id|detail
+GET|/reports/{id}/history|listReportHistory|read|report_event||event_type reason revision_payload author_id created_at|list
+GET|/reports/{id}/evidence|listReportEvidence|read|report_evidence||evidence_id purpose is_original|list
+GET|/reports/{id}/hazards|listRelatedHazards|read|report_hazard||hazard_id|list
+POST|/reports/{id}/corrections|correctReport|triage|report_event|reason:text correction:correction|event_type reason|command
+POST|/reports/{id}/identity-disclosures|discloseReportIdentity|disclose|reporter_identity|reason:text|-|disclosure
+POST|/reports/{id}/hazards|linkReportHazard|triage|report_hazard|hazard_id:uuid reason:text|hazard_id|command
+POST|/reports/{id}/feedback/{message_id}/publish|publishFeedback|triage|followup_message|reason:text|sent_at|command
+GET|/hazards/{id}|getHazard|read|hazard||code title description taxonomy_term_id site_id owner_id|detail
+GET|/hazards/{id}/consequences|listConsequences|read|consequence||hazard_id context possible_outcome|list
+GET|/consequences/{id}|getConsequence|read|consequence||hazard_id context possible_outcome|detail
+GET|/investigations|listInvestigations|read|investigation||code assigned_to scope|list
+GET|/investigations/{id}|getInvestigation|read|investigation||code assigned_to trigger_reason scope|detail
+GET|/investigations/{id}/timeline|listTimeline|read|timeline_event||occurred_at sequence fact_type description source_ref|list
+POST|/investigations/{id}/timeline|recordTimelineEvent|investigate|timeline_event|occurred_at:instant? fact_type:text description:text source_ref:text|sequence fact_type|command
+GET|/investigations/{id}/findings|listFindings|read|finding||classification statement evidence_id|list
+GET|/investigations/{id}/revisions|listInvestigationRevisions|read|investigation_revision||revision conclusion approved_at approved_by|list
+GET|/investigations/{id}/evidence|listInvestigationEvidence|read|investigation_evidence||evidence_id purpose|list
+GET|/assessments/{id}|getAssessment|read|risk_assessment||consequence_id matrix_id risk_cell_id kind rationale previous_id assessed_at assessor_id|detail
+GET|/assessments/{id}/controls|listAssessmentControls|read|assessment_control||control_id application_id justification|list
+GET|/assessments/{id}/evidence|listAssessmentEvidence|read|assessment_evidence||evidence_id purpose|list
+GET|/assessments/{id}/decision|readRiskDecision|read|assessment_decision||decision authority_policy_id decided_at approver_id reason|detail
+POST|/assessments/{id}/controls|linkAssessmentControl|investigate|assessment_control|control_id:uuid application_id:uuid? justification:text|control_id application_id|command
+POST|/assessments/{id}/evidence|linkAssessmentEvidence|investigate|assessment_evidence|evidence_id:uuid purpose:text|evidence_id purpose|command
+GET|/risk-matrices|listMatrices|read|risk_matrix_version||method_id revision effective_at|list
+GET|/risk-matrices/{id}|getMatrix|read|risk_matrix_version||method_id revision effective_at authority_policy_id approval_id|detail
+GET|/risk-matrices/{id}/probability|listProbabilityScale|read|risk_probability||code label criterion ordinal|list
+GET|/risk-matrices/{id}/severity|listSeverityScale|read|risk_severity||code label criterion ordinal|list
+GET|/controls|listControls|read|control||description objective expected_effect owner_id|list
+GET|/controls/{id}|getControl|read|control||description objective expected_effect owner_id supersedes_id|detail
+GET|/controls/{id}/applications|listControlApplications|read|control_application||consequence_id applied_at evidence_id|list
+GET|/actions/{id}|getAction|read|action||owner_id description due_at due_source executed_at control_id|detail
+GET|/actions/{id}/effectiveness|listActionEffectiveness|read|effectiveness_check||criterion method verifier_id evaluated_at evidence_id rationale|list
+GET|/actions/{id}/evidence|listActionEvidence|read|action_evidence||evidence_id purpose|list
+POST|/actions/{id}/evidence|linkActionEvidence|execute|action_evidence|evidence_id:uuid purpose:text|evidence_id purpose|command
+GET|/authority-notices/{id}|getNotice|read|authority_notice||kind legal_reference channel deadline_at receipt_id submitted_at outcome_id|detail
+GET|/authority-observations|listObservations|read|authority_observation||reference received_at due_at owner_id|list
+GET|/authority-observations/{id}|getObservation|read|authority_observation||reference received_at description due_at owner_id closure_id|detail
+GET|/authority-observations/{id}/responses|listObservationResponses|read|response_evidence||submission_ref document_id receipt_id reviewed_at|list
+GET|/implementation/milestones|listMilestones|read|implementation_milestone||sms_phase target_date owner_id approval_evidence_id|list
+GET|/gaps|listGaps|read|gap_item||applicability_id owner_id due_date|list
+POST|/gaps|createGap|regulate|gap_item|applicability_id:uuid owner_id:uuid due_date:date?|applicability_id owner_id|create
+GET|/documents/{id}|getDocument|read|document||category title classification|detail
+GET|/document-versions/{id}|getDocumentVersion|read|document_version||document_id revision evidence_id approved_at filing_id official_id supersedes_id|detail
+GET|/documents/{id}/amendments|listAmendments|read|amendment||previous_id version_id summary|list
+GET|/document-versions/{id}/effective-pages|listEffectivePages|read|effective_page||page_no revision revision_date|list
+GET|/evidence/{id}|getEvidence|read|evidence||sha256 size_bytes content_type classification|detail
+GET|/evidence/{id}/download|downloadEvidence|read|evidence||-|download
+GET|/audits|listAudits|read|audit||checklist_id scheduled_at scope auditor_id|list
+GET|/audits/{id}|getAudit|read|audit||checklist_id scheduled_at scope auditor_id|detail
+GET|/audits/{id}/items|listAuditItems|read|audit_item||checklist_item_id result rationale evidence_id|list
+POST|/audits/{id}/items/{item_id}/record|recordAuditItem|audit|audit_item|result:text rationale:text evidence_id:uuid?|result rationale evidence_id|command
+GET|/changes|listChanges|read|change_request||description impact_scope planned_date|list
+GET|/changes/{id}|getChange|read|change_request||description impact_scope planned_date plan_id review_at|detail
+POST|/objectives|createObjective|govern|objective|description:text owner_id:uuid valid_from:instant valid_to:instant?|description owner_id|create
+GET|/objectives|listObjectives|read|objective||description owner_id valid_from valid_to|list
+GET|/metrics/definitions|listDefinitions|read|metric_definition||objective_id code revision formula_code unit denominator_type scale target|list
+GET|/training/{id}|getTraining|member|training||subject role_id scheduled_at content_id|detail
+POST|/training/{id}/qualifications|recordQualification|govern|qualification|member_id:uuid completed_at:instant evidence_id:uuid expires_at:instant?|completed_at expires_at|command
+POST|/communications/{id}/acknowledge|acknowledgeCommunication|member|acknowledgement||acknowledged_at|command
+POST|/communications/{id}/publish|publishCommunication|govern|communication|reason:text|title published_at|command
+GET|/meetings|listMeetings|read|meeting||kind scheduled_at minutes_id|list
+POST|/meetings/{id}/decisions|recordMeetingDecision|govern|decision|description:text owner_id:uuid due_at:instant? action_id:uuid?|description owner_id due_at|command
+POST|/emergency-plans|createEmergencyPlan|govern|emergency_plan|document_id:uuid coordinator_id:uuid|document_id coordinator_id|create
+GET|/emergency-plans|listEmergencyPlans|read|emergency_plan||document_id coordinator_id approved_at|list
+GET|/emergency-plans/{id}/exercises|listExercises|read|exercise||kind scheduled_at performed_at outcomes|list
+POST|/exercises/{id}/results|recordExerciseResult|govern|exercise|performed_at:instant outcomes:text evidence_id:uuid|performed_at outcomes|command
+GET|/imports/{id}|getImport|integrate|import_batch||mapping_version preview_hash committed_at|detail
+GET|/imports/{id}/rows|listImportRows|integrate|import_row||row_index validation_state errors|list
+GET|/intelligence/runs/{id}|getIntelligenceRun|review_ai|ai_run||use_case model_version review_state output|detail
+GET|/intelligence/runs/{id}/citations|listIntelligenceCitations|review_ai|retrieval_citation||document_id case_id locator excerpt_hash|list
+POST|/usage/budgets|setUsageBudget|usage|usage_budget|cost_type:text period_start:date limit_mxn:numeric|cost_type period_start limit_mxn|create
+POST|/reports/{id}/revise-draft|reviseReportDraft|capture|report|subject:text? narrative:text location_text:text? date_precision:dateprecision? occurred_at:instant? occurred_on:date? occurred_month:month? reported_consequence:text? preliminary_probability:text? preliminary_severity:text? possible_causes:text? immediate_actions:text? proposed_mitigations:text?|folio|command
+POST|/taxonomies|createTaxonomy|admin|taxonomy_version|revision:int|revision|create
+POST|/taxonomies/{id}/terms|addTaxonomyTerm|admin|taxonomy_term|parent_id:uuid? code:text label:text domain:text source_ref:text|code label domain|command
+GET|/taxonomies/{id}/terms|listTaxonomyTerms|read|taxonomy_term||parent_id code label domain source_ref|list
+GET|/search/safety-records|searchSafetyRecords|read|report||-|search
+POST|/asset-references|createAssetReference|integrate|asset_reference|kind:text label:text source_ref:text external_id:text? part_number:text? serial_number:text?|kind label source_ref|create
+GET|/asset-references|listAssetReferences|read|asset_reference||kind label part_number source_ref|list
+GET|/analytics/value-studies|listValueStudies|usage|value_measurement||task_type duration_ms baseline_flag quality_result study_id|list
+GET|/roles|listRoles|admin|role||code label|list
+GET|/roles/{id}/permissions|listRolePermissions|admin|role_permission||role_id permission_id|list
+GET|/authority-notices|listNotices|read|authority_notice||kind channel deadline_at|list
+GET|/control-applications/{id}|getControlApplication|read|control_application||control_id consequence_id applied_at evidence_id|detail
+GET|/jobs/{id}/result|downloadJobResult|read|job||-|download

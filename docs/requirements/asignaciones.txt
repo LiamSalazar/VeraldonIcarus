@@ -1,0 +1,61 @@
+# FR | módulo propietario | flujo | entidades
+1|identity|alta|tenant site team
+2|identity|alta|user_ref membership membership_invitation role authority_grant delegation
+3|reporting|captura|report report_draft_access policy_version
+4|reporting|captura|report reporter_identity report_draft_access policy_version
+5|reporting|captura|report followup_message report_access_token
+6|reporting|captura|report risk_assessment
+7|hazards|investigacion|hazard report_hazard hazard_identification consequence
+8|identity|investigacion|taxonomy_version taxonomy_term
+9|documents|captura|evidence
+10|investigations|investigacion|investigation finding timeline_event investigation_revision
+11|risk|riesgo|risk_method risk_matrix_version risk_probability risk_severity risk_cell
+12|risk|riesgo|risk_assessment risk_cell assessment_control assessment_decision
+13|risk|riesgo|assessment_decision authority_grant delegation
+14|mitigation|riesgo|control control_application assessment_control
+15|mitigation|riesgo|action notification
+16|mitigation|riesgo|effectiveness_check action control_application
+17|assurance|garantia|checklist_version checklist_item audit audit_item finding
+18|documents|regulatorio|document document_version amendment effective_page document_section retention_policy
+19|compliance|regulatorio|requirement_version regulatory_revision applicability compliance_evidence
+20|implementation|regulatorio|gap_item implementation_milestone milestone_dependency
+21|governance|garantia|meeting meeting_attendee decision
+22|emergency|garantia|emergency_plan exercise action
+23|governance|garantia|training qualification communication acknowledgement
+24|assurance|garantia|change_request change_hazard assessment_decision
+25|analytics|garantia|objective metric_definition metric_value exposure_record
+26|analytics|garantia|metric_value exposure_record
+27|integrations|datos|import_batch import_row idempotency_key
+28|documents|regulatorio|generated_artifact template_version job
+29|compliance|regulatorio|authority_notice implementation_milestone evidence
+30|documents|regulatorio|document_version hazard asset_reference report
+31|auditlog|alta|audit_event
+32|workflow|riesgo|task_inbox notification job
+33|documents|datos|generated_artifact job evidence
+34|ai|datos|external_case external_case_review document_version retrieval_citation
+35|ai|datos|ai_run retrieval_citation ai_review_event
+36|ml|datos|model_version model_review
+37|integrations|datos|asset_reference
+38|integrations|datos|import_batch import_row idempotency_key
+39|usage|datos|usage_cost usage_budget
+40|ml|datos|model_version model_review exposure_record
+41|compliance|regulatorio|authority_notice evidence
+42|integrations|datos|asset_reference import_batch audit_event
+43|identity|alta|tenant site policy_version authority_grant
+44|reporting|captura|capture_qr capture_credential capture_exchange capture_session report_access_token upload_reservation report idempotency_key
+45|reporting|captura|report report_draft_access idempotency_key
+46|reporting|captura|followup_message report_access_token
+47|hazards|investigacion|hazard_identification identification_hazard external_case_review
+48|workflow|riesgo|task_inbox delegation notification
+49|documents|regulatorio|generated_artifact template_version evidence
+50|compliance|regulatorio|authority_observation response_evidence
+51|documents|regulatorio|document_version amendment effective_page
+52|compliance|regulatorio|regulatory_source regulatory_revision requirement_version applicability
+53|ai|datos|ai_run retrieval_citation requirement_version document_version
+54|external|datos|external_source external_case external_case_review
+55|ml|datos|model_version model_review external_case
+56|analytics|garantia|metric_value exposure_record
+57|governance|garantia|training communication acknowledgement
+58|usage|datos|value_measurement
+59|usage|datos|usage_cost usage_budget ai_run
+60|documents|datos|generated_artifact job evidence

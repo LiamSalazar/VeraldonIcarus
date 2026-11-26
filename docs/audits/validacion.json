@@ -1,0 +1,495 @@
+{
+  "counts": {
+    "pass": 96,
+    "fail": 0,
+    "skip": 0,
+    "deferred": 1
+  },
+  "results": [
+    {
+      "check": "Cinco fuentes rectoras",
+      "status": "pass",
+      "evidence": "manifiesto.json"
+    },
+    {
+      "check": "SHA-256 .pdf",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf"
+    },
+    {
+      "check": "Extracción PDF completa",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Especificacion_Maestra_v1_1.pdf, 28 páginas"
+    },
+    {
+      "check": "SHA-256 .docx",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx"
+    },
+    {
+      "check": "DOCX íntegro",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Plan_de_Trabajo.docx"
+    },
+    {
+      "check": "SHA-256 .pdf",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf"
+    },
+    {
+      "check": "Extracción PDF completa",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_Bloque_I_Investigacion_y_Diseno.pdf, 23 páginas"
+    },
+    {
+      "check": "SHA-256 .md",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_B1_Anexo_Tecnico.md"
+    },
+    {
+      "check": "SHA-256 .csv",
+      "status": "pass",
+      "evidence": "documentation/Veraldon_Icarus_B1_Trazabilidad.csv"
+    },
+    {
+      "check": "20 fases cotejadas con DOCX",
+      "status": "pass",
+      "evidence": "fases.json"
+    },
+    {
+      "check": "Identificadores CSV sin duplicado",
+      "status": "pass",
+      "evidence": "Veraldon_Icarus_B1_Trazabilidad.csv"
+    },
+    {
+      "check": "Cotejo PDF/CSV FR",
+      "status": "pass",
+      "evidence": "60 textos e identificadores"
+    },
+    {
+      "check": "Cotejo PDF/CSV NFR",
+      "status": "pass",
+      "evidence": "16 textos e identificadores"
+    },
+    {
+      "check": "Cotejo PDF/CSV AC",
+      "status": "pass",
+      "evidence": "38 textos e identificadores"
+    },
+    {
+      "check": "Derivado consistente requisitos",
+      "status": "pass",
+      "evidence": "requirements/trazabilidad.json"
+    },
+    {
+      "check": "Derivado consistente pruebas",
+      "status": "pass",
+      "evidence": "testing/aceptacion.json"
+    },
+    {
+      "check": "Derivado consistente regulación",
+      "status": "pass",
+      "evidence": "regulatory/matriz.json"
+    },
+    {
+      "check": "Derivado consistente UX",
+      "status": "pass",
+      "evidence": "design/inventario.json"
+    },
+    {
+      "check": "60 FR originales",
+      "status": "pass",
+      "evidence": "trazabilidad.json"
+    },
+    {
+      "check": "16 NFR originales",
+      "status": "pass",
+      "evidence": "trazabilidad.json"
+    },
+    {
+      "check": "38 AC originales",
+      "status": "pass",
+      "evidence": "aceptacion.json"
+    },
+    {
+      "check": "Doce elementos, cuatro componentes",
+      "status": "pass",
+      "evidence": "matriz.json"
+    },
+    {
+      "check": "Referencias regulatorias resolubles",
+      "status": "pass",
+      "evidence": "19 obligaciones y referencias"
+    },
+    {
+      "check": "18 filas REG conservadas",
+      "status": "pass",
+      "evidence": "matriz.json"
+    },
+    {
+      "check": "Dependencias verificables",
+      "status": "pass",
+      "evidence": "dependencias.json"
+    },
+    {
+      "check": "Trazabilidad requisitos y entidades",
+      "status": "pass",
+      "evidence": "83 requisitos"
+    },
+    {
+      "check": "Criterios futuros vinculados",
+      "status": "pass",
+      "evidence": "55 pruebas"
+    },
+    {
+      "check": "Modelo único y tipado",
+      "status": "pass",
+      "evidence": "113 tablas"
+    },
+    {
+      "check": "Permisos únicos y con alcance",
+      "status": "pass",
+      "evidence": "permisos.txt"
+    },
+    {
+      "check": "Máquina tenant",
+      "status": "pass",
+      "evidence": "3 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina membership",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina policy",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina report",
+      "status": "pass",
+      "evidence": "4 estados, 4 transiciones"
+    },
+    {
+      "check": "Máquina identification",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina hazard",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina investigation",
+      "status": "pass",
+      "evidence": "4 estados, 5 transiciones"
+    },
+    {
+      "check": "Máquina finding",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina evidence",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina matrix",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina assessment",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina control",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina application",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina action",
+      "status": "pass",
+      "evidence": "4 estados, 5 transiciones"
+    },
+    {
+      "check": "Máquina effectiveness",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina notice",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina gap",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina milestone",
+      "status": "pass",
+      "evidence": "3 estados, 2 transiciones"
+    },
+    {
+      "check": "Máquina observation",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina document",
+      "status": "pass",
+      "evidence": "6 estados, 6 transiciones"
+    },
+    {
+      "check": "Máquina audit",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina change",
+      "status": "pass",
+      "evidence": "5 estados, 4 transiciones"
+    },
+    {
+      "check": "Máquina import",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina job",
+      "status": "pass",
+      "evidence": "4 estados, 4 transiciones"
+    },
+    {
+      "check": "Máquina ai_review",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina model",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Máquina invitation",
+      "status": "pass",
+      "evidence": "4 estados, 3 transiciones"
+    },
+    {
+      "check": "Permisos y flujos UX",
+      "status": "pass",
+      "evidence": "34 rutas"
+    },
+    {
+      "check": "Tokens completos",
+      "status": "pass",
+      "evidence": "tokens.json"
+    },
+    {
+      "check": "Contraste ink/canvas",
+      "status": "pass",
+      "evidence": "14.14:1"
+    },
+    {
+      "check": "Contraste ink/surface",
+      "status": "pass",
+      "evidence": "15.79:1"
+    },
+    {
+      "check": "Contraste nav-text/nav",
+      "status": "pass",
+      "evidence": "14.48:1"
+    },
+    {
+      "check": "Contraste surface/accent",
+      "status": "pass",
+      "evidence": "7.59:1"
+    },
+    {
+      "check": "Contraste muted/surface",
+      "status": "pass",
+      "evidence": "7.05:1"
+    },
+    {
+      "check": "Contraste warning/surface",
+      "status": "pass",
+      "evidence": "7.88:1"
+    },
+    {
+      "check": "Ocho ADR originales y dos ampliaciones",
+      "status": "pass",
+      "evidence": "decisiones.md"
+    },
+    {
+      "check": "OpenAPI 3.1 y referencias",
+      "status": "pass",
+      "evidence": "234 operaciones"
+    },
+    {
+      "check": "Cobertura semántica reproducible",
+      "status": "pass",
+      "evidence": "83 requisitos, 16 invariantes, 94 asociaciones de transición"
+    },
+    {
+      "check": "Semántica de OpenAPI y mutación controlada",
+      "status": "pass",
+      "evidence": "5 solicitudes válidas, 9 inválidas, ACL, secretos, idempotencia y ausencia de creación de políticas detectada"
+    },
+    {
+      "check": "SQL reproducible",
+      "status": "pass",
+      "evidence": "Aislamiento de 106 tablas privadas y tenant"
+    },
+    {
+      "check": "JavaScript y fixtures explícitos",
+      "status": "pass",
+      "evidence": "Prototipo y OpenAPI"
+    },
+    {
+      "check": "Escaneo de secretos y pendientes críticos",
+      "status": "pass",
+      "evidence": "48 archivos"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "README.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/api/semantica.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/architecture/adr/decisiones.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/architecture/arquitectura.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/architecture/backend-integridad.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/architecture/seguridad.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/audits/cierre.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/audits/endurecimiento.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/audits/inventario.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/design/experiencia.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/domain/dominio.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/operations/operacion.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/requirements/especificacion.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/research/datos.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/research/investigacion.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/roadmap/fase04.md"
+    },
+    {
+      "check": "Referencias locales",
+      "status": "pass",
+      "evidence": "docs/testing/estrategia.md"
+    },
+    {
+      "check": "PostgreSQL DDL ejecutado",
+      "status": "pass",
+      "evidence": "16.11 (Ubuntu 16.11-0ubuntu0.24.04.1)"
+    },
+    {
+      "check": "PostgreSQL invariantes ejecutadas",
+      "status": "pass",
+      "evidence": "tests/specification/postgresql.sql"
+    },
+    {
+      "check": "PostgreSQL credenciales, invitaciones y ámbito",
+      "status": "pass",
+      "evidence": "tests/specification/access.sql"
+    },
+    {
+      "check": "Carrera de cuota QR",
+      "status": "pass",
+      "evidence": "Dos sesiones bloquearon la misma fila; sólo una consumió la cuota"
+    },
+    {
+      "check": "Carrera de consumo individual",
+      "status": "pass",
+      "evidence": "Una sesión aceptó un reporte; segundo hash recibió conflicto"
+    },
+    {
+      "check": "Carrera de invitación",
+      "status": "pass",
+      "evidence": "Dos sesiones, mismo principal y clave; una membresía y replay idempotente"
+    },
+    {
+      "check": "Carrera de sello de riesgo",
+      "status": "pass",
+      "evidence": "El alta de evidencia esperó y se rechazó tras el sello"
+    },
+    {
+      "check": "Carrera de transición de reporte",
+      "status": "pass",
+      "evidence": "La actualización optimista obsoleta afectó cero filas"
+    },
+    {
+      "check": "Navegador y UX",
+      "status": "deferred",
+      "evidence": "Decisión de producto backend-first"
+    }
+  ]
+}

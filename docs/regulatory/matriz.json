@@ -1,0 +1,990 @@
+{
+  "MX-01": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.1; A4 g",
+    "sms_element": "1.1",
+    "summary": "Política, objetivos y compromiso de dirección",
+    "requirements": [
+      "FR-021",
+      "FR-023",
+      "FR-025",
+      "NFR-06"
+    ],
+    "evidence": "Política versionada y difusión",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "acknowledgement",
+      "audit_event",
+      "communication",
+      "decision",
+      "exposure_record",
+      "meeting",
+      "meeting_attendee",
+      "metric_definition",
+      "metric_value",
+      "objective",
+      "qualification",
+      "training"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-12",
+      "AC-14",
+      "AC-25",
+      "AC-34",
+      "ACX-01",
+      "ACX-07",
+      "ACX-08"
+    ],
+    "phases": [
+      "F05",
+      "F11",
+      "F12"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-01"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-02": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.2; A4 g",
+    "sms_element": "1.2",
+    "summary": "Responsabilidades, ejecutivo y niveles de decisión",
+    "requirements": [
+      "FR-001",
+      "FR-002",
+      "FR-013",
+      "NFR-06"
+    ],
+    "evidence": "Designaciones y decisiones firmadas",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "assessment_decision",
+      "audit_event",
+      "authority_grant",
+      "delegation",
+      "membership",
+      "membership_invitation",
+      "role",
+      "site",
+      "team",
+      "tenant",
+      "user_ref"
+    ],
+    "tests": [
+      "AC-02",
+      "AC-06",
+      "AC-17",
+      "AC-21",
+      "AC-27",
+      "ACX-01",
+      "ACX-02"
+    ],
+    "phases": [
+      "F05",
+      "F07"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-01"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-03": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.3; A4 h",
+    "sms_element": "1.3",
+    "summary": "Titular SMS y Junta de Control; revisar periodicidad y composición",
+    "requirements": [
+      "FR-002",
+      "FR-021",
+      "FR-048",
+      "NFR-06"
+    ],
+    "evidence": "Designación, actas y calendario",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "audit_event",
+      "authority_grant",
+      "decision",
+      "delegation",
+      "meeting",
+      "meeting_attendee",
+      "membership",
+      "membership_invitation",
+      "notification",
+      "role",
+      "task_inbox",
+      "user_ref"
+    ],
+    "tests": [
+      "AC-02",
+      "AC-06",
+      "AC-12",
+      "AC-27",
+      "ACX-01",
+      "ACX-08"
+    ],
+    "phases": [
+      "F05",
+      "F08",
+      "F12"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-01"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-04": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.4; A4 i",
+    "sms_element": "1.4",
+    "summary": "Coordinación de respuesta a emergencias",
+    "requirements": [
+      "FR-022",
+      "NFR-06"
+    ],
+    "evidence": "Plan, contactos, simulacro y resultados",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "action",
+      "audit_event",
+      "emergency_plan",
+      "exercise"
+    ],
+    "tests": [
+      "AC-06",
+      "ACX-01",
+      "ACX-08"
+    ],
+    "phases": [
+      "F05",
+      "F12"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-02"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-05": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.5; A3–A4",
+    "sms_element": "1.5",
+    "summary": "Manual, revisiones, distribución, páginas y procedimientos",
+    "requirements": [
+      "FR-018",
+      "FR-049",
+      "FR-051",
+      "NFR-07"
+    ],
+    "evidence": "Manual, revisiones y lista de páginas efectivas",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "amendment",
+      "document",
+      "document_section",
+      "document_version",
+      "effective_page",
+      "evidence",
+      "generated_artifact",
+      "retention_policy",
+      "template_version"
+    ],
+    "tests": [
+      "AC-28",
+      "AC-30",
+      "AC-36",
+      "AC-37",
+      "ACX-06"
+    ],
+    "phases": [
+      "F10"
+    ],
+    "dependency": "EXT-02",
+    "legacy": [
+      "REG-03",
+      "REG-16"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-06": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.5.3",
+    "sms_element": "1.5",
+    "summary": "Resguardo de registros indicados durante cinco años",
+    "requirements": [
+      "FR-018",
+      "FR-031",
+      "FR-033",
+      "FR-060",
+      "NFR-06",
+      "NFR-07"
+    ],
+    "evidence": "Regla de resguardo, expediente y extracción autorizada",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "amendment",
+      "audit_event",
+      "document",
+      "document_section",
+      "document_version",
+      "effective_page",
+      "evidence",
+      "generated_artifact",
+      "job",
+      "retention_policy"
+    ],
+    "tests": [
+      "AC-03",
+      "AC-06",
+      "AC-11",
+      "AC-17",
+      "AC-30",
+      "AC-37",
+      "ACX-01",
+      "ACX-06"
+    ],
+    "phases": [
+      "F05",
+      "F10"
+    ],
+    "dependency": "EXT-04",
+    "legacy": [
+      "REG-04"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-07": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.2.1; A4 j",
+    "sms_element": "2.1",
+    "summary": "Identificar peligros con métodos reactivos y proactivos y retroalimentación",
+    "requirements": [
+      "FR-003",
+      "FR-004",
+      "FR-005",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-044",
+      "FR-045",
+      "FR-046",
+      "FR-047",
+      "FR-054",
+      "NFR-13",
+      "NFR-15"
+    ],
+    "evidence": "Registro de orígenes confirmados y mensajes protegidos",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "capture_credential",
+      "capture_exchange",
+      "capture_qr",
+      "capture_session",
+      "consequence",
+      "evidence",
+      "external_case",
+      "external_case_review",
+      "external_source",
+      "followup_message",
+      "hazard",
+      "hazard_identification",
+      "idempotency_key",
+      "identification_hazard",
+      "policy_version",
+      "report",
+      "report_access_token",
+      "report_draft_access",
+      "report_hazard",
+      "reporter_identity",
+      "taxonomy_term",
+      "taxonomy_version",
+      "upload_reservation"
+    ],
+    "tests": [
+      "AC-01",
+      "AC-02",
+      "AC-03",
+      "AC-04",
+      "AC-05",
+      "AC-19",
+      "AC-22",
+      "AC-23",
+      "AC-24",
+      "AC-25",
+      "AC-26",
+      "AC-33",
+      "AC-37",
+      "ACX-03",
+      "ACX-09",
+      "ACX-15"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F13"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-05",
+      "REG-17"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-08": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.2.2; A4 j",
+    "sms_element": "2.2",
+    "summary": "Evaluar consecuencias y tolerabilidad, mitigar y reevaluar",
+    "requirements": [
+      "FR-011",
+      "FR-012",
+      "FR-013",
+      "FR-014",
+      "FR-015",
+      "FR-016",
+      "NFR-06"
+    ],
+    "evidence": "Celdas, decisiones, controles y riesgo residual",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "action",
+      "assessment_control",
+      "assessment_decision",
+      "audit_event",
+      "authority_grant",
+      "control",
+      "control_application",
+      "delegation",
+      "effectiveness_check",
+      "notification",
+      "risk_assessment",
+      "risk_cell",
+      "risk_matrix_version",
+      "risk_method",
+      "risk_probability",
+      "risk_severity"
+    ],
+    "tests": [
+      "AC-05",
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-12",
+      "AC-21",
+      "AC-27",
+      "ACX-01",
+      "ACX-02",
+      "ACX-04"
+    ],
+    "phases": [
+      "F05",
+      "F07",
+      "F08"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-06"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-09": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.3.1; A4 k",
+    "sms_element": "3.1",
+    "summary": "Supervisar desempeño, eficacia, auditorías e investigaciones",
+    "requirements": [
+      "FR-010",
+      "FR-017",
+      "FR-025",
+      "FR-026",
+      "FR-056",
+      "NFR-14"
+    ],
+    "evidence": "Fórmulas, evidencia de eficacia, expediente auditado",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "audit",
+      "audit_item",
+      "checklist_item",
+      "checklist_version",
+      "exposure_record",
+      "finding",
+      "investigation",
+      "investigation_revision",
+      "metric_definition",
+      "metric_value",
+      "objective",
+      "timeline_event"
+    ],
+    "tests": [
+      "AC-08",
+      "AC-09",
+      "AC-13",
+      "AC-14",
+      "AC-34",
+      "AC-35",
+      "ACX-07",
+      "ACX-10",
+      "ACX-16"
+    ],
+    "phases": [
+      "F07",
+      "F11",
+      "F17"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-07",
+      "REG-18"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-10": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.3.2; A4 k",
+    "sms_element": "3.2",
+    "summary": "Gestionar riesgos asociados a cambios y supervisar efectos",
+    "requirements": [
+      "FR-024",
+      "NFR-06"
+    ],
+    "evidence": "Evaluación previa, autorización y revisión posterior",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "assessment_decision",
+      "audit_event",
+      "change_hazard",
+      "change_request"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-13",
+      "ACX-01",
+      "ACX-07"
+    ],
+    "phases": [
+      "F05",
+      "F11"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-08"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-11": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.3.3; A4 k",
+    "sms_element": "3.3",
+    "summary": "Revisar desempeño y documentar mejora continua",
+    "requirements": [
+      "FR-015",
+      "FR-016",
+      "FR-017",
+      "FR-025",
+      "FR-058",
+      "NFR-06"
+    ],
+    "evidence": "Hallazgos, verificación y decisiones de mejora",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "action",
+      "audit",
+      "audit_event",
+      "audit_item",
+      "checklist_item",
+      "checklist_version",
+      "control_application",
+      "effectiveness_check",
+      "exposure_record",
+      "finding",
+      "metric_definition",
+      "metric_value",
+      "notification",
+      "objective",
+      "value_measurement"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-07",
+      "AC-08",
+      "AC-12",
+      "AC-13",
+      "AC-14",
+      "AC-20",
+      "AC-34",
+      "AC-36",
+      "ACX-01",
+      "ACX-04",
+      "ACX-07",
+      "ACX-17"
+    ],
+    "phases": [
+      "F05",
+      "F08",
+      "F11",
+      "F14"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-09",
+      "REG-18"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-12": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.4.1; A4 l",
+    "sms_element": "4.1",
+    "summary": "Capacitación proporcional a funciones SMS",
+    "requirements": [
+      "FR-023",
+      "FR-057",
+      "NFR-09"
+    ],
+    "evidence": "Programa, formación y competencia",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "acknowledgement",
+      "communication",
+      "qualification",
+      "report",
+      "training"
+    ],
+    "tests": [
+      "AC-19",
+      "AC-23",
+      "AC-25",
+      "ACX-08",
+      "ACX-15"
+    ],
+    "phases": [
+      "F12",
+      "F17"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-10"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-13": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.4.2; A4 l",
+    "sms_element": "4.2",
+    "summary": "Comunicación formal y retroalimentación",
+    "requirements": [
+      "FR-005",
+      "FR-023",
+      "FR-046",
+      "FR-057",
+      "NFR-09"
+    ],
+    "evidence": "Publicaciones y evidencia de difusión",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "acknowledgement",
+      "communication",
+      "followup_message",
+      "qualification",
+      "report",
+      "report_access_token",
+      "training"
+    ],
+    "tests": [
+      "AC-01",
+      "AC-19",
+      "AC-23",
+      "AC-25",
+      "ACX-08",
+      "ACX-15"
+    ],
+    "phases": [
+      "F06",
+      "F12",
+      "F17"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-10",
+      "REG-17"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-14": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "6.1.5.2; B3–B5",
+    "sms_element": "1.5",
+    "summary": "Fases regulatorias, plan ≤48 meses, faltantes y Gantt",
+    "requirements": [
+      "FR-019",
+      "FR-020",
+      "FR-043",
+      "FR-050",
+      "FR-052",
+      "NFR-06"
+    ],
+    "evidence": "Dependencias, plan y constancia por fase",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "applicability",
+      "audit_event",
+      "authority_grant",
+      "authority_observation",
+      "compliance_evidence",
+      "gap_item",
+      "implementation_milestone",
+      "milestone_dependency",
+      "policy_version",
+      "regulatory_revision",
+      "regulatory_source",
+      "requirement_version",
+      "response_evidence",
+      "site",
+      "tenant"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-21",
+      "AC-29",
+      "AC-31",
+      "ACX-01",
+      "ACX-05"
+    ],
+    "phases": [
+      "F05",
+      "F09"
+    ],
+    "dependency": "EXT-02",
+    "legacy": [
+      "REG-11",
+      "REG-16"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-15": {
+    "source": "S05",
+    "source_urls": [
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "11.9",
+    "sms_element": "1.5",
+    "summary": "Solicitud de certificado dentro de 30 días naturales de aprobación IV",
+    "requirements": [
+      "FR-029",
+      "FR-050",
+      "NFR-06"
+    ],
+    "evidence": "Constancia IV y fecha detonante, solicitud y acuse",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-064-SCT3-2023 vigente desde 2024-12-15",
+    "entities": [
+      "audit_event",
+      "authority_notice",
+      "authority_observation",
+      "evidence",
+      "implementation_milestone",
+      "response_evidence"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-15",
+      "AC-29",
+      "ACX-01",
+      "ACX-05"
+    ],
+    "phases": [
+      "F05",
+      "F09"
+    ],
+    "dependency": "EXT-02",
+    "legacy": [
+      "REG-11"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-16": {
+    "source": "S03",
+    "source_urls": [
+      "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAC.pdf"
+    ],
+    "clause": "78 Bis y 78 Bis 1–8",
+    "sms_element": "2.1",
+    "summary": "Marco SMS, información y confidencialidad",
+    "requirements": [
+      "FR-004",
+      "FR-029",
+      "FR-031",
+      "NFR-06",
+      "NFR-15"
+    ],
+    "evidence": "Aviso, autorización y bitácora protegida",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "LAC última reforma indicada 2025-11-14",
+    "entities": [
+      "audit_event",
+      "authority_notice",
+      "evidence",
+      "implementation_milestone",
+      "policy_version",
+      "report",
+      "report_access_token",
+      "report_draft_access",
+      "reporter_identity"
+    ],
+    "tests": [
+      "AC-02",
+      "AC-03",
+      "AC-06",
+      "AC-15",
+      "AC-17",
+      "AC-22",
+      "AC-25",
+      "AC-29",
+      "AC-37",
+      "ACX-01",
+      "ACX-03",
+      "ACX-05"
+    ],
+    "phases": [
+      "F05",
+      "F06",
+      "F09"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-12"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-17": {
+    "source": "S19",
+    "source_urls": [
+      "https://www.gob.mx/afac/acciones-y-programas/programa-de-seguridad-operacional-del-estado-mexicano-ssp",
+      "https://sidof.segob.gob.mx/notas/docFuente/5730774"
+    ],
+    "clause": "CA SSP 01/25; NOM-064 11.7",
+    "sms_element": "2.1",
+    "summary": "Canal voluntario y medios específicos de reportes obligatorios",
+    "requirements": [
+      "FR-029",
+      "FR-041",
+      "NFR-06"
+    ],
+    "evidence": "Canal, regla vigente y acuse oficial",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "2025; índice oficial",
+    "entities": [
+      "audit_event",
+      "authority_notice",
+      "evidence",
+      "implementation_milestone"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-15",
+      "AC-29",
+      "ACX-01",
+      "ACX-05",
+      "ACX-09"
+    ],
+    "phases": [
+      "F05",
+      "F09",
+      "F13"
+    ],
+    "dependency": "EXT-03",
+    "legacy": [
+      "REG-13"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Sólo se verificó el índice de la circular; aplicar EXT-03 antes de habilitar."
+  },
+  "MX-18": {
+    "source": "S13",
+    "source_urls": [
+      "https://www.dof.gob.mx/nota_detalle.php?codigo=5752569&fecha=20/03/2025"
+    ],
+    "clause": "Arts. 6–21 y 22–35",
+    "sms_element": "1.5",
+    "summary": "Principios, aviso, medidas de seguridad y derechos ARCO",
+    "requirements": [
+      "FR-002",
+      "FR-004",
+      "FR-009",
+      "FR-031",
+      "NFR-06",
+      "NFR-11",
+      "NFR-15"
+    ],
+    "evidence": "Aviso, contratos, rotación y evidencia de respuesta a derechos",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "Ley publicada 2025-03-20",
+    "entities": [
+      "audit_event",
+      "authority_grant",
+      "delegation",
+      "evidence",
+      "job",
+      "membership",
+      "membership_invitation",
+      "policy_version",
+      "report",
+      "report_access_token",
+      "report_draft_access",
+      "reporter_identity",
+      "role",
+      "user_ref"
+    ],
+    "tests": [
+      "AC-02",
+      "AC-03",
+      "AC-06",
+      "AC-17",
+      "AC-18",
+      "AC-22",
+      "AC-25",
+      "AC-27",
+      "AC-37",
+      "ACX-01",
+      "ACX-03",
+      "ACX-12"
+    ],
+    "phases": [
+      "F04",
+      "F05",
+      "F06"
+    ],
+    "dependency": "EXT-04",
+    "legacy": [
+      "REG-14"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  },
+  "MX-19": {
+    "source": "S10–11",
+    "source_urls": [
+      "https://platiica.economia.gob.mx/normalizacion/nom-145-1-sct3-2001/",
+      "https://platiica.economia.gob.mx/normalizacion/nom-145-2-sct3-2001/"
+    ],
+    "clause": "NOM-145/1 objeto; NOM-145/2 4.6",
+    "sms_element": "1.5",
+    "summary": "Contexto de taller y referencia a revisión autorizada de procedimientos",
+    "requirements": [
+      "FR-018",
+      "FR-037",
+      "NFR-06"
+    ],
+    "evidence": "Permiso, alcance y manual de procedimientos cotejados",
+    "applicability": "sujeta a permiso, alcance y revisión documentada",
+    "version": "NOM-145/1 y /2 vigentes según fichas",
+    "entities": [
+      "amendment",
+      "asset_reference",
+      "audit_event",
+      "document",
+      "document_section",
+      "document_version",
+      "effective_page",
+      "retention_policy"
+    ],
+    "tests": [
+      "AC-06",
+      "AC-26",
+      "AC-30",
+      "AC-37",
+      "ACX-01",
+      "ACX-06",
+      "ACX-09"
+    ],
+    "phases": [
+      "F05",
+      "F10",
+      "F13"
+    ],
+    "dependency": "EXT-01",
+    "legacy": [
+      "REG-15"
+    ],
+    "verification": "referencia localizada; ejecución y aplicabilidad pendientes",
+    "observation": "Aplicabilidad por organización, verificada por personal competente."
+  }
+}
